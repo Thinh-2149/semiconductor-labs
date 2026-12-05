@@ -4,6 +4,8 @@ Reproducible experiments in device physics, CMOS, mixed-signal circuits and ASIC
 
 [Browse the lab portal](https://thinh-2149.github.io/semiconductor-labs/) · [Verification runs](../../actions/workflows/verify.yml)
 
+[Six engineering experiments](experiments/) · [Interactive results](https://thinh-2149.github.io/semiconductor-labs/experiments/)
+
 | Lab | Source | Interactive demo |
 | --- | --- | --- |
 | Diode I–V Sweep | [Source](labs/diode-iv-sweep) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#diode-iv-sweep) |
