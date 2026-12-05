@@ -1,0 +1,28 @@
+CMOS inverter propagation delays with three output capacitances
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vsupply supply 0 1.8
+Vin in 0 PULSE(0 1.8 1n 20p 20p 3n 8n)
+Mpa out10 in supply supply P W=2u L=0.18u
+Mna out10 in 0 0 N W=1u L=0.18u
+Mpb out30 in supply supply P W=2u L=0.18u
+Mnb out30 in 0 0 N W=1u L=0.18u
+Mpc out90 in supply supply P W=2u L=0.18u
+Mnc out90 in 0 0 N W=1u L=0.18u
+C10 out10 0 10f
+C30 out30 0 30f
+C90 out90 0 90f
+.temp 27
+.control
+tran 2p 8n
+meas tran tphl10 trig v(in) val=0.9 rise=1 targ v(out10) val=0.9 fall=1
+meas tran tplh10 trig v(in) val=0.9 fall=1 targ v(out10) val=0.9 rise=1
+meas tran tphl30 trig v(in) val=0.9 rise=1 targ v(out30) val=0.9 fall=1
+meas tran tplh30 trig v(in) val=0.9 fall=1 targ v(out30) val=0.9 rise=1
+meas tran tphl90 trig v(in) val=0.9 rise=1 targ v(out90) val=0.9 fall=1
+meas tran tplh90 trig v(in) val=0.9 fall=1 targ v(out90) val=0.9 rise=1
+set wr_singlescale
+wrdata cmos-transient.txt v(in) v(out10) v(out30) v(out90)
+quit
+.endc
+.end

@@ -31,3 +31,13 @@ done
 # The retained SAR demo was built from the original lab; update its source link.
 find _site/sar-adc-controller -type f \( -name '*.html' -o -name '*.js' \) -exec sed -i \
   's|https://github.com/Thinh-2149/sar-adc-controller|https://github.com/Thinh-2149/semiconductor-labs/tree/main/labs/sar-adc-controller|g' {} +
+
+# Publish the six engineering experiments from the same data used in CI.
+engineering="$root/build/verification/engineering"
+node experiments/sweeps.mjs "$engineering"
+mkdir -p _site/experiments/data
+node experiments/build-review.mjs "$engineering/data.json" _site/experiments/index.html
+(cd "$engineering" && ngspice -b "$root/experiments/cmos-transient.cir" > cmos-transient.log 2>&1)
+test -s "$engineering/cmos-transient.txt"
+python3 experiments/verify-transient.py "$engineering/cmos-transient.log" "$engineering/cmos-delay.csv"
+cp "$engineering"/*.csv "$engineering"/data.json "$engineering"/cmos-transient.txt _site/experiments/data/
