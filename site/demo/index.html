@@ -55,7 +55,7 @@ body:is([data-composition=ledger],[data-composition=spectrum],[data-composition=
 body[data-composition=cell] .sceneWrap,body[data-composition=matrix] .scope{background-image:radial-gradient(color-mix(in srgb,var(--accent) 24%,transparent) .8px,transparent .9px);background-size:15px 15px}
 body[data-composition=die] .sceneWrap{background-image:linear-gradient(25deg,transparent 49%,var(--line) 50%,transparent 51%),linear-gradient(-24deg,transparent 49%,var(--line) 50%,transparent 51%);background-size:63px 32px}
 @media(max-width:380px){.brand{min-width:0;overflow-wrap:anywhere}.intro h1{font-size:clamp(30px,10vw,38px);overflow-wrap:anywhere}}</style></head><body><div class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">T</span><span id="project"></span></div><div class="headerRight"><button id="all" class="browse"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="6" height="6" rx="1"/><rect x="9" width="6" height="6" rx="1"/><rect y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></g></svg>All 20 demos</button><button class="source" id="src">Source ↗</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">T</span><span id="project"></span></div><div class="headerRight"><button id="all" class="browse"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><rect width="6" height="6" rx="1"/><rect x="9" width="6" height="6" rx="1"/><rect y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></g></svg>All 13 demos</button><button class="source" id="src">Source ↗</button></div></header>
 <nav class="nav"><span class="section" id="section"></span><div class="pagination"><button id="prev" aria-label="Previous project">←</button><span id="ordinal"></span><button id="next" aria-label="Next project">→</button></div></nav>
 <main class="exhibit">
 <div class="intro"><h1 id="title"></h1><p id="lead"></p><div class="case" id="presets" role="group" aria-label="Experiment presets"></div><div class="reminder"><i></i><span id="probe"></span></div></div>
@@ -65,7 +65,7 @@ body[data-composition=die] .sceneWrap{background-image:linear-gradient(25deg,tra
 <section class="controlDeck"><div class="controlHead"><h2 id="phaseName">Controls</h2><div class="actions"><button id="animate" aria-pressed="false">▷ Replay</button><button id="resetCurrent" aria-label="Reset current scenario" title="Reset current scenario">↺</button></div></div><div class="params" id="controls"></div><div class="activePreset"><i></i><span id="phaseValue"></span></div></section>
 <section class="evidence"><div class="rulerTitle"><h2>Reference data</h2><span class="ticks" aria-hidden="true"></span></div><p id="sourceNote"></p><div id="records"></div></section>
 </main></div>
-<dialog id="indexDialog"><header><div><p class="dialogEyebrow">Semiconductors &amp; Digital IC Design</p><h2>All 20 demos</h2></div><button class="close" aria-label="Close project list" onclick="this.closest('dialog').close()">×</button></header><nav id="chapterFilters" aria-label="Filter projects by chapter"></nav><div id="chooser"></div></dialog>
+<dialog id="indexDialog"><header><div><p class="dialogEyebrow">Semiconductors &amp; Digital IC Design</p><h2>All 13 demos</h2></div><button class="close" aria-label="Close project list" onclick="this.closest('dialog').close()">×</button></header><nav id="chapterFilters" aria-label="Filter projects by chapter"></nav><div id="chooser"></div></dialog>
 <dialog id="codeDialog"><header><h2 id="codeTitle"></h2><button class="close" aria-label="Close source" onclick="this.closest('dialog').close()">×</button></header><pre id="codeText"></pre></dialog>
 
 <script>'use strict';
@@ -372,7 +372,7 @@ function paint(full){
  $('project').textContent=model.title;$('title').textContent=model.title;$('section').textContent=chapters[chapter];$('lead').textContent=model.lead;
  $('sceneTitle').textContent=e[0];$('gesture').textContent=e[4];$('instrument').textContent=model.instrument;
  $('controls').innerHTML=customControls();$('presets').innerHTML=model.cases.map((c,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===scenario)+'">'+esc(c.name)+'</button>').join('');
- $('ordinal').textContent=String(current+1).padStart(2,'0')+' / 20';$('next').disabled=current===19;$('prev').disabled=current===0;$('sourceNote').textContent=model.source;
+ $('ordinal').textContent=String(current+1).padStart(2,'0')+' / '+labList.length;$('next').disabled=current===19;$('prev').disabled=current===0;$('sourceNote').textContent=model.source;
  $('probe').textContent=model.cases[scenario].expect;$('phaseName').textContent=chapter===0?'Device bench':chapter===1?'Signal bench':chapter===2?'Test bench':'System bench';evidence();
  if(changed){window.scrollTo({top:0,behavior:'instant'})}
  }
