@@ -1,0 +1,23 @@
+name: Verify reference experiment
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile and simulate
+        run: |
+          set -o pipefail
+          iverilog -g2012 -s experiment -o reference.vvp reference.sv
+          vvp reference.vvp | tee rtl-run.log
+          grep -Fx CHECK_OK rtl-run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-results
+          path: |
+            reference.vcd
+            rtl-run.log
+            rtl-samples.csv

@@ -1,0 +1,30 @@
+6T write / precharge / read
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vdd vdd 0 1.8
+Mp1 q qb vdd vdd P W=2u L=0.18u
+Mn1 q qb 0 0 N W=1u L=0.18u
+Mp2 qb q vdd vdd P W=2u L=0.18u
+Mn2 qb q 0 0 N W=1u L=0.18u
+Max1 bl wl q 0 N W=.6u L=.18u
+Max2 bb wl qb 0 N W=.6u L=.18u
+Cq q 0 3f
+Cb qb 0 3f
+Cbl bl 0 60f
+Cbb bb 0 60f
+Vwl wl 0 PWL(0 0 .45n 0 .5n 1.8 2n 1.8 2.05n 0 4n 0 4.05n 1.8 5.5n 1.8 5.55n 0)
+Vwrite wr 0 PWL(0 1.8 2n 1.8 2.05n 0)
+Vpc pc 0 PWL(0 0 2.1n 0 2.15n 1.8 3.8n 1.8 3.85n 0)
+.model sw SW(Ron=20 Roff=1e12 Vt=.9 Vh=.01)
+Sw1 bl vdd wr 0 sw
+Sw2 bb 0 wr 0 sw
+Sp1 bl vdd pc 0 sw
+Sp2 bb vdd pc 0 sw
+.ic v(q)=0 v(qb)=1.8 v(bl)=1.8 v(bb)=0
+.temp 27
+.control
+set wr_singlescale
+tran .02n 6n uic
+wrdata samples.txt v(wl) v(bl) v(bb) v(q) v(qb)
+.endc
+.end

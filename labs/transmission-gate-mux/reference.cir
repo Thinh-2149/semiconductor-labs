@@ -1,0 +1,19 @@
+Pass-high transient
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 0.1n 0.02n 0.02n 3n 7n)
+M1 single vdd in 0 N W=1u L=.18u
+M2 paired vdd in 0 N W=1u L=.18u
+M3 paired 0 in vdd P W=2u L=.18u
+C1 single 0 25f
+C2 paired 0 25f
+R1 single 0 1G
+R2 paired 0 1G
+.temp 27
+.control
+set wr_singlescale
+tran .02n 2n
+wrdata samples.txt v(single) v(paired)
+.endc
+.end

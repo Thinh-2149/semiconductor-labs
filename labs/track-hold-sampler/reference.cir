@@ -1,0 +1,14 @@
+Track and leak
+Vin in 0 1.2
+Vgate ctl 0 PULSE(1.8 0 4u 1n 1n 40u 80u)
+S1 in cap ctl 0 sw
+.model sw SW(Ron=1k Roff=1e12 Vt=.9 Vh=.01)
+C1 cap 0 1n ic=0
+Rleak cap 0 40k
+.temp 27
+.control
+set wr_singlescale
+tran .1u 20u uic
+wrdata samples.txt v(cap) v(ctl)
+.endc
+.end

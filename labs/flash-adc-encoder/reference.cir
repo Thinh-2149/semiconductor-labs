@@ -1,0 +1,17 @@
+Parallel thresholds
+Vin in 0 0
+Bc0 c0 0 V=u(v(in)-0.20)
+Bc1 c1 0 V=u(v(in)-0.40)
+Bc2 c2 0 V=u(v(in)-0.60)
+Bc3 c3 0 V=u(v(in)-0.80)
+Bc4 c4 0 V=u(v(in)-1.00)
+Bc5 c5 0 V=u(v(in)-1.20)
+Bc6 c6 0 V=u(v(in)-1.40)
+Bcode code 0 V=v(c0)+v(c1)+v(c2)+v(c3)+v(c4)+v(c5)+v(c6)
+.temp 27
+.control
+set wr_singlescale
+dc Vin .01 1.59 .02
+wrdata samples.txt v(code)
+.endc
+.end
