@@ -1,0 +1,14 @@
+Comparator with feedback
+Vin in 0 PWL(0 0 8u 1.8 16u 0)
+Rin in sum 10k
+Rfb out sum 80k
+Bdrv drive 0 V=0.9+0.9*tanh((v(sum)-.9)*60)
+Rout drive out 100
+Cout out 0 1p
+.temp 27
+.control
+set wr_singlescale
+tran .05u 16u
+wrdata samples.txt v(in) v(out)
+.endc
+.end

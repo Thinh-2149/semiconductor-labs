@@ -1,2 +1,26 @@
-# semiconductor-labs
-Reproducible semiconductor device, CMOS, mixed-signal, and ASIC implementation experiments.
+# Semiconductor Labs
+
+Reproducible experiments in device physics, CMOS, mixed-signal circuits and ASIC implementation.
+
+[Browse the lab portal](https://thinh-2149.github.io/semiconductor-labs/) · [Verification runs](../../actions/workflows/verify.yml)
+
+| Lab | Source | Interactive demo |
+| --- | --- | --- |
+| Diode I–V Sweep | [Source](labs/diode-iv-sweep) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#diode-iv-sweep) |
+| MOSFET Curve Tracer | [Source](labs/mosfet-curve-tracer) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#mosfet-curve-tracer) |
+| CMOS Inverter Characterization | [Source](labs/cmos-inverter) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#cmos-inverter) |
+| Transmission Gate Multiplexer | [Source](labs/transmission-gate-mux) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#transmission-gate-mux) |
+| Ring Oscillator Counter | [Source](labs/ring-oscillator-counter) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#ring-oscillator-counter) |
+| 6T SRAM Bit Cell | [Source](labs/sram-bitcell) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#sram-bitcell) |
+| Hysteresis Comparator | [Source](labs/hysteresis-comparator) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#hysteresis-comparator) |
+| R–2R Ladder DAC | [Source](labs/r2r-ladder-dac) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#r2r-ladder-dac) |
+| Track-and-Hold Sampler | [Source](labs/track-hold-sampler) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#track-hold-sampler) |
+| Flash ADC Encoder | [Source](labs/flash-adc-encoder) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#flash-adc-encoder) |
+| SAR ADC Linearity | [Source](labs/sar-adc-linearity) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#sar-adc-linearity) |
+| Successive Approximation ADC Controller | [Source](labs/sar-adc-controller) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/sar-adc-controller/) |
+| ADC Capture Peripheral | [Source](labs/adc-capture-peripheral) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#adc-capture-peripheral) |
+| 4-Bit ALU Physical Design | [Source](labs/alu-physical-design) | [Open demo](https://thinh-2149.github.io/semiconductor-labs/demo/#alu-physical-design) |
+
+Each lab's SOURCE.md records the original commit. The files under upstream-workflows preserve the original build instructions for reference. The root workflow runs verification and assembles the site. Original reference datasets retain their provenance and operating conditions.
+
+Run a reference experiment from its lab directory with Icarus Verilog and ngspice where applicable. For a full run on Linux, use `bash scripts/verify-and-build.sh` with Icarus Verilog, Yosys, Node.js and ngspice installed.

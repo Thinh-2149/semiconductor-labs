@@ -1,0 +1,21 @@
+Three-stage startup
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vdd vdd 0 1.8
+Mp1 n1 n3 vdd vdd P W=2u L=0.18u
+Mn1 n1 n3 0 0 N W=1u L=0.18u
+Mp2 n2 n1 vdd vdd P W=2u L=0.18u
+Mn2 n2 n1 0 0 N W=1u L=0.18u
+Mp3 n3 n2 vdd vdd P W=2u L=0.18u
+Mn3 n3 n2 0 0 N W=1u L=0.18u
+C1 n1 0 100f
+C2 n2 0 100f
+C3 n3 0 100f
+.ic v(n1)=0 v(n2)=1.8 v(n3)=1.8
+.temp 27
+.control
+set wr_singlescale
+tran .02n 8n uic
+wrdata samples.txt v(n1)
+.endc
+.end

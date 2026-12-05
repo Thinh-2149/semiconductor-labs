@@ -1,0 +1,10 @@
+{
+  "slug": "sar-adc-controller",
+  "title": "Successive Approximation ADC Controller",
+  "columns": [
+    "Decision",
+    "DAC trial",
+    "Comparator"
+  ],
+  "sampleCount": 8
+}

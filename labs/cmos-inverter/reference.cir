@@ -1,0 +1,14 @@
+Inverter transfer
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vdd vdd 0 1.8
+Vin in 0 0
+Mpa out in vdd vdd P W=2u L=0.18u
+Mna out in 0 0 N W=1u L=0.18u
+.temp 27
+.control
+set wr_singlescale
+dc Vin 0 1.8 .01
+wrdata samples.txt v(out)
+.endc
+.end

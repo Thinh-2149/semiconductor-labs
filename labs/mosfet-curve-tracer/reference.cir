@@ -1,0 +1,13 @@
+NMOS drain sweep
+.model N NMOS (LEVEL=1 VTO=0.45 KP=110u LAMBDA=0.025)
+.model P PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.025)
+Vg g 0 1.2
+Vd d 0 0
+M1 d g 0 0 N W=1.8u L=0.18u
+.temp 27
+.control
+set wr_singlescale
+dc Vd 0 1.8 .02
+wrdata samples.txt -i(Vd)
+.endc
+.end

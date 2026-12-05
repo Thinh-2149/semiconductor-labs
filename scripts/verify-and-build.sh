@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+mkdir -p build/verification _site/demo
+cp site/index.html _site/index.html
+cp site/demo/index.html _site/demo/index.html
+touch _site/.nojekyll
+
+for lab in labs/*/; do
+  slug="$(basename "$lab")"
+  out="$root/build/verification/$slug"
+  mkdir -p "$out"
+  if [[ "$slug" == sar-adc-controller ]]; then
+    (cd "$lab" && bash verify.sh)
+    cp "$lab"/build/{simulation.log,synthesis.log,trace.vcd,samples.csv,netlist.json} "$out/"
+    mkdir -p _site/sar-adc-controller
+    cp -a "$lab"/dist/. _site/sar-adc-controller/
+    continue
+  fi
+  iverilog -g2012 -s experiment -o "$out/reference.vvp" "$lab/reference.sv"
+  (cd "$out" && vvp reference.vvp | tee rtl-run.log && grep -Fx CHECK_OK rtl-run.log)
+  rm "$out/reference.vvp"
+  if [[ -f "$lab/reference.cir" ]]; then
+    awk 'tolower($0) ~ /^[[:space:]]*[.]endc[[:space:]]*$/ { print "quit" } { print }' "$lab/reference.cir" > "$out/run.cir"
+    (cd "$out" && ngspice -b run.cir > spice-run.log 2>&1)
+    test -s "$out/samples.txt"
+  fi
+done
+# The retained SAR demo was built from the original lab; update its source link.
+find _site/sar-adc-controller -type f \( -name '*.html' -o -name '*.js' \) -exec sed -i \
+  's|https://github.com/Thinh-2149/sar-adc-controller|https://github.com/Thinh-2149/semiconductor-labs/tree/main/labs/sar-adc-controller|g' {} +

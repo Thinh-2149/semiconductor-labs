@@ -1,0 +1,11 @@
+Diode bias sweep
+Vbias p 0 0
+D1 p 0 DM
+.model DM D(Is=1n N=1.7)
+.temp 27
+.control
+set wr_singlescale
+dc Vbias -0.6 0.8 0.01
+wrdata samples.txt -i(Vbias)
+.endc
+.end
