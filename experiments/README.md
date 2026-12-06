@@ -11,4 +11,4 @@
 | R–2R DAC branch mismatch | Nodal solve, baseline comparison and midscale behavior for three resistor values. |
 | SAR ADC offset and MSB weight | Behavioral 8-bit model with input sweeps and boundary checks. |
 
-Run `node experiments/sweeps.mjs build/experiments` to reproduce the model tables and checks from the repository root. Run `ngspice -b experiments/cmos-transient.cir` to regenerate the transistor-level transient measurements. The root CI uploads verified CSVs, ngspice logs and waveforms. The demonstration labels the RC plots as analytic estimates. The transistor-level delay table is linked separately.
+Run `node experiments/sweeps.mjs build/experiments` to reproduce the model tables and checks from the repository root. Run `ngspice -b experiments/cmos-transient.cir` to regenerate the transistor-level transient measurements. The root CI uploads verified CSVs, ngspice logs and waveforms. The approved exhibit uses six independent layouts. CI checks that the numbers embedded in each interface match the regenerated datasets. The delay scope labels the RC model, and links separately to the transistor-level measurements.

@@ -36,7 +36,8 @@ find _site/sar-adc-controller -type f \( -name '*.html' -o -name '*.js' \) -exec
 engineering="$root/build/verification/engineering"
 node experiments/sweeps.mjs "$engineering"
 mkdir -p _site/experiments/data
-node experiments/build-review.mjs "$engineering/data.json" _site/experiments/index.html
+node experiments/verify-exhibit.cjs "$engineering/data.json"
+cp experiments/exhibit.html _site/experiments/index.html
 (cd "$engineering" && ngspice -b "$root/experiments/cmos-transient.cir" > cmos-transient.log 2>&1)
 test -s "$engineering/cmos-transient.txt"
 python3 experiments/verify-transient.py "$engineering/cmos-transient.log" "$engineering/cmos-delay.csv"
