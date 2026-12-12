@@ -1,0 +1,253 @@
+{
+  "ripple": {
+    "area": 217.056,
+    "cells": {
+      "AND2_X1": 33,
+      "DFF_X1": 15,
+      "INV_X1": 14,
+      "MUX2_X1": 19,
+      "OR2_X1": 43,
+      "XOR2_X1": 16
+    },
+    "minimum": 0.99564,
+    "critical": [
+      "op[0]",
+      "DFF clock→Q",
+      "INV_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "INV_X1",
+      "XOR2_X1",
+      "XOR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "XOR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "MUX2_X1",
+      "Reset mux",
+      "DFF setup",
+      "result[3]"
+    ],
+    "paths": 4,
+    "sweep": [
+      {
+        "period": 0.5,
+        "slack": -0.49564
+      },
+      {
+        "period": 0.55,
+        "slack": -0.44564
+      },
+      {
+        "period": 0.6,
+        "slack": -0.39564
+      },
+      {
+        "period": 0.65,
+        "slack": -0.34564
+      },
+      {
+        "period": 0.7,
+        "slack": -0.29564
+      },
+      {
+        "period": 0.75,
+        "slack": -0.24564
+      },
+      {
+        "period": 0.8,
+        "slack": -0.19564
+      },
+      {
+        "period": 0.85,
+        "slack": -0.14564
+      },
+      {
+        "period": 0.9,
+        "slack": -0.09564
+      },
+      {
+        "period": 0.95,
+        "slack": -0.04564
+      },
+      {
+        "period": 1.0,
+        "slack": 0.00436
+      },
+      {
+        "period": 1.05,
+        "slack": 0.05436
+      },
+      {
+        "period": 1.1,
+        "slack": 0.10436
+      },
+      {
+        "period": 1.15,
+        "slack": 0.15436
+      },
+      {
+        "period": 1.2,
+        "slack": 0.20436
+      },
+      {
+        "period": 1.25,
+        "slack": 0.25436
+      },
+      {
+        "period": 1.3,
+        "slack": 0.30436
+      },
+      {
+        "period": 1.35,
+        "slack": 0.35436
+      },
+      {
+        "period": 1.4,
+        "slack": 0.40436
+      },
+      {
+        "period": 1.45,
+        "slack": 0.45436
+      },
+      {
+        "period": 1.5,
+        "slack": 0.50436
+      }
+    ]
+  },
+  "lookahead": {
+    "area": 226.632,
+    "cells": {
+      "AND2_X1": 39,
+      "DFF_X1": 15,
+      "INV_X1": 14,
+      "MUX2_X1": 19,
+      "OR2_X1": 46,
+      "XOR2_X1": 16
+    },
+    "minimum": 0.91224,
+    "critical": [
+      "op[0]",
+      "DFF clock→Q",
+      "INV_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "INV_X1",
+      "XOR2_X1",
+      "XOR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "XOR2_X1",
+      "AND2_X1",
+      "OR2_X1",
+      "OR2_X1",
+      "MUX2_X1",
+      "Reset mux",
+      "DFF setup",
+      "result[3]"
+    ],
+    "paths": 4,
+    "sweep": [
+      {
+        "period": 0.5,
+        "slack": -0.41224
+      },
+      {
+        "period": 0.55,
+        "slack": -0.36224
+      },
+      {
+        "period": 0.6,
+        "slack": -0.31224
+      },
+      {
+        "period": 0.65,
+        "slack": -0.26224
+      },
+      {
+        "period": 0.7,
+        "slack": -0.21224
+      },
+      {
+        "period": 0.75,
+        "slack": -0.16224
+      },
+      {
+        "period": 0.8,
+        "slack": -0.11224
+      },
+      {
+        "period": 0.85,
+        "slack": -0.06224
+      },
+      {
+        "period": 0.9,
+        "slack": -0.01224
+      },
+      {
+        "period": 0.95,
+        "slack": 0.03776
+      },
+      {
+        "period": 1.0,
+        "slack": 0.08776
+      },
+      {
+        "period": 1.05,
+        "slack": 0.13776
+      },
+      {
+        "period": 1.1,
+        "slack": 0.18776
+      },
+      {
+        "period": 1.15,
+        "slack": 0.23776
+      },
+      {
+        "period": 1.2,
+        "slack": 0.28776
+      },
+      {
+        "period": 1.25,
+        "slack": 0.33776
+      },
+      {
+        "period": 1.3,
+        "slack": 0.38776
+      },
+      {
+        "period": 1.35,
+        "slack": 0.43776
+      },
+      {
+        "period": 1.4,
+        "slack": 0.48776
+      },
+      {
+        "period": 1.45,
+        "slack": 0.53776
+      },
+      {
+        "period": 1.5,
+        "slack": 0.58776
+      }
+    ]
+  },
+  "source": {
+    "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/122fe36e0a435d654791eea9ac736360b24ab3b3/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+    "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "commit": "122fe36e0a435d654791eea9ac736360b24ab3b3"
+  },
+  "slewNs": 0.02,
+  "loadFf": 2.0
+}

@@ -42,3 +42,23 @@ cp experiments/exhibit.html _site/experiments/index.html
 test -s "$engineering/cmos-transient.txt"
 python3 experiments/verify-transient.py "$engineering/cmos-transient.log" "$engineering/cmos-delay.csv"
 cp "$engineering"/*.csv "$engineering"/data.json "$engineering"/cmos-transient.txt _site/experiments/data/
+
+
+# Verify and build the three independent 4-bit ALU Day 9 exhibits.
+for lab in labs/alu-physical-design/day-09/*/site; do
+  slug="$(basename "$(dirname "$lab")")"
+  out="$root/build/verification/alu-day-09/$slug"
+  route="$root/_site/alu-physical-design/day-09/$slug"
+  mkdir -p "$out" "$route"
+  (
+    cd "$(dirname "$lab")"
+    iverilog -g2012 -s tb -o "$out/simulation" rtl.sv test.sv
+    vvp "$out/simulation" > "$out/simulation.log"
+    grep -E "^PASS $slug: [0-9]+ vectors$" "$out/simulation.log"
+    { head -n 1 day09-vectors.csv; sed -n 's/^ROW //p' "$out/simulation.log"; } > "$out/vectors.csv"
+    diff -u day09-vectors.csv "$out/vectors.csv"
+    yosys -p 'read_verilog -sv rtl.sv; synth -top lab -noabc; check -assert; stat' > "$out/synthesis.log"
+    cp trace.vcd "$out/"
+    cp site/index.html "$route/"
+  )
+done
