@@ -24,3 +24,12 @@ vvp reference.vvp
 ~~~
 
 Part of the [Semiconductors & Digital IC Design portfolio](https://github.com/Thinh-2149/Thinh-2149).
+
+
+## Day 9 · ALU synthesis, clock sweep and architecture comparison
+
+[Report and assumptions](day-09/asic/README.md) · [Metrics](day-09/asic/results.json)
+
+- [ALU synthesis baseline](https://thinh-2149.github.io/semiconductor-labs/alu-physical-design/day-09/alu-synthesis-baseline/)
+- [ALU clock constraint sweep](https://thinh-2149.github.io/semiconductor-labs/alu-physical-design/day-09/alu-clock-constraint-sweep/)
+- [ALU area / timing trade-off](https://thinh-2149.github.io/semiconductor-labs/alu-physical-design/day-09/alu-area-timing-tradeoff/)
