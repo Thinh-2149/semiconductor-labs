@@ -1,0 +1,13 @@
+Day 11 - diode-series-differential - RS=25 Ω
+IBIAS 0 a 0
+D1 a 0 diode
+.model diode D (IS=1e-14 N=1.2 RS=25)
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+dc IBIAS 0.0001 0.02 0.0001
+wrdata trace.txt v(a)
+quit
+.endc
+.end

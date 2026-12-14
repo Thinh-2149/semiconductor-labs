@@ -62,3 +62,15 @@ for lab in labs/alu-physical-design/day-09/*/site; do
     cp site/index.html "$route/"
   )
 done
+
+# Rerun the ten Day 11 device and CMOS studies and retain raw and derived artifacts.
+DAY11_OUTPUT="$root/build/verification/day-11" python3 "$root/experiments/day-11/run.py"
+python3 "$root/experiments/day-11/check-release.py" "$root/build/verification/day-11/manifest.json"
+mkdir -p _site/experiments/day-11
+cp experiments/day-11/index.html _site/experiments/day-11/
+for folder in experiments/day-11/*/; do
+  test -f "$folder/index.html" || continue
+  route="_site/experiments/day-11/$(basename "$folder")"
+  mkdir -p "$route"
+  cp "$folder/index.html" "$route/"
+done

@@ -1,0 +1,15 @@
+Day 11 - diode-recovery-charge - TT=8 ns
+VDRV in 0 PULSE(0.9 -1 20n .1n .1n 60n 100n)
+R1 in a 30
+D1 a 0 diode
+.model diode D (IS=1e-14 N=1 TT=8n CJO=0)
+.temp 27
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .02n 74n 0 .02n
+wrdata trace.txt i(VDRV) v(a)
+quit
+.endc
+.end

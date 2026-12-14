@@ -1,0 +1,357 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh kiện và CMOS · Đợt 11</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:system-ui,sans-serif}
+body{--bg:#e7ebe2;--fg:#1d3932;--paper:#f6f8f0;--line:#637b6a;--accent:#316651;--alt:#a75635;--grid:#becdc2;background:var(--bg);color:var(--fg);margin:0;min-height:100vh}
+body[data-view="0"]{--bg:#151d34;--fg:#edf0ff;--paper:#242e4d;--line:#7985be;--accent:#a9caff;--alt:#ffbe92;--grid:#49608b;color-scheme:dark}
+body[data-view="1"]{--bg:#e4f1ed;--fg:#173b31;--paper:#f7fdf7;--line:#61887c;--accent:#116c57;--alt:#9f432d;--grid:#a3bfb7}
+body[data-view="2"]{--bg:#26201d;--fg:#ffede2;--paper:#483431;--line:#b38977;--accent:#ffc28a;--alt:#a8f1df;--grid:#9d7466;color-scheme:dark}
+body[data-view="3"]{--bg:#ecf0ff;--fg:#202850;--paper:#fafbff;--line:#8183b1;--accent:#5649bd;--alt:#8b4923;--grid:#c8c9dd}
+body[data-view="4"]{--bg:#efe3c8;--fg:#382c1e;--paper:#fff7dd;--line:#9e8661;--accent:#7d4c21;--alt:#495e87;--grid:#caba9a}
+body[data-view="5"]{--bg:#111f23;--fg:#d6faff;--paper:#233e44;--line:#769fa7;--accent:#9df2ec;--alt:#ffa693;--grid:#3e6770;color-scheme:dark}
+body[data-view="6"]{--bg:#dfe8eb;--fg:#203341;--paper:#f4f8fa;--line:#6c8296;--accent:#245786;--alt:#8e337e;--grid:#c0ccd3}
+body[data-view="7"]{--bg:#2a1b31;--fg:#ffe9fb;--paper:#45314b;--line:#b68caf;--accent:#ffafe3;--alt:#abffd7;--grid:#775d7c;color-scheme:dark}
+body[data-view="8"]{--bg:#f4d8c8;--fg:#462722;--paper:#fff0e3;--line:#986859;--accent:#ad4636;--alt:#3d6557;--grid:#cba99b}
+body[data-view="9"]{--bg:#172a3a;--fg:#e7f6ff;--paper:#263f52;--line:#7996aa;--accent:#96ecff;--alt:#ffad87;--grid:#527387;color-scheme:dark}
+main{width:min(1050px,calc(100% - 32px));margin:auto;padding:27px 0 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6.6vw,4.65rem);line-height:1;letter-spacing:-.048em}
+h1:focus{outline:none}
+h2{font-size:clamp(1.03rem,3vw,1.45rem)}
+label,small,figcaption{font-size:.85rem}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,select{background:var(--paper);border:1px solid var(--line);padding:.53rem .7rem;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.active{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);font-weight:700}
+input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:11px;font-size:.88rem}
+.head,.lead{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:end;margin:32px 0 22px}
+.head p,.lead p{line-height:1.55}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tile{min-height:105px;display:grid;align-content:center;gap:6px;text-align:left;background:var(--tile,#f0f8e8)}
+.kind0{--tile:#e5e7fb}.kind1{--tile:#d7eee6}.kind2{--tile:#f2d8c7}.kind3{--tile:#e8e7ff}.kind4{--tile:#f4e8c4}.kind5{--tile:#dcefea}.kind6{--tile:#e2ecf6}.kind7{--tile:#efdcef}.kind8{--tile:#f9dacc}.kind9{--tile:#dce8f6}
+figure{margin:0;min-width:0;background:var(--paper);padding:11px}
+canvas{display:block;width:100%;height:clamp(190px,30vw,315px)}
+figcaption{margin:5px 0 0}
+.reading{min-width:0}
+.reading small,.reading strong{display:block}
+.reading strong{font:700 clamp(1rem,3.3vw,1.65rem) monospace;overflow-wrap:anywhere}
+.tabs,.stacked{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.stacked{display:grid}
+.select,.scrub{display:grid;gap:5px;min-width:0}
+.select select{max-width:100%;min-width:0}
+.scrub output{font:700 1.1rem monospace}
+.fit{display:grid;grid-template-columns:.65fr 1.4fr;gap:12px}
+.fit-output{background:var(--paper);padding:16px;border-top:5px solid var(--accent);display:grid;align-content:center}
+.fit-output b{display:block;font:bold clamp(1.8rem,5vw,4rem) monospace;letter-spacing:-.06em}
+.fit-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.probe-station,.diode-meter{display:grid;grid-template-columns:.72fr 1.4fr;gap:13px}
+.probe-station aside,.diode-meter aside{display:grid;gap:9px;align-content:start;background:var(--paper);padding:13px}
+.probe-station section p{margin:7px 0}
+.substrate{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:12px}
+.well{border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-content:center;text-align:center;background:linear-gradient(#432b28 54%,#825b53 55%);padding:13px;gap:10px}
+.well div,.well strong{grid-column:1/-1}
+.well div{justify-self:center;border-bottom:4px double #f2cb9b;padding:4px 17px;font:700 1rem monospace}
+.well span{background:#b47955;color:#211510;padding:.32rem}
+.well strong{margin-top:11px}
+.substrate aside{background:var(--paper);padding:10px}
+.width-view{display:grid;grid-template-columns:1fr .65fr;gap:12px;margin-bottom:8px}
+.wafer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.wafer button{padding:5px 3px;min-width:0;font-size:.8rem;display:grid;justify-items:center;align-content:center;gap:5px}
+.wafer button i{width:var(--width);height:34px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px);border:1px solid var(--line)}
+.eff{display:grid;gap:7px}
+.diode-meter aside{border:6px double var(--line);align-content:center}
+.diode-meter aside>strong{font:800 clamp(2rem,7vw,4.8rem) monospace;color:var(--accent)}
+.recover{background:#16282c;border:7px solid #35555d;padding:12px;font-family:Consolas,monospace}
+.scope-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.margin-sheet{display:grid;gap:10px}
+.margin-rail{height:26px;display:grid;grid-template-columns:var(--lo) calc(var(--hi) - var(--lo)) 1fr;border:1px solid var(--line)}
+.margin-rail span{background:#79abc3}.margin-rail span:nth-child(2){background:repeating-linear-gradient(45deg,#f5f7f9 0 4px,#aabac6 4px 5px)}.margin-rail span:nth-child(3){background:#b893cb}
+.margin-labels,.energy aside{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.margin-sheet>.select{justify-self:start}
+.energy{display:grid;gap:10px}
+.energy-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.energy-row button{padding:8px 5px;display:grid;gap:4px;text-align:left}
+.energy-row meter{width:100%;height:13px}
+.overlap{display:grid;grid-template-columns:.7fr 1.5fr;gap:12px}
+.edge-bank{background:var(--paper);padding:14px;border-left:5px solid var(--alt)}
+.overlap-plot p{margin:8px}
+.thermal{display:grid;grid-template-columns:45px .66fr 1.5fr;gap:12px}
+.thermal aside{display:grid;align-content:center;gap:9px}
+.thermal aside>strong{font:bold 1.5rem monospace}
+.thermometer{border:2px solid var(--line);border-radius:30px;position:relative;overflow:hidden;background:#152432}
+.thermometer i{position:absolute;bottom:0;width:100%;height:var(--mercury);background:linear-gradient(#ffbd8b,#ab4c55)}
+#details{border-block:1px solid var(--line);padding:9px 0;margin:18px 0 10px}
+#details summary{cursor:pointer}
+dl{display:grid;grid-template-columns:2fr 1fr;gap:6px 10px;max-width:450px}
+dd{margin:0}
+footer{font-size:.85rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer>span{margin-right:auto}
+@media(max-width:800px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){
+ main{width:calc(100% - 24px)}
+ .head,.lead,.fit,.probe-station,.diode-meter,.width-view,.overlap{grid-template-columns:1fr;gap:9px}
+ #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .substrate{gap:8px}.thermal{grid-template-columns:28px 1fr}.thermal section{grid-column:1/-1}
+ .energy-row button{font-size:.82rem}
+}
+body[data-view="0"]{--bg:#eee9fc;--fg:#271b45;--paper:#fbf8ff;--line:#8c7cad;--accent:#56418e;--alt:#b55432;--grid:#cac0e0;color-scheme:light}
+body[data-view="1"]{--bg:#112a2d;--fg:#e1f4e9;--paper:#193e3e;--line:#6ca494;--accent:#a5f4c8;--alt:#ffc16d;--grid:#426c61;color-scheme:dark}
+body[data-view="2"]{--bg:#f7dfc6;--fg:#40241a;--paper:#fff4db;--line:#946044;--accent:#ad4f33;--alt:#25635b;--grid:#d8a98d;color-scheme:light}
+body[data-view="3"]{--bg:#162733;--fg:#e8f1ff;--paper:#233c4e;--line:#7095ae;--accent:#9aebf1;--alt:#ffc497;--grid:#547784;color-scheme:dark}
+body[data-view="4"]{--bg:#ded9c8;--fg:#30281e;--paper:#f7edcc;--line:#8b7756;--accent:#7d4c21;--alt:#495e87;--grid:#caba9a}
+body[data-view="5"]{--bg:#19202a;--fg:#e5fcff;--paper:#142c31;--line:#6b98a9;--accent:#9bf1d3;--alt:#ffa693;--grid:#3b6469}
+body[data-view="6"]{--bg:#efeffb;--fg:#262348;--paper:#fffaff;--line:#8d7999;--accent:#435eb1;--alt:#9e3b71;--grid:#c5bcd8}
+body[data-view="7"]{--bg:#dac6bf;--fg:#3c2533;--paper:#fff4e9;--line:#a26d77;--accent:#9d3d59;--alt:#126b58;--grid:#d3aeb2;color-scheme:light}
+body[data-view="8"]{--bg:#192830;--fg:#e1f1e7;--paper:#284049;--line:#7e9b8f;--accent:#fbbe95;--alt:#aeebc7;--grid:#58756c;color-scheme:dark}
+body[data-view="9"]{--bg:#172338;--fg:#e9f4ff;--paper:#253b5a;--line:#779bc3;--accent:#94ddff;--alt:#ffad87;--grid:#4f6b8a}
+.head small{display:block;margin-bottom:5px;font-weight:650}
+.measure{padding:5px 0;min-width:0}
+.measure small,.measure b{display:block}
+.measure b{font:700 clamp(1rem,3vw,1.55rem) monospace}
+.fit-board{display:grid;grid-template-columns:.58fr 1.5fr;gap:14px}
+.fit-controls{align-content:start;background:var(--paper);border-left:5px solid var(--accent);padding:14px;display:grid;gap:7px}
+.fit-controls h2{margin-bottom:6px}
+.formula{font:700 1rem monospace;margin:6px 0;border-bottom:1px solid var(--line);padding:8px 0}
+.fit-paper{border:1px solid var(--line);min-width:0}
+.fit-result,.knee-meters,.band-notes,.delay-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 13px}
+.fit-result{grid-template-columns:1fr 1fr;background:var(--paper)}
+.knee-console{background:var(--paper);padding:14px;border:4px double var(--line);font-family:Consolas,monospace}
+.knee-top{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.knee-rail{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;align-items:end}
+.knee-rail div,.button-bank,.supply-taps,.time-reveal,.timing-tape,.bias-contacts div{display:flex;flex-wrap:wrap;gap:6px}
+.knee-meters{border-top:1px solid var(--line);margin-top:8px}
+.section-device{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:stretch}
+.sample-cross{background:var(--paper);padding:14px;border-bottom:6px solid #ae7150}
+.electrodes{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:end;gap:8px}
+.electrodes b{background:#c88a61;padding:8px}.electrodes b:nth-child(2){background:#6d463a;color:white;margin-bottom:6px;padding:12px}
+.oxide{height:8px;background:#f2e7aa;border-block:1px solid #b68c58}
+.silicon{position:relative;min-height:110px;background:linear-gradient(#dcb392 0 var(--depth),#eec29b var(--depth));border:2px solid #b38159;display:grid;grid-template-columns:1fr 1fr 1fr;justify-items:center}
+.silicon i{width:70%;height:27px;background:#9eb6c7;border-radius:0 0 12px 12px;border:1px solid #778c9c}
+.silicon span{align-self:start;margin:5px}
+.silicon em{position:absolute;bottom:5px;right:8px;font-size:.78rem}
+.bias-contacts{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+.bias-contacts div{margin-top:5px}
+.body-report,.eff-compare,.energy-bars{display:grid;gap:8px;align-content:center}
+.body-report p,.eff-compare p{font-size:.88rem;line-height:1.45}
+.channel-bench{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.four-strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:170px}
+.channel{display:grid;justify-items:center;align-items:center;gap:4px;padding:9px 3px}
+.channel span{height:77px;width:var(--w);background:repeating-linear-gradient(90deg,var(--accent) 0 2px,#314f62 2px 5px);border:1px solid var(--line)}
+.eff-compare>div{display:grid;gap:5px}
+.subview-controls{margin-top:10px}
+.meter-console{display:grid;grid-template-columns:1.45fr .85fr;gap:15px}
+.face{padding:16px;border-radius:16px;background:#514938;color:#f6f1d4;display:grid;gap:13px;border:7px solid #85765f}
+.face button{background:#645443;color:#f6f1d4}
+.lcd{background:#d2dfae;color:#223019;border:4px inset #9a9a72;padding:9px;font-family:Consolas,monospace}
+.lcd b{display:block;font-size:clamp(1.6rem,6vw,3.85rem)}
+.meter-console aside{background:var(--paper);display:grid;gap:9px;align-content:center;padding:14px}
+.recovery-screen{display:grid;grid-template-columns:1.6fr .7fr;gap:10px;background:#2b4351;border:5px solid #476276;padding:12px}
+.crt{border:4px inset #617e83;border-radius:12px;min-width:0;background:var(--paper);overflow:hidden}
+.crt-label{display:flex;justify-content:space-between;gap:6px;font:700 .8rem Consolas,monospace;padding:8px}
+.recovery-screen aside{display:grid;gap:6px;align-content:start}
+.logic-ruler{background:var(--paper);display:grid;gap:12px;padding:16px;border-left:5px solid var(--alt)}
+.bands{display:grid;grid-template-columns:var(--low) var(--transition) 1fr;height:50px;font:700 1rem monospace;text-align:center;align-items:stretch}
+.bands div{display:grid;align-items:center;background:#6e99c8;color:#16244b}
+.bands div:nth-child(2){background:repeating-linear-gradient(45deg,#e7d5ed 0 4px,#ae88b6 4px 6px)}
+.bands div:nth-child(3){background:#bc9bd0;color:#382242}
+.band-notes{padding:0}
+.cap-station{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.capacitor-key{border-radius:1px;border-top:5px solid var(--line);display:grid;justify-items:center;align-content:center;gap:8px;padding:10px 3px}
+.capacitor{display:grid;gap:6px;justify-items:center;width:100%}
+.capacitor i{height:4px;width:75%;background:var(--accent)}
+.energy-bars{background:var(--paper);padding:16px}
+.energy-bars>div{display:grid;grid-template-columns:1fr auto;gap:5px}
+meter{width:100%;grid-column:1/-1}
+.timing-head{display:flex;align-items:end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.timing-tape{border-block:1px dashed var(--line);margin:10px 0;padding:8px 0}
+.sc-output{display:grid;grid-template-columns:1.6fr .65fr;gap:10px}
+.sc-output aside{border-left:4px solid var(--alt);padding:9px;background:var(--paper)}
+.thermal-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.thermal-rail button{padding:6px 3px}
+.climate-display{display:grid;grid-template-columns:.8fr 1.1fr;gap:12px;background:var(--paper);padding:12px;border:1px solid var(--line)}
+.chamber{position:relative;display:grid;align-content:center;gap:8px;overflow:hidden;min-height:90px;padding:12px;background:#1b2c48}
+.chamber b{font:800 clamp(1.4rem,4vw,2.9rem) monospace;z-index:1}
+.chamber small{z-index:1}
+.chamber i{position:absolute;bottom:0;width:100%;height:var(--level);background:linear-gradient(#93535d,#3d4d83);opacity:.76}
+.time-reveal{margin:9px 0}
+body[data-view="1"] h1,body[data-view="5"] h1,body[data-view="8"] h1{font-family:Consolas,monospace}
+body[data-view="2"] h1,body[data-view="4"] h1,body[data-view="7"] h1{font-family:Georgia,serif}
+body[data-view="6"] .head,body[data-view="9"] .head{grid-template-columns:1fr}
+@media(max-width:590px){
+ .fit-board,.section-device,.channel-bench,.meter-console,.recovery-screen,.cap-station,.sc-output,.climate-display{grid-template-columns:1fr;gap:8px}
+ .fit-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.fit-controls h2,.fit-controls .formula{grid-column:1/-1}
+ .fit-controls button{padding:7px 3px;font-size:.8rem}
+ .knee-rail{grid-template-columns:1fr;gap:6px}
+ .four-strips{min-height:122px}
+}
+</style></head><body><main>
+<section id="catalog"><nav><b>Thinh-2149 · Đợt 11</b><span>14/12/2026</span></nav>
+<header class="lead"><h1 tabindex="-1">Linh kiện và CMOS</h1><p>Mười dụng cụ cho MOSFET, diode và CMOS. Chọn một bài để trực tiếp đổi phân cực, đặt đầu dò hoặc kiểm tra dạng sóng.</p></header><div id="tiles"></div></section>
+<article id="demo" hidden><nav><button type="button" data-open="-1" id="home">← Tất cả demo</button><b id="topic"></b></nav>
+<header class="head"><h1 id="title" tabindex="-1"></h1><p id="note"></p></header>
+<div id="instrument"></div><div id="details"></div>
+<footer><span>14/12/2026 · ngspice · mô hình giáo dục, số liệu mô phỏng</span><span id="pair" hidden></span><a id="source" download="case.cir">Netlist của ca ↗</a><a href="https://github.com/Thinh-2149/semiconductor-labs/tree/main/experiments/day-11/mos-threshold-sqrt-fit">Source và kết quả ↗</a></footer>
+</article></main><script id="dataset" type="application/json">[{"design":0,"slug":"mos-threshold-sqrt-fit","title":"Đo VTH từ √ID","group":"MOSFET","control":"VDS","note":"Hồi quy vùng bão hòa từ VGS 0,72–1,10 V và đọc giao điểm với trục điện áp.","xaxis":"VGS (V)","yaxis":"√ID (√µA)","variants":[{"value":0.9,"label":"0.9 V","points":181,"curve":[[0.0,0.0009539],[0.01,0.0009539],[0.02,0.0009539],[0.03,0.0009539],[0.04,0.0009539],[0.05,0.0009539],[0.06,0.0009539],[0.07,0.0009539],[0.08,0.0009539],[0.09,0.0009539],[0.1,0.0009539],[0.11,0.0009539],[0.12,0.0009539],[0.13,0.0009539],[0.14,0.0009539],[0.15,0.0009539],[0.16,0.0009539],[0.17,0.0009539],[0.18,0.0009539],[0.19,0.0009539],[0.2,0.0009539],[0.21,0.0009539],[0.22,0.0009539],[0.23,0.0009539],[0.24,0.0009539],[0.25,0.0009539],[0.26,0.0009539],[0.27,0.0009539],[0.28,0.0009539],[0.29,0.0009539],[0.3,0.0009539],[0.31,0.0009539],[0.32,0.0009539],[0.33,0.0009539],[0.34,0.0009539],[0.35,0.0009539],[0.36,0.0009539],[0.37,0.0009539],[0.38,0.0009539],[0.39,0.0009539],[0.4,0.0009539],[0.41,0.0009539],[0.42,0.0009539],[0.43,0.0009539],[0.44,0.0009539],[0.45,0.0009539],[0.46,0.0009539],[0.47,0.0009539],[0.48,0.0009539],[0.49,0.0009539],[0.5,0.0009539],[0.51,0.0009539],[0.52,0.0009539],[0.53,0.0009539],[0.54,0.0009539],[0.55,0.0009539],[0.56,0.1290307],[0.57,0.258056],[0.58,0.3870826],[0.59,0.5161094],[0.6,0.6451363],[0.61,0.7741634],[0.62,0.9031904],[0.63,1.0322175],[0.64,1.1612446],[0.65,1.2902716],[0.66,1.4192987],[0.67,1.5483258],[0.68,1.6773529],[0.69,1.8063801],[0.7,1.9354072],[0.71,2.0644343],[0.72,2.1934614],[0.73,2.3224885],[0.74,2.4515156],[0.75,2.5805428],[0.76,2.7095699],[0.77,2.838597],[0.78,2.9676241],[0.79,3.0966512],[0.8,3.2256784],[0.81,3.3547055],[0.82,3.4837326],[0.83,3.6127597],[0.84,3.7417869],[0.85,3.870814],[0.86,3.9998411],[0.87,4.1288682],[0.88,4.2578954],[0.89,4.3869225],[0.9,4.5159496],[0.91,4.6449767],[0.92,4.7740039],[0.93,4.903031],[0.94,5.0320581],[0.95,5.1610852],[0.96,5.2901124],[0.97,5.4191395],[0.98,5.5481666],[0.99,5.6771938],[1.0,5.8062209],[1.01,5.935248],[1.02,6.0642751],[1.03,6.1933023],[1.04,6.3223294],[1.05,6.4513565],[1.06,6.5803836],[1.07,6.7094108],[1.08,6.8384379],[1.09,6.967465],[1.1,7.0964922],[1.11,7.2255193],[1.12,7.3545464],[1.13,7.4835735],[1.14,7.6126007],[1.15,7.7416278],[1.16,7.8706549],[1.17,7.999682],[1.18,8.1287092],[1.19,8.2577363],[1.2,8.3867634],[1.21,8.5157906],[1.22,8.6448177],[1.23,8.7738448],[1.24,8.9028719],[1.25,9.0318991],[1.26,9.1609262],[1.27,9.2899533],[1.28,9.4189805],[1.29,9.5480076],[1.3,9.6770347],[1.31,9.8060618],[1.32,9.935089],[1.33,10.0641161],[1.34,10.1931432],[1.35,10.3221704],[1.36,10.4511975],[1.37,10.5802246],[1.38,10.7092517],[1.39,10.8382789],[1.4,10.967306],[1.41,11.0963331],[1.42,11.2253603],[1.43,11.3543874],[1.44,11.4834145],[1.45,11.6124416],[1.46,11.7407598],[1.47,11.8676906],[1.48,11.9932782],[1.49,12.1175642],[1.5,12.2405883],[1.51,12.3623882],[1.52,12.4829997],[1.53,12.6024569],[1.54,12.7207925],[1.55,12.8380373],[1.56,12.954221],[1.57,13.0693719],[1.58,13.183517],[1.59,13.2966823],[1.6,13.4088926],[1.61,13.5201716],[1.62,13.6305422],[1.63,13.7400262],[1.64,13.8486447],[1.65,13.9564179],[1.66,14.0633652],[1.67,14.1695053],[1.68,14.2748563],[1.69,14.3794354],[1.7,14.4832593],[1.71,14.5863443],[1.72,14.6887059],[1.73,14.7903591],[1.74,14.8913183],[1.75,14.9915977],[1.76,15.0912107],[1.77,15.1901705],[1.78,15.2884898],[1.79,15.3861808],[1.8,15.4832555]],"metrics":{"VTH fit (V)":0.55,"Hệ số fit":12.902713,"Sai lệch VTH (mV)":-1.8e-05},"deck":"Day 11 - mos-threshold-sqrt-fit - VDS=0.9 V\nVD d 0 0.9\nVG g 0 0\nVB b 0 0\nM1 d g 0 b nmod W=2u L=1u\n.model nmod NMOS (LEVEL=1 VTO=0.55 KP=160u GAMMA=0.48 PHI=0.7 LAMBDA=0.045)\n.control\nset wr_singlescale\nset wr_vecnames\ndc VG 0 1.8 0.01\nlet drain = -i(VD)\nwrdata trace.txt drain\nquit\n.endc\n.end\n"},{"value":1.2,"label":"1.2 V","points":181,"curve":[[0.0,0.0011],[0.01,0.0011],[0.02,0.0011],[0.03,0.0011],[0.04,0.0011],[0.05,0.0011],[0.06,0.0011],[0.07,0.0011],[0.08,0.0011],[0.09,0.0011],[0.1,0.0011],[0.11,0.0011],[0.12,0.0011],[0.13,0.0011],[0.14,0.0011],[0.15,0.0011],[0.16,0.0011],[0.17,0.0011],[0.18,0.0011],[0.19,0.0011],[0.2,0.0011],[0.21,0.0011],[0.22,0.0011],[0.23,0.0011],[0.24,0.0011],[0.25,0.0011],[0.26,0.0011],[0.27,0.0011],[0.28,0.0011],[0.29,0.0011],[0.3,0.0011],[0.31,0.0011],[0.32,0.0011],[0.33,0.0011],[0.34,0.0011],[0.35,0.0011],[0.36,0.0011],[0.37,0.0011],[0.38,0.0011],[0.39,0.0011],[0.4,0.0011],[0.41,0.0011],[0.42,0.0011],[0.43,0.0011],[0.44,0.0011],[0.45,0.0011],[0.46,0.0011],[0.47,0.0011],[0.48,0.0011],[0.49,0.0011],[0.5,0.0011],[0.51,0.0011],[0.52,0.0011],[0.53,0.0011],[0.54,0.0011],[0.55,0.0011],[0.56,0.1298661],[0.57,0.2597253],[0.58,0.3895859],[0.59,0.519447],[0.6,0.6493083],[0.61,0.7791696],[0.62,0.9090309],[0.63,1.0388923],[0.64,1.1687537],[0.65,1.2986151],[0.66,1.4284765],[0.67,1.558338],[0.68,1.6881994],[0.69,1.8180608],[0.7,1.9479223],[0.71,2.0777837],[0.72,2.2076452],[0.73,2.3375066],[0.74,2.4673681],[0.75,2.5972295],[0.76,2.727091],[0.77,2.8569524],[0.78,2.9868139],[0.79,3.1166753],[0.8,3.2465368],[0.81,3.3763983],[0.82,3.5062597],[0.83,3.6361212],[0.84,3.7659826],[0.85,3.8958441],[0.86,4.0257056],[0.87,4.155567],[0.88,4.2854285],[0.89,4.4152899],[0.9,4.5451514],[0.91,4.6750129],[0.92,4.8048743],[0.93,4.9347358],[0.94,5.0645972],[0.95,5.1944587],[0.96,5.3243202],[0.97,5.4541816],[0.98,5.5840431],[0.99,5.7139045],[1.0,5.843766],[1.01,5.9736275],[1.02,6.1034889],[1.03,6.2333504],[1.04,6.3632119],[1.05,6.4930733],[1.06,6.6229348],[1.07,6.7527963],[1.08,6.8826577],[1.09,7.0125192],[1.1,7.1423806],[1.11,7.2722421],[1.12,7.4021036],[1.13,7.531965],[1.14,7.6618265],[1.15,7.791688],[1.16,7.9215494],[1.17,8.0514109],[1.18,8.1812723],[1.19,8.3111338],[1.2,8.4409953],[1.21,8.5708567],[1.22,8.7007182],[1.23,8.8305797],[1.24,8.9604411],[1.25,9.0903026],[1.26,9.2201641],[1.27,9.3500255],[1.28,9.479887],[1.29,9.6097484],[1.3,9.7396099],[1.31,9.8694714],[1.32,9.9993328],[1.33,10.1291943],[1.34,10.2590558],[1.35,10.3889172],[1.36,10.5187787],[1.37,10.6486401],[1.38,10.7785016],[1.39,10.9083631],[1.4,11.0382245],[1.41,11.168086],[1.42,11.2979475],[1.43,11.4278089],[1.44,11.5576704],[1.45,11.6875319],[1.46,11.8173933],[1.47,11.9472548],[1.48,12.0771163],[1.49,12.2069777],[1.5,12.3368392],[1.51,12.4667006],[1.52,12.5965621],[1.53,12.7264236],[1.54,12.856285],[1.55,12.9861465],[1.56,13.116008],[1.57,13.2458694],[1.58,13.3757309],[1.59,13.5055924],[1.6,13.6354538],[1.61,13.7653153],[1.62,13.8951768],[1.63,14.0250382],[1.64,14.1548997],[1.65,14.2847611],[1.66,14.4146226],[1.67,14.5444841],[1.68,14.6743455],[1.69,14.804207],[1.7,14.9340685],[1.71,15.0639299],[1.72,15.1937914],[1.73,15.3236529],[1.74,15.4535143],[1.75,15.5833758],[1.76,15.7127006],[1.77,15.8409697],[1.78,15.9682084],[1.79,16.0944413],[1.8,16.2196918]],"metrics":{"VTH fit (V)":0.55,"Hệ số fit":12.986146,"Sai lệch VTH (mV)":-2.3e-05},"deck":"Day 11 - mos-threshold-sqrt-fit - VDS=1.2 V\nVD d 0 1.2\nVG g 0 0\nVB b 0 0\nM1 d g 0 b nmod W=2u L=1u\n.model nmod NMOS (LEVEL=1 VTO=0.55 KP=160u GAMMA=0.48 PHI=0.7 LAMBDA=0.045)\n.control\nset wr_singlescale\nset wr_vecnames\ndc VG 0 1.8 0.01\nlet drain = -i(VD)\nwrdata trace.txt drain\nquit\n.endc\n.end\n"},{"value":1.8,"label":"1.8 V","points":181,"curve":[[0.0,0.0013454],[0.01,0.0013454],[0.02,0.0013454],[0.03,0.0013454],[0.04,0.0013454],[0.05,0.0013454],[0.06,0.0013454],[0.07,0.0013454],[0.08,0.0013454],[0.09,0.0013454],[0.1,0.0013454],[0.11,0.0013454],[0.12,0.0013454],[0.13,0.0013454],[0.14,0.0013454],[0.15,0.0013454],[0.16,0.0013454],[0.17,0.0013454],[0.18,0.0013454],[0.19,0.0013454],[0.2,0.0013454],[0.21,0.0013454],[0.22,0.0013454],[0.23,0.0013454],[0.24,0.0013454],[0.25,0.0013454],[0.26,0.0013454],[0.27,0.0013454],[0.28,0.0013454],[0.29,0.0013454],[0.3,0.0013454],[0.31,0.0013454],[0.32,0.0013454],[0.33,0.0013454],[0.34,0.0013454],[0.35,0.0013454],[0.36,0.0013454],[0.37,0.0013454],[0.38,0.0013454],[0.39,0.0013454],[0.4,0.0013454],[0.41,0.0013454],[0.42,0.0013454],[0.43,0.0013454],[0.44,0.0013454],[0.45,0.0013454],[0.46,0.0013454],[0.47,0.0013454],[0.48,0.0013454],[0.49,0.0013454],[0.5,0.0013454],[0.51,0.0013454],[0.52,0.0013454],[0.53,0.0013454],[0.54,0.0013454],[0.55,0.0013454],[0.56,0.1315211],[0.57,0.263032],[0.58,0.3945451],[0.59,0.5260588],[0.6,0.6575727],[0.61,0.7890867],[0.62,0.9206008],[0.63,1.0521149],[0.64,1.1836291],[0.65,1.3151433],[0.66,1.4466575],[0.67,1.5781717],[0.68,1.7096859],[0.69,1.8412001],[0.7,1.9727143],[0.71,2.1042286],[0.72,2.2357428],[0.73,2.367257],[0.74,2.4987713],[0.75,2.6302855],[0.76,2.7617997],[0.77,2.893314],[0.78,3.0248282],[0.79,3.1563425],[0.8,3.2878567],[0.81,3.419371],[0.82,3.5508852],[0.83,3.6823995],[0.84,3.8139137],[0.85,3.945428],[0.86,4.0769422],[0.87,4.2084565],[0.88,4.3399707],[0.89,4.471485],[0.9,4.6029992],[0.91,4.7345135],[0.92,4.8660277],[0.93,4.997542],[0.94,5.1290562],[0.95,5.2605705],[0.96,5.3920847],[0.97,5.523599],[0.98,5.6551132],[0.99,5.7866275],[1.0,5.9181418],[1.01,6.049656],[1.02,6.1811703],[1.03,6.3126845],[1.04,6.4441988],[1.05,6.575713],[1.06,6.7072273],[1.07,6.8387415],[1.08,6.9702558],[1.09,7.10177],[1.1,7.2332843],[1.11,7.3647986],[1.12,7.4963128],[1.13,7.6278271],[1.14,7.7593413],[1.15,7.8908556],[1.16,8.0223698],[1.17,8.1538841],[1.18,8.2853983],[1.19,8.4169126],[1.2,8.5484269],[1.21,8.6799411],[1.22,8.8114554],[1.23,8.9429696],[1.24,9.0744839],[1.25,9.2059981],[1.26,9.3375124],[1.27,9.4690267],[1.28,9.6005409],[1.29,9.7320552],[1.3,9.8635694],[1.31,9.9950837],[1.32,10.1265979],[1.33,10.2581122],[1.34,10.3896265],[1.35,10.5211407],[1.36,10.652655],[1.37,10.7841692],[1.38,10.9156835],[1.39,11.0471977],[1.4,11.178712],[1.41,11.3102263],[1.42,11.4417405],[1.43,11.5732548],[1.44,11.704769],[1.45,11.8362833],[1.46,11.9677975],[1.47,12.0993118],[1.48,12.2308261],[1.49,12.3623403],[1.5,12.4938546],[1.51,12.6253688],[1.52,12.7568831],[1.53,12.8883973],[1.54,13.0199116],[1.55,13.1514259],[1.56,13.2829401],[1.57,13.4144544],[1.58,13.5459686],[1.59,13.6774829],[1.6,13.8089971],[1.61,13.9405114],[1.62,14.0720257],[1.63,14.2035399],[1.64,14.3350542],[1.65,14.4665684],[1.66,14.5980827],[1.67,14.7295969],[1.68,14.8611112],[1.69,14.9926255],[1.7,15.1241397],[1.71,15.255654],[1.72,15.3871682],[1.73,15.5186825],[1.74,15.6501967],[1.75,15.781711],[1.76,15.9132253],[1.77,16.0447395],[1.78,16.1762538],[1.79,16.307768],[1.8,16.4392823]],"metrics":{"VTH fit (V)":0.55,"Hệ số fit":13.151425,"Sai lệch VTH (mV)":-3.4e-05},"deck":"Day 11 - mos-threshold-sqrt-fit - VDS=1.8 V\nVD d 0 1.8\nVG g 0 0\nVB b 0 0\nM1 d g 0 b nmod W=2u L=1u\n.model nmod NMOS (LEVEL=1 VTO=0.55 KP=160u GAMMA=0.48 PHI=0.7 LAMBDA=0.045)\n.control\nset wr_singlescale\nset wr_vecnames\ndc VG 0 1.8 0.01\nlet drain = -i(VD)\nwrdata trace.txt drain\nquit\n.endc\n.end\n"}],"pairUrl":"../mos-body-effect/"}]</script><script>const $=s=>document.querySelector(s);
+const items=JSON.parse($('#dataset').textContent);
+const pairing=[2,3,0,1,5,4,9,8,7,6];
+let id=items.length===1?0:-1, v=0, probe=0, mode=0, download;
+const lab=()=>items[id];
+const data=()=>lab().variants[v];
+const curve=()=>data().curve;
+const n=(x,d=3)=>Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const take=(i)=>Object.values(data().metrics)[i];
+const action=(k,value,label,extra='')=>`<button type="button" data-${k}="${value}" class="${extra}">${label}</button>`;
+const readings=(list)=>list.map(([title,value])=>`<div class="reading"><small>${title}</small><strong>${value}</strong></div>`).join('');
+const options=(name=lab().control)=>`<label class="select">${name}<select data-select>${lab().variants.map((d,i)=>`<option value="${i}" ${i===v?'selected':''}>${d.label}</option>`).join('')}</select></label>`;
+const tabs=(cls='tabs')=>`<div class="${cls}" aria-label="${lab().control}">${lab().variants.map((d,i)=>action('case',i,d.label,i===v?'active':'')).join('')}</div>`;
+const toggle=(opts)=>`<div class="tabs">${opts.map((t,i)=>action('mode',i,t,mode===i?'active':'')).join('')}</div>`;
+const valuePoint=()=>curve()[probe];
+const scale=(txt)=>`<label class="scrub">${txt}<output>${n(valuePoint()[0],2)}</output><input type="range" data-scrub min="0" max="${curve().length-1}" value="${probe}"></label>`;
+const shell=()=>`<figure><canvas aria-label="${lab().yaxis}, ${lab().xaxis}" role="img"></canvas><figcaption>${lab().yaxis} / ${lab().xaxis}</figcaption></figure>`;
+const metric=(key,val)=>`<div class="measure"><small>${key}</small><b>${val}</b></div>`;
+const choose=(i,label,cls='')=>action('case',i,label,`${cls} ${i===v?'active':''}`);
+const press=(i,label,cls='')=>action('mode',i,label,`${cls} ${i===mode?'active':''}`);
+const probes=(xs,captions)=>xs.map((x,i)=>action('probe',curve().findIndex(p=>p[0]>=x),captions[i])).join('');
+const formats=['Bàn hồi quy','Máy dò điểm gối','Mặt cắt MOSFET','So bề rộng kênh','Máy đo vi sai','Máy hiện sóng','Thước mức logic','Bàn thử tụ tải','Kính soi chồng dẫn','Buồng nhiệt'];
+const views=[
+ ()=>`<section class="fit-board"><aside class="fit-controls"><h2>Chọn VDS</h2>${lab().variants.map((r,i)=>choose(i,r.label,'dial-key')).join('')}
+ <div class="formula">√I<sub>D</sub> = a(V<sub>GS</sub> − V<sub>TH</sub>)</div>
+ ${press(0,'Toàn dải')}${press(1,'Cửa sổ 0,72–1,10 V')}</aside>
+ <div class="fit-paper">${shell()}<div class="fit-result">${metric('Giao điểm với trục VGS',n(take(0),4)+' V')}${metric('Sai lệch VTH',n(take(2),3)+' mV')}</div></div></section>`,
+ ()=>`<section class="knee-console"><div class="knee-top"><strong>ĐẦU DÒ VDS</strong>${options('Đặt VGS')}</div>${shell()}
+ <div class="knee-rail">${scale('Dịch đầu dò')}<div>${probes([.1,take(0),1.55],['Tuyến tính','Điểm gối','Bão hòa'])}</div></div>
+ <div class="knee-meters">${metric('VDS',n(valuePoint()[0])+' V')}${metric('ID',n(valuePoint()[1])+' µA')}${metric('ro',n(take(1),1)+' kΩ')}</div></section>`,
+ ()=>`<section class="section-device"><div class="sample-cross" style="--depth:${22+data().value*51}%">
+ <div class="electrodes"><b>S</b><b>G</b><b>D</b></div><div class="oxide"></div><div class="silicon"><i></i><span>Nền p</span><i></i><em>Vùng nghèo minh họa</em></div>
+ <div class="bias-contacts"><small>Chọn điện áp tại tiếp xúc nền</small><div>${lab().variants.map((r,i)=>choose(i,r.label,'contact')).join('')}</div></div></div>
+ <div class="body-report"><h2>Ngưỡng dịch lên</h2>${metric('VTH trích xuất',n(take(0),4)+' V')}${metric('ID tại VGS = 1,2 V',n(take(2),2)+' µA')}
+ <p>Độ sâu vùng nghèo trên hình chỉ dùng để minh họa xu hướng.</p>${press(mode?0:1,mode?'Ẩn họ đường cong':'Mở họ đường cong')}</div></section>${mode?shell():''}`,
+ ()=>`<section class="channel-bench"><div class="four-strips" aria-label="Chọn chiều rộng kênh">${lab().variants.map((d,i)=>choose(i,`<span style="--w:${d.value*9+9}%"></span><b>${d.label}</b>`,'channel')).join('')}</div>
+ <div class="eff-compare"><div>${metric('gm/ID tại 1 V',n(take(0),3)+' V⁻¹')}${metric('Dòng ID tại 1 V',n(take(1),1)+' µA')}</div>
+ <p>Rộng kênh hơn làm tăng ID. Hệ số gm/ID tại cùng VGS gần như trùng nhau trong mô hình này.</p>${press(mode?0:1,mode?'Đóng so đường cong':'So đường cong gm/ID và ID')}</div></section>
+ ${mode?`<div class="subview-controls">${press(1,'Dòng ID')}${press(2,'Hiệu suất gm/ID')}${shell()}</div>`:''}`,
+ ()=>`<section class="meter-console"><div class="face"><div class="lcd"><small>ĐIỆN TRỞ VI SAI</small><b>${n(valuePoint()[1],2)} Ω</b><span>${n(valuePoint()[0],2)} mA</span></div>
+ <div class="button-bank">${probes([.5,1,5,10,15],['0,5 mA','1 mA','5 mA','10 mA','15 mA'])}</div>${scale('Tinh chỉnh dòng')}</div>
+ <aside><h2>Điện trở nối tiếp</h2>${options('RS')}${metric('Điện áp tại điểm đo',n(valuePoint()[2],3)+' V')}<p>dV/dI thay đổi theo dòng phân cực ngay cả khi giữ RS.</p></aside></section>`,
+ ()=>`<section class="recovery-screen"><div class="crt"><div class="crt-label"><b>CH 1 · ID</b><span>Đảo cực 20 ns</span></div>${shell()}</div>
+ <aside><h2>Trigger</h2>${press(0,'FULL SWEEP')}${press(1,'ZOOM ĐẢO CỰC')}${options('Transit time TT')}${metric('Điện tích ngược',n(take(0),2)+' pC')}${metric('Đỉnh ngược',n(take(1),2)+' mA')}</aside></section>`,
+ ()=>`<section class="logic-ruler"><div class="supply-taps">${lab().variants.map((r,i)=>choose(i,r.label,'supply')).join('')}</div>
+ <h2>Vùng ngõ vào tại VDD ${data().label}</h2>
+ <div class="bands" style="--low:${take(0)/data().value*100}%;--transition:${(take(1)-take(0))/data().value*100}%"><div>LOW</div><div></div><div>HIGH</div></div>
+ <div class="band-notes">${metric('Biên nhiễu thấp',n(take(2),3)+' V')}${metric('VIL / VIH',n(take(0),3)+' / '+n(take(1),3)+' V')}${metric('Biên nhiễu cao',n(take(3),3)+' V')}</div>
+ ${press(mode?0:1,mode?'Đóng đường truyền':'Xem đường truyền VOUT theo VIN')}</section>${mode?shell():''}`,
+ ()=>`<section class="cap-station"><div class="cap-grid">${lab().variants.map((d,i)=>choose(i,`<span class="capacitor"><i></i><i></i></span><b>${d.label}</b>`,'capacitor-key')).join('')}</div>
+ <div class="energy-bars"><h2>Năng lượng trên một chu kỳ</h2>${[['Tích phân từ nguồn',take(0)],['CL × VDD²',take(1)]].map(([l,x])=>`<div><span>${l}</span><b>${n(x,2)} fJ</b><meter min="0" max="120" value="${x}"></meter></div>`).join('')}
+ ${press(mode?0:1,mode?'Ẩn đường tích lũy':'Mở đường tích lũy năng lượng')}</div></section>${mode?shell():''}`,
+ ()=>`<section class="overlap-compare"><div class="timing-head"><h2>Kính soi cửa sổ chồng dẫn</h2>${options('Slew ngõ vào')}</div>
+ <div class="timing-tape">${press(0,'CẠNH LÊN · khoảng 4 ns')}${press(1,'CẠNH XUỐNG · sau xung')}</div>
+ <div class="sc-output">${shell()}<aside>${metric('Đỉnh chồng dẫn',n(take(1),2)+' µA')}${metric('Năng lượng cả chu kỳ',n(take(0),2)+' fJ')}</aside></div></section>`,
+ ()=>`<section class="climate"><div class="thermal-rail">${lab().variants.map((d,i)=>choose(i,d.label,'thermal-node')).join('')}</div>
+ <div class="climate-display"><div class="chamber" style="--level:${(data().value+25)/150*100}%"><small>NHIỆT ĐỘ MÔ PHỎNG</small><b>${data().label}</b><i></i></div>
+ <div class="delay-dials">${metric('Ngõ ra xuống',n(take(0),1)+' ps')}${metric('Ngõ ra lên',n(take(1),1)+' ps')}${metric('Trung bình',n(take(2),1)+' ps')}</div></div>
+ <div class="time-reveal">${press(0,'Thu dạng sóng')}${press(1,'Cạnh xuống')}${press(2,'Cạnh lên')}</div></section>${mode?shell():''}`,
+];
+
+function chart(){
+ const canvas=$('canvas');
+ if(!canvas)return;
+ const css=getComputedStyle(document.body), fg=css.getPropertyValue('--fg').trim(), accent=css.getPropertyValue('--accent').trim();
+ const pale=css.getPropertyValue('--grid').trim(), hot=css.getPropertyValue('--alt').trim();
+ const w=canvas.clientWidth,h=canvas.clientHeight, ratio=window.devicePixelRatio||1;
+ if(!w||!h)return;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ const design=lab().design;
+ let dataSets=[{data:curve(),col:1,color:accent,width:2.6}], guides=[], marker;
+ let domain=[curve()[0][0],curve().at(-1)[0]];
+ if(design===0){
+   if(mode)domain=[.72,1.10];
+   const vt=take(0), a=take(1);
+   guides=[vt];dataSets.push({data:Array.from({length:16},(_,i)=>{const x=.5+i*.044;return [x,(x-vt)*a];}),col:1,color:hot,width:1.5});
+ }
+ if(design===1){guides=[take(0)];marker=valuePoint();}
+ if(design===2){
+   dataSets=[...lab().variants.filter((_,i)=>i!==v).map(d=>({data:d.curve,col:1,color:pale,width:1.6})),...dataSets];
+   guides=[take(0)];
+ }
+ if(design===3&&mode===1){dataSets[0].col=2;canvas.setAttribute('aria-label','ID tại VGS');canvas.parentNode.querySelector('figcaption').textContent='ID (µA) / VGS (V)';}
+ if(design===4){marker=valuePoint();}
+ if(design===5&&mode)domain=[18,40];
+ if(design===6)guides=[take(0),take(1)];
+ if(design===8)domain=mode?[11,17]:[3.7,7.2];
+ if(design===9){
+   dataSets.push({data:curve(),col:2,color:hot,width:1.5});
+   if(mode)domain=mode===1?[3.88,4.7]:[11.9,12.9];
+ }
+ const all=dataSets.flatMap(d=>d.data.filter(p=>p[0]>=domain[0]&&p[0]<=domain[1]).map(p=>p[d.col]));
+ const max=Math.max(...all,0), min=Math.min(...all,0), yr=(max-min)||1;
+ const L=49,R=w-11,T=15,B=h-25;
+ const X=x=>L+(x-domain[0])*(R-L)/(domain[1]-domain[0]);
+ const Y=y=>B-(y-(min-.04*yr))*(B-T)/(yr*1.08);
+ ctx.strokeStyle=pale;ctx.fillStyle=fg;ctx.font='11px monospace';
+ for(let i=0;i<=4;i++){
+   const x=L+(R-L)*i/4,y=T+(B-T)*i/4;
+   ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,B);ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+   ctx.fillText(n(domain[0]+(domain[1]-domain[0])*i/4,2),Math.min(x-8,R-24),B+17);
+   ctx.fillText(n(max+.04*yr-1.08*yr*i/4,1),2,y+4);
+ }
+ ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+ for(const item of dataSets){
+   ctx.strokeStyle=item.color;ctx.lineWidth=item.width;ctx.beginPath();
+   item.data.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[item.col])):ctx.moveTo(X(p[0]),Y(p[item.col])));
+   ctx.stroke();
+ }
+ ctx.strokeStyle=hot;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+ for(const gx of guides){ctx.beginPath();ctx.moveTo(X(gx),T);ctx.lineTo(X(gx),B);ctx.stroke();}
+ if(marker){ctx.fillStyle=hot;ctx.beginPath();ctx.arc(X(marker[0]),Y(marker[1]),4,0,2*Math.PI);ctx.fill();}
+ ctx.restore();
+}
+
+function render(focus=''){
+ const home=id<0;
+ document.body.dataset.view=home?'home':lab().design;
+ $('#catalog').hidden=!home;
+ $('#demo').hidden=home;
+ if(home){document.title='Linh kiện và CMOS · Đợt 11';return;}
+ const p=lab();
+ document.title=p.title+' · Đợt 11';
+ $('#title').textContent=p.title;
+ $('#topic').textContent=p.group+' · '+formats[p.design];
+ $('#note').textContent=p.note;
+ $('#instrument').innerHTML=views[p.design]();
+ $('#details').innerHTML=`<details><summary>Số liệu ca ${data().label} · ${n(data().points,0)} điểm ngspice</summary><dl>${Object.entries(data().metrics).map(([k,val])=>`<dt>${k}</dt><dd>${n(val,4)}</dd>`).join('')}</dl></details>`;
+ const pair=items.findIndex(x=>x.design===pairing[p.design]);
+ $('#pair').hidden=pair<0 && !p.pairUrl;
+ if(p.pairUrl&&pair<0)$('#pair').innerHTML=`<a href="${p.pairUrl}">Mở demo cùng cặp ↗</a>`;
+ else if(pair>=0)$('#pair').innerHTML=action('open',pair,items[pair].title+' ↗');
+ if(download)URL.revokeObjectURL(download);
+ download=URL.createObjectURL(new Blob([data().deck],{type:'text/plain'}));
+ $('#source').href=download;
+ $('#source').download=p.slug+'-'+(v+1)+'.cir';
+ chart();
+ if(focus)$(focus)?.focus({preventScroll:true});
+}
+$('#tiles').innerHTML=items.map((d,i)=>action('open',i,`<small>${d.group}</small><strong>${d.title}</strong>`,'tile kind'+d.design)).join('');
+if(items.length===1)$('#home').hidden=true;
+function defaultProbe(){
+ probe=lab().design===4?Math.max(0,curve().findIndex(x=>x[0]>=10)):0;
+}
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.open!==undefined){id=Number(b.dataset.open);v=0;mode=0;if(id>=0)defaultProbe();render();window.scrollTo(0,0);$(id<0?'#catalog h1':'#title').focus({preventScroll:true});}
+ if(b.dataset.probe!==undefined){probe=Math.max(0,Number(b.dataset.probe));render(`[data-probe="${probe}"]`);}
+ if(b.dataset.case!==undefined){v=Number(b.dataset.case);defaultProbe();render(`[data-case="${v}"]`);}
+ if(b.dataset.mode!==undefined){mode=Number(b.dataset.mode);render(`[data-mode="${mode}"]`);}
+});
+$('#instrument').addEventListener('change',e=>{
+ if(e.target.matches('[data-select]')){v=Number(e.target.value);defaultProbe();render('[data-select]');}
+ if(e.target.matches('[data-scrub]')){probe=Number(e.target.value);render('[data-scrub]');}
+});
+window.addEventListener('resize',()=>{if(id>=0)chart()});
+if(id>=0)defaultProbe();
+render();
+</script></body></html>

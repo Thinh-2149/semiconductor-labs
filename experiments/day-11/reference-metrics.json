@@ -1,0 +1,193 @@
+{
+  "mos-threshold-sqrt-fit": [
+    {
+      "VTH fit (V)": 0.55,
+      "Hệ số fit": 12.902713,
+      "Sai lệch VTH (mV)": -1.8e-05
+    },
+    {
+      "VTH fit (V)": 0.55,
+      "Hệ số fit": 12.986146,
+      "Sai lệch VTH (mV)": -2.3e-05
+    },
+    {
+      "VTH fit (V)": 0.55,
+      "Hệ số fit": 13.151425,
+      "Sai lệch VTH (mV)": -3.4e-05
+    }
+  ],
+  "mos-output-knee": [
+    {
+      "VDS điểm gối (V)": 0.35,
+      "ro vùng bão hòa (kΩ)": 1133.786848,
+      "ID ở 1,8 V (µA)": 21.187602
+    },
+    {
+      "VDS điểm gối (V)": 0.65,
+      "ro vùng bão hòa (kΩ)": 328.731098,
+      "ID ở 1,8 V (µA)": 73.075602
+    },
+    {
+      "VDS điểm gối (V)": 1.05,
+      "ro vùng bão hòa (kΩ)": 125.976316,
+      "ID ở 1,8 V (µA)": 190.688402
+    }
+  ],
+  "mos-body-effect": [
+    {
+      "VTH fit (V)": 0.55,
+      "VTH dự báo (V)": 0.55,
+      "ID tại 1,2 V (µA)": 71.858801
+    },
+    {
+      "VTH fit (V)": 0.628403,
+      "VTH dự báo (V)": 0.628403,
+      "ID tại 1,2 V (µA)": 55.569035
+    },
+    {
+      "VTH fit (V)": 0.695687,
+      "VTH dự báo (V)": 0.695687,
+      "ID tại 1,2 V (µA)": 43.256654
+    },
+    {
+      "VTH fit (V)": 0.75556,
+      "VTH dự báo (V)": 0.75556,
+      "ID tại 1,2 V (µA)": 33.595305
+    }
+  ],
+  "mos-gm-id-width": [
+    {
+      "gm/ID tại 1 V (V⁻¹)": 4.444444,
+      "ID tại 1 V (µA)": 17.220601,
+      "W (µm)": 1
+    },
+    {
+      "gm/ID tại 1 V (V⁻¹)": 4.444444,
+      "ID tại 1 V (µA)": 34.441201,
+      "W (µm)": 2
+    },
+    {
+      "gm/ID tại 1 V (V⁻¹)": 4.444444,
+      "ID tại 1 V (µA)": 68.882401,
+      "W (µm)": 4
+    },
+    {
+      "gm/ID tại 1 V (V⁻¹)": 4.444444,
+      "ID tại 1 V (µA)": 137.764801,
+      "W (µm)": 8
+    }
+  ],
+  "diode-series-differential": [
+    {
+      "r tại 10 mA (Ω)": 3.113895,
+      "r theo công thức (Ω)": 3.1138,
+      "VD tại 10 mA (V)": 0.857709
+    },
+    {
+      "r tại 10 mA (Ω)": 8.103895,
+      "r theo công thức (Ω)": 8.1038,
+      "VD tại 10 mA (V)": 0.907609
+    },
+    {
+      "r tại 10 mA (Ω)": 28.1039,
+      "r theo công thức (Ω)": 28.1038,
+      "VD tại 10 mA (V)": 1.107609
+    }
+  ],
+  "diode-recovery-charge": [
+    {
+      "Điện tích ngược (pC)": 0.0,
+      "Đỉnh dòng ngược (mA)": 0.0,
+      "Dòng thuận đầu (mA)": 6.543222
+    },
+    {
+      "Điện tích ngược (pC)": 12.11867,
+      "Đỉnh dòng ngược (mA)": 56.557357,
+      "Dòng thuận đầu (mA)": 6.543222
+    },
+    {
+      "Điện tích ngược (pC)": 49.247346,
+      "Đỉnh dòng ngược (mA)": 56.736554,
+      "Dòng thuận đầu (mA)": 6.543222
+    }
+  ],
+  "inverter-noise-margin-vdd": [
+    {
+      "VIL (V)": 0.586549,
+      "VIH (V)": 0.61362,
+      "NM thấp (V)": 0.586549,
+      "NM cao (V)": 0.58638
+    },
+    {
+      "VIL (V)": 0.69628,
+      "VIH (V)": 0.804648,
+      "NM thấp (V)": 0.69628,
+      "NM cao (V)": 0.695352
+    },
+    {
+      "VIL (V)": 0.805341,
+      "VIH (V)": 0.996581,
+      "NM thấp (V)": 0.805341,
+      "NM cao (V)": 0.803419
+    },
+    {
+      "VIL (V)": 0.913841,
+      "VIH (V)": 1.189344,
+      "NM thấp (V)": 0.913841,
+      "NM cao (V)": 0.910656
+    }
+  ],
+  "inverter-switch-energy-load": [
+    {
+      "Năng lượng nguồn (fJ)": 16.451539,
+      "CL·VDD² (fJ)": 16.2,
+      "Chênh so với CL·VDD² (%)": 1.55271
+    },
+    {
+      "Năng lượng nguồn (fJ)": 48.711969,
+      "CL·VDD² (fJ)": 48.6,
+      "Chênh so với CL·VDD² (%)": 0.230389
+    },
+    {
+      "Năng lượng nguồn (fJ)": 113.453598,
+      "CL·VDD² (fJ)": 113.4,
+      "Chênh so với CL·VDD² (%)": 0.047265
+    }
+  ],
+  "inverter-slew-overlap": [
+    {
+      "Năng lượng chồng dẫn (fJ)": 0.608372,
+      "Đỉnh chồng dẫn (µA)": 10.126406
+    },
+    {
+      "Năng lượng chồng dẫn (fJ)": 4.120157,
+      "Đỉnh chồng dẫn (µA)": 15.545026
+    },
+    {
+      "Năng lượng chồng dẫn (fJ)": 18.61899,
+      "Đỉnh chồng dẫn (µA)": 18.261132
+    }
+  ],
+  "inverter-delay-temperature": [
+    {
+      "tPHL (ps)": 86.581827,
+      "tPLH (ps)": 87.212447,
+      "Trung bình (ps)": 86.897137
+    },
+    {
+      "tPHL (ps)": 95.410775,
+      "tPLH (ps)": 94.55525,
+      "Trung bình (ps)": 94.983012
+    },
+    {
+      "tPHL (ps)": 103.245543,
+      "tPLH (ps)": 100.616269,
+      "Trung bình (ps)": 101.930906
+    },
+    {
+      "tPHL (ps)": 110.081941,
+      "tPLH (ps)": 105.281735,
+      "Trung bình (ps)": 107.681838
+    }
+  ]
+}

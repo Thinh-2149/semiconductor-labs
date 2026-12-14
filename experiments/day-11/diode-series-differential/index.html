@@ -1,0 +1,357 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linh kiện và CMOS · Đợt 11</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:system-ui,sans-serif}
+body{--bg:#e7ebe2;--fg:#1d3932;--paper:#f6f8f0;--line:#637b6a;--accent:#316651;--alt:#a75635;--grid:#becdc2;background:var(--bg);color:var(--fg);margin:0;min-height:100vh}
+body[data-view="0"]{--bg:#151d34;--fg:#edf0ff;--paper:#242e4d;--line:#7985be;--accent:#a9caff;--alt:#ffbe92;--grid:#49608b;color-scheme:dark}
+body[data-view="1"]{--bg:#e4f1ed;--fg:#173b31;--paper:#f7fdf7;--line:#61887c;--accent:#116c57;--alt:#9f432d;--grid:#a3bfb7}
+body[data-view="2"]{--bg:#26201d;--fg:#ffede2;--paper:#483431;--line:#b38977;--accent:#ffc28a;--alt:#a8f1df;--grid:#9d7466;color-scheme:dark}
+body[data-view="3"]{--bg:#ecf0ff;--fg:#202850;--paper:#fafbff;--line:#8183b1;--accent:#5649bd;--alt:#8b4923;--grid:#c8c9dd}
+body[data-view="4"]{--bg:#efe3c8;--fg:#382c1e;--paper:#fff7dd;--line:#9e8661;--accent:#7d4c21;--alt:#495e87;--grid:#caba9a}
+body[data-view="5"]{--bg:#111f23;--fg:#d6faff;--paper:#233e44;--line:#769fa7;--accent:#9df2ec;--alt:#ffa693;--grid:#3e6770;color-scheme:dark}
+body[data-view="6"]{--bg:#dfe8eb;--fg:#203341;--paper:#f4f8fa;--line:#6c8296;--accent:#245786;--alt:#8e337e;--grid:#c0ccd3}
+body[data-view="7"]{--bg:#2a1b31;--fg:#ffe9fb;--paper:#45314b;--line:#b68caf;--accent:#ffafe3;--alt:#abffd7;--grid:#775d7c;color-scheme:dark}
+body[data-view="8"]{--bg:#f4d8c8;--fg:#462722;--paper:#fff0e3;--line:#986859;--accent:#ad4636;--alt:#3d6557;--grid:#cba99b}
+body[data-view="9"]{--bg:#172a3a;--fg:#e7f6ff;--paper:#263f52;--line:#7996aa;--accent:#96ecff;--alt:#ffad87;--grid:#527387;color-scheme:dark}
+main{width:min(1050px,calc(100% - 32px));margin:auto;padding:27px 0 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6.6vw,4.65rem);line-height:1;letter-spacing:-.048em}
+h1:focus{outline:none}
+h2{font-size:clamp(1.03rem,3vw,1.45rem)}
+label,small,figcaption{font-size:.85rem}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,select{background:var(--paper);border:1px solid var(--line);padding:.53rem .7rem;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.active{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);font-weight:700}
+input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:11px;font-size:.88rem}
+.head,.lead{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:end;margin:32px 0 22px}
+.head p,.lead p{line-height:1.55}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tile{min-height:105px;display:grid;align-content:center;gap:6px;text-align:left;background:var(--tile,#f0f8e8)}
+.kind0{--tile:#e5e7fb}.kind1{--tile:#d7eee6}.kind2{--tile:#f2d8c7}.kind3{--tile:#e8e7ff}.kind4{--tile:#f4e8c4}.kind5{--tile:#dcefea}.kind6{--tile:#e2ecf6}.kind7{--tile:#efdcef}.kind8{--tile:#f9dacc}.kind9{--tile:#dce8f6}
+figure{margin:0;min-width:0;background:var(--paper);padding:11px}
+canvas{display:block;width:100%;height:clamp(190px,30vw,315px)}
+figcaption{margin:5px 0 0}
+.reading{min-width:0}
+.reading small,.reading strong{display:block}
+.reading strong{font:700 clamp(1rem,3.3vw,1.65rem) monospace;overflow-wrap:anywhere}
+.tabs,.stacked{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.stacked{display:grid}
+.select,.scrub{display:grid;gap:5px;min-width:0}
+.select select{max-width:100%;min-width:0}
+.scrub output{font:700 1.1rem monospace}
+.fit{display:grid;grid-template-columns:.65fr 1.4fr;gap:12px}
+.fit-output{background:var(--paper);padding:16px;border-top:5px solid var(--accent);display:grid;align-content:center}
+.fit-output b{display:block;font:bold clamp(1.8rem,5vw,4rem) monospace;letter-spacing:-.06em}
+.fit-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.probe-station,.diode-meter{display:grid;grid-template-columns:.72fr 1.4fr;gap:13px}
+.probe-station aside,.diode-meter aside{display:grid;gap:9px;align-content:start;background:var(--paper);padding:13px}
+.probe-station section p{margin:7px 0}
+.substrate{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:12px}
+.well{border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-content:center;text-align:center;background:linear-gradient(#432b28 54%,#825b53 55%);padding:13px;gap:10px}
+.well div,.well strong{grid-column:1/-1}
+.well div{justify-self:center;border-bottom:4px double #f2cb9b;padding:4px 17px;font:700 1rem monospace}
+.well span{background:#b47955;color:#211510;padding:.32rem}
+.well strong{margin-top:11px}
+.substrate aside{background:var(--paper);padding:10px}
+.width-view{display:grid;grid-template-columns:1fr .65fr;gap:12px;margin-bottom:8px}
+.wafer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.wafer button{padding:5px 3px;min-width:0;font-size:.8rem;display:grid;justify-items:center;align-content:center;gap:5px}
+.wafer button i{width:var(--width);height:34px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px);border:1px solid var(--line)}
+.eff{display:grid;gap:7px}
+.diode-meter aside{border:6px double var(--line);align-content:center}
+.diode-meter aside>strong{font:800 clamp(2rem,7vw,4.8rem) monospace;color:var(--accent)}
+.recover{background:#16282c;border:7px solid #35555d;padding:12px;font-family:Consolas,monospace}
+.scope-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.margin-sheet{display:grid;gap:10px}
+.margin-rail{height:26px;display:grid;grid-template-columns:var(--lo) calc(var(--hi) - var(--lo)) 1fr;border:1px solid var(--line)}
+.margin-rail span{background:#79abc3}.margin-rail span:nth-child(2){background:repeating-linear-gradient(45deg,#f5f7f9 0 4px,#aabac6 4px 5px)}.margin-rail span:nth-child(3){background:#b893cb}
+.margin-labels,.energy aside{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.margin-sheet>.select{justify-self:start}
+.energy{display:grid;gap:10px}
+.energy-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.energy-row button{padding:8px 5px;display:grid;gap:4px;text-align:left}
+.energy-row meter{width:100%;height:13px}
+.overlap{display:grid;grid-template-columns:.7fr 1.5fr;gap:12px}
+.edge-bank{background:var(--paper);padding:14px;border-left:5px solid var(--alt)}
+.overlap-plot p{margin:8px}
+.thermal{display:grid;grid-template-columns:45px .66fr 1.5fr;gap:12px}
+.thermal aside{display:grid;align-content:center;gap:9px}
+.thermal aside>strong{font:bold 1.5rem monospace}
+.thermometer{border:2px solid var(--line);border-radius:30px;position:relative;overflow:hidden;background:#152432}
+.thermometer i{position:absolute;bottom:0;width:100%;height:var(--mercury);background:linear-gradient(#ffbd8b,#ab4c55)}
+#details{border-block:1px solid var(--line);padding:9px 0;margin:18px 0 10px}
+#details summary{cursor:pointer}
+dl{display:grid;grid-template-columns:2fr 1fr;gap:6px 10px;max-width:450px}
+dd{margin:0}
+footer{font-size:.85rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer>span{margin-right:auto}
+@media(max-width:800px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){
+ main{width:calc(100% - 24px)}
+ .head,.lead,.fit,.probe-station,.diode-meter,.width-view,.overlap{grid-template-columns:1fr;gap:9px}
+ #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .substrate{gap:8px}.thermal{grid-template-columns:28px 1fr}.thermal section{grid-column:1/-1}
+ .energy-row button{font-size:.82rem}
+}
+body[data-view="0"]{--bg:#eee9fc;--fg:#271b45;--paper:#fbf8ff;--line:#8c7cad;--accent:#56418e;--alt:#b55432;--grid:#cac0e0;color-scheme:light}
+body[data-view="1"]{--bg:#112a2d;--fg:#e1f4e9;--paper:#193e3e;--line:#6ca494;--accent:#a5f4c8;--alt:#ffc16d;--grid:#426c61;color-scheme:dark}
+body[data-view="2"]{--bg:#f7dfc6;--fg:#40241a;--paper:#fff4db;--line:#946044;--accent:#ad4f33;--alt:#25635b;--grid:#d8a98d;color-scheme:light}
+body[data-view="3"]{--bg:#162733;--fg:#e8f1ff;--paper:#233c4e;--line:#7095ae;--accent:#9aebf1;--alt:#ffc497;--grid:#547784;color-scheme:dark}
+body[data-view="4"]{--bg:#ded9c8;--fg:#30281e;--paper:#f7edcc;--line:#8b7756;--accent:#7d4c21;--alt:#495e87;--grid:#caba9a}
+body[data-view="5"]{--bg:#19202a;--fg:#e5fcff;--paper:#142c31;--line:#6b98a9;--accent:#9bf1d3;--alt:#ffa693;--grid:#3b6469}
+body[data-view="6"]{--bg:#efeffb;--fg:#262348;--paper:#fffaff;--line:#8d7999;--accent:#435eb1;--alt:#9e3b71;--grid:#c5bcd8}
+body[data-view="7"]{--bg:#dac6bf;--fg:#3c2533;--paper:#fff4e9;--line:#a26d77;--accent:#9d3d59;--alt:#126b58;--grid:#d3aeb2;color-scheme:light}
+body[data-view="8"]{--bg:#192830;--fg:#e1f1e7;--paper:#284049;--line:#7e9b8f;--accent:#fbbe95;--alt:#aeebc7;--grid:#58756c;color-scheme:dark}
+body[data-view="9"]{--bg:#172338;--fg:#e9f4ff;--paper:#253b5a;--line:#779bc3;--accent:#94ddff;--alt:#ffad87;--grid:#4f6b8a}
+.head small{display:block;margin-bottom:5px;font-weight:650}
+.measure{padding:5px 0;min-width:0}
+.measure small,.measure b{display:block}
+.measure b{font:700 clamp(1rem,3vw,1.55rem) monospace}
+.fit-board{display:grid;grid-template-columns:.58fr 1.5fr;gap:14px}
+.fit-controls{align-content:start;background:var(--paper);border-left:5px solid var(--accent);padding:14px;display:grid;gap:7px}
+.fit-controls h2{margin-bottom:6px}
+.formula{font:700 1rem monospace;margin:6px 0;border-bottom:1px solid var(--line);padding:8px 0}
+.fit-paper{border:1px solid var(--line);min-width:0}
+.fit-result,.knee-meters,.band-notes,.delay-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 13px}
+.fit-result{grid-template-columns:1fr 1fr;background:var(--paper)}
+.knee-console{background:var(--paper);padding:14px;border:4px double var(--line);font-family:Consolas,monospace}
+.knee-top{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.knee-rail{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;align-items:end}
+.knee-rail div,.button-bank,.supply-taps,.time-reveal,.timing-tape,.bias-contacts div{display:flex;flex-wrap:wrap;gap:6px}
+.knee-meters{border-top:1px solid var(--line);margin-top:8px}
+.section-device{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:stretch}
+.sample-cross{background:var(--paper);padding:14px;border-bottom:6px solid #ae7150}
+.electrodes{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:end;gap:8px}
+.electrodes b{background:#c88a61;padding:8px}.electrodes b:nth-child(2){background:#6d463a;color:white;margin-bottom:6px;padding:12px}
+.oxide{height:8px;background:#f2e7aa;border-block:1px solid #b68c58}
+.silicon{position:relative;min-height:110px;background:linear-gradient(#dcb392 0 var(--depth),#eec29b var(--depth));border:2px solid #b38159;display:grid;grid-template-columns:1fr 1fr 1fr;justify-items:center}
+.silicon i{width:70%;height:27px;background:#9eb6c7;border-radius:0 0 12px 12px;border:1px solid #778c9c}
+.silicon span{align-self:start;margin:5px}
+.silicon em{position:absolute;bottom:5px;right:8px;font-size:.78rem}
+.bias-contacts{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+.bias-contacts div{margin-top:5px}
+.body-report,.eff-compare,.energy-bars{display:grid;gap:8px;align-content:center}
+.body-report p,.eff-compare p{font-size:.88rem;line-height:1.45}
+.channel-bench{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.four-strips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:170px}
+.channel{display:grid;justify-items:center;align-items:center;gap:4px;padding:9px 3px}
+.channel span{height:77px;width:var(--w);background:repeating-linear-gradient(90deg,var(--accent) 0 2px,#314f62 2px 5px);border:1px solid var(--line)}
+.eff-compare>div{display:grid;gap:5px}
+.subview-controls{margin-top:10px}
+.meter-console{display:grid;grid-template-columns:1.45fr .85fr;gap:15px}
+.face{padding:16px;border-radius:16px;background:#514938;color:#f6f1d4;display:grid;gap:13px;border:7px solid #85765f}
+.face button{background:#645443;color:#f6f1d4}
+.lcd{background:#d2dfae;color:#223019;border:4px inset #9a9a72;padding:9px;font-family:Consolas,monospace}
+.lcd b{display:block;font-size:clamp(1.6rem,6vw,3.85rem)}
+.meter-console aside{background:var(--paper);display:grid;gap:9px;align-content:center;padding:14px}
+.recovery-screen{display:grid;grid-template-columns:1.6fr .7fr;gap:10px;background:#2b4351;border:5px solid #476276;padding:12px}
+.crt{border:4px inset #617e83;border-radius:12px;min-width:0;background:var(--paper);overflow:hidden}
+.crt-label{display:flex;justify-content:space-between;gap:6px;font:700 .8rem Consolas,monospace;padding:8px}
+.recovery-screen aside{display:grid;gap:6px;align-content:start}
+.logic-ruler{background:var(--paper);display:grid;gap:12px;padding:16px;border-left:5px solid var(--alt)}
+.bands{display:grid;grid-template-columns:var(--low) var(--transition) 1fr;height:50px;font:700 1rem monospace;text-align:center;align-items:stretch}
+.bands div{display:grid;align-items:center;background:#6e99c8;color:#16244b}
+.bands div:nth-child(2){background:repeating-linear-gradient(45deg,#e7d5ed 0 4px,#ae88b6 4px 6px)}
+.bands div:nth-child(3){background:#bc9bd0;color:#382242}
+.band-notes{padding:0}
+.cap-station{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.capacitor-key{border-radius:1px;border-top:5px solid var(--line);display:grid;justify-items:center;align-content:center;gap:8px;padding:10px 3px}
+.capacitor{display:grid;gap:6px;justify-items:center;width:100%}
+.capacitor i{height:4px;width:75%;background:var(--accent)}
+.energy-bars{background:var(--paper);padding:16px}
+.energy-bars>div{display:grid;grid-template-columns:1fr auto;gap:5px}
+meter{width:100%;grid-column:1/-1}
+.timing-head{display:flex;align-items:end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.timing-tape{border-block:1px dashed var(--line);margin:10px 0;padding:8px 0}
+.sc-output{display:grid;grid-template-columns:1.6fr .65fr;gap:10px}
+.sc-output aside{border-left:4px solid var(--alt);padding:9px;background:var(--paper)}
+.thermal-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.thermal-rail button{padding:6px 3px}
+.climate-display{display:grid;grid-template-columns:.8fr 1.1fr;gap:12px;background:var(--paper);padding:12px;border:1px solid var(--line)}
+.chamber{position:relative;display:grid;align-content:center;gap:8px;overflow:hidden;min-height:90px;padding:12px;background:#1b2c48}
+.chamber b{font:800 clamp(1.4rem,4vw,2.9rem) monospace;z-index:1}
+.chamber small{z-index:1}
+.chamber i{position:absolute;bottom:0;width:100%;height:var(--level);background:linear-gradient(#93535d,#3d4d83);opacity:.76}
+.time-reveal{margin:9px 0}
+body[data-view="1"] h1,body[data-view="5"] h1,body[data-view="8"] h1{font-family:Consolas,monospace}
+body[data-view="2"] h1,body[data-view="4"] h1,body[data-view="7"] h1{font-family:Georgia,serif}
+body[data-view="6"] .head,body[data-view="9"] .head{grid-template-columns:1fr}
+@media(max-width:590px){
+ .fit-board,.section-device,.channel-bench,.meter-console,.recovery-screen,.cap-station,.sc-output,.climate-display{grid-template-columns:1fr;gap:8px}
+ .fit-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.fit-controls h2,.fit-controls .formula{grid-column:1/-1}
+ .fit-controls button{padding:7px 3px;font-size:.8rem}
+ .knee-rail{grid-template-columns:1fr;gap:6px}
+ .four-strips{min-height:122px}
+}
+</style></head><body><main>
+<section id="catalog"><nav><b>Thinh-2149 · Đợt 11</b><span>14/12/2026</span></nav>
+<header class="lead"><h1 tabindex="-1">Linh kiện và CMOS</h1><p>Mười dụng cụ cho MOSFET, diode và CMOS. Chọn một bài để trực tiếp đổi phân cực, đặt đầu dò hoặc kiểm tra dạng sóng.</p></header><div id="tiles"></div></section>
+<article id="demo" hidden><nav><button type="button" data-open="-1" id="home">← Tất cả demo</button><b id="topic"></b></nav>
+<header class="head"><h1 id="title" tabindex="-1"></h1><p id="note"></p></header>
+<div id="instrument"></div><div id="details"></div>
+<footer><span>14/12/2026 · ngspice · mô hình giáo dục, số liệu mô phỏng</span><span id="pair" hidden></span><a id="source" download="case.cir">Netlist của ca ↗</a><a href="https://github.com/Thinh-2149/semiconductor-labs/tree/main/experiments/day-11/diode-series-differential">Source và kết quả ↗</a></footer>
+</article></main><script id="dataset" type="application/json">[{"design":4,"slug":"diode-series-differential","title":"Điện trở vi sai diode","group":"Diode","control":"RS","note":"Tìm độ dốc dV/dI tại dòng chọn. Dòng phân cực được quét trực tiếp.","xaxis":"ID (mA)","yaxis":"dV/dI (Ω)","variants":[{"value":0.01,"label":"0.01 Ω","points":200,"curve":[[0.1,215.34743,0.7146829],[0.2,170.575185,0.7362176],[0.3,108.4854,0.7487979],[0.4,79.62553,0.7579147],[0.5,62.01119,0.764723],[0.6,51.830545,0.7703169],[0.7,44.56579,0.7750891],[0.8,38.97529,0.7792301],[0.9,34.619005,0.7828842],[1.0,31.140545,0.7861539],[1.1,28.29775,0.7891123],[1.2,25.930965,0.7918134],[1.3,23.92995,0.7942985],[1.4,22.216005,0.7965994],[1.5,20.73147,0.7987417],[1.6,19.43316,0.8007457],[1.7,18.288085,0.8026283],[1.8,17.2706,0.8044033],[1.9,16.36051,0.8060824],[2.0,15.54165,0.8076754],[2.1,14.80094,0.8091907],[2.2,14.12771,0.8106356],[2.3,13.51313,0.8120163],[2.4,12.94985,0.8133382],[2.5,12.43171,0.8146063],[2.6,11.95348,0.8158246],[2.7,11.510725,0.816997],[2.8,11.09964,0.8181267],[2.9,10.716935,0.8192169],[3.0,10.35977,0.8202701],[3.1,10.025675,0.8212888],[3.2,9.71248,0.8222753],[3.3,9.418285,0.8232313],[3.4,9.141415,0.8241589],[3.5,8.88037,0.8250596],[3.6,8.633845,0.825935],[3.7,8.400655,0.8267864],[3.8,8.179745,0.8276151],[3.9,7.970175,0.8284223],[4.0,7.771085,0.8292091],[4.1,7.581715,0.8299766],[4.2,7.40137,0.8307255],[4.3,7.229415,0.8314568],[4.4,7.065275,0.8321714],[4.5,6.90844,0.8328699],[4.6,6.75843,0.8335531],[4.7,6.614805,0.8342216],[4.8,6.477165,0.834876],[4.9,6.34514,0.835517],[5.0,6.218405,0.8361451],[5.1,6.09664,0.8367607],[5.2,5.97956,0.8373644],[5.3,5.866905,0.8379566],[5.4,5.758415,0.8385378],[5.5,5.653875,0.8391083],[5.6,5.55307,0.8396685],[5.7,5.4558,0.8402189],[5.8,5.36189,0.8407597],[5.9,5.271165,0.8412913],[6.0,5.183465,0.8418139],[6.1,5.098635,0.842328],[6.2,5.016545,0.8428337],[6.3,4.937065,0.8433313],[6.4,4.860065,0.8438211],[6.5,4.785435,0.8443033],[6.6,4.713075,0.8447782],[6.7,4.64287,0.8452459],[6.8,4.574725,0.8457067],[6.9,4.50856,0.8461608],[7.0,4.444285,0.8466084],[7.1,4.381825,0.8470497],[7.2,4.321095,0.8474848],[7.3,4.26203,0.8479139],[7.4,4.20457,0.8483372],[7.5,4.148635,0.8487548],[7.6,4.09417,0.8491669],[7.7,4.04112,0.8495737],[7.8,3.989435,0.8499752],[7.9,3.93906,0.8503716],[8.0,3.88994,0.850763],[8.1,3.84203,0.8511495],[8.2,3.795295,0.8515314],[8.3,3.74969,0.8519086],[8.4,3.705165,0.8522813],[8.5,3.661685,0.8526496],[8.6,3.61922,0.8530137],[8.7,3.57773,0.8533735],[8.8,3.537185,0.8537292],[8.9,3.497555,0.8540809],[9.0,3.458795,0.8544287],[9.1,3.420895,0.8547727],[9.2,3.38382,0.8551129],[9.3,3.347535,0.8554494],[9.4,3.31203,0.8557824],[9.5,3.27727,0.8561118],[9.6,3.24323,0.8564379],[9.7,3.209895,0.8567605],[9.8,3.17724,0.8570798],[9.9,3.14525,0.8573959],[10.0,3.113895,0.8577089],[10.1,3.08316,0.8580187],[10.2,3.05303,0.8583255],[10.3,3.02348,0.8586293],[10.4,2.994505,0.8589302],[10.5,2.96608,0.8592282],[10.6,2.93819,0.8595234],[10.7,2.910825,0.8598159],[10.8,2.88396,0.8601056],[10.9,2.857595,0.8603927],[11.0,2.831705,0.8606771],[11.1,2.80628,0.860959],[11.2,2.781315,0.8612384],[11.3,2.75679,0.8615153],[11.4,2.732695,0.8617897],[11.5,2.709015,0.8620618],[11.6,2.685745,0.8623315],[11.7,2.662875,0.8625989],[11.8,2.640395,0.8628641],[11.9,2.61829,0.863127],[12.0,2.59655,0.8633878],[12.1,2.575175,0.8636463],[12.2,2.55415,0.8639028],[12.3,2.53346,0.8641572],[12.4,2.51311,0.8644095],[12.5,2.493085,0.8646598],[12.6,2.473375,0.8649081],[12.7,2.45398,0.8651545],[12.8,2.434885,0.8653989],[12.9,2.41609,0.8656414],[13.0,2.39758,0.8658821],[13.1,2.37935,0.866121],[13.2,2.3614,0.866358],[13.3,2.34372,0.8665932],[13.4,2.326305,0.8668267],[13.5,2.309145,0.8670585],[13.6,2.29224,0.8672886],[13.7,2.27558,0.8675169],[13.8,2.259165,0.8677437],[13.9,2.24298,0.8679688],[14.0,2.22703,0.8681923],[14.1,2.21131,0.8684142],[14.2,2.1958,0.8686345],[14.3,2.180515,0.8688533],[14.4,2.165445,0.8690706],[14.5,2.15058,0.8692864],[14.6,2.13592,0.8695008],[14.7,2.121455,0.8697136],[14.8,2.107185,0.869925],[14.9,2.09311,0.8701351],[15.0,2.079225,0.8703437],[15.1,2.06552,0.8705509],[15.2,2.051995,0.8707568],[15.3,2.03865,0.8709613],[15.4,2.02548,0.8711645],[15.5,2.012475,0.8713664],[15.6,1.999635,0.871567],[15.7,1.98696,0.8717663],[15.8,1.97445,0.8719644],[15.9,1.962095,0.8721612],[16.0,1.949895,0.8723568],[16.1,1.937845,0.8725512],[16.2,1.92594,0.8727444],[16.3,1.91419,0.8729364],[16.4,1.90258,0.8731272],[16.5,1.89111,0.8733169],[16.6,1.879775,0.8735054],[16.7,1.86858,0.8736928],[16.8,1.857515,0.8738792],[16.9,1.84658,0.8740644],[17.0,1.83578,0.8742485],[17.1,1.825105,0.8744315],[17.2,1.81455,0.8746135],[17.3,1.80412,0.8747944],[17.4,1.79381,0.8749743],[17.5,1.78361,0.8751532],[17.6,1.773535,0.875331],[17.7,1.763575,0.8755079],[17.8,1.75372,0.8756837],[17.9,1.74398,0.8758586],[18.0,1.734345,0.8760325],[18.1,1.724815,0.8762055],[18.2,1.715395,0.8763775],[18.3,1.70608,0.8765486],[18.4,1.69686,0.8767187],[18.5,1.68774,0.876888],[18.6,1.67872,0.8770563],[18.7,1.669795,0.8772237],[18.8,1.66097,0.8773902],[18.9,1.652235,0.8775559],[19.0,1.64359,0.8777207],[19.1,1.635035,0.8778846],[19.2,1.62657,0.8780477],[19.3,1.618195,0.8782099],[19.4,1.609905,0.8783713],[19.5,1.6017,0.8785319],[19.6,1.59358,0.8786917],[19.7,1.58554,0.8788506],[19.8,1.577585,0.8790088],[19.9,1.56971,0.8791661],[20.0,1.56579,0.8793227]],"metrics":{"r tại 10 mA (Ω)":3.113895,"r theo công thức (Ω)":3.1138,"VD tại 10 mA (V)":0.857709},"deck":"Day 11 - diode-series-differential - RS=0.01 Ω\nIBIAS 0 a 0\nD1 a 0 diode\n.model diode D (IS=1e-14 N=1.2 RS=0.01)\n.temp 27\n.control\nset wr_singlescale\nset wr_vecnames\ndc IBIAS 0.0001 0.02 0.0001\nwrdata trace.txt v(a)\nquit\n.endc\n.end\n"},{"value":5,"label":"5 Ω","points":200,"curve":[[0.1,220.33743,0.7151819],[0.2,175.565185,0.7372156],[0.3,113.4754,0.7502949],[0.4,84.61553,0.7599107],[0.5,67.00119,0.767218],[0.6,56.820545,0.7733109],[0.7,49.55579,0.7785821],[0.8,43.96529,0.7832221],[0.9,39.609005,0.7873752],[1.0,36.130545,0.7911439],[1.1,33.28775,0.7946013],[1.2,30.920965,0.7978014],[1.3,28.91995,0.8007855],[1.4,27.206005,0.8035854],[1.5,25.72147,0.8062267],[1.6,24.42316,0.8087297],[1.7,23.278085,0.8111113],[1.8,22.2606,0.8133853],[1.9,21.35051,0.8155634],[2.0,20.53165,0.8176554],[2.1,19.79094,0.8196697],[2.2,19.11771,0.8216136],[2.3,18.50313,0.8234933],[2.4,17.93985,0.8253142],[2.5,17.42171,0.8270813],[2.6,16.94348,0.8287986],[2.7,16.500725,0.83047],[2.8,16.08964,0.8320987],[2.9,15.706935,0.8336879],[3.0,15.34977,0.8352401],[3.1,15.015675,0.8367578],[3.2,14.70248,0.8382433],[3.3,14.408285,0.8396983],[3.4,14.131415,0.8411249],[3.5,13.87037,0.8425246],[3.6,13.623845,0.843899],[3.7,13.390655,0.8452494],[3.8,13.169745,0.8465771],[3.9,12.960175,0.8478833],[4.0,12.761085,0.8491691],[4.1,12.571715,0.8504356],[4.2,12.39137,0.8516835],[4.3,12.219415,0.8529138],[4.4,12.055275,0.8541274],[4.5,11.89844,0.8553249],[4.6,11.74843,0.8565071],[4.7,11.604805,0.8576746],[4.8,11.467165,0.858828],[4.9,11.33514,0.859968],[5.0,11.208405,0.8610951],[5.1,11.08664,0.8622097],[5.2,10.96956,0.8633124],[5.3,10.856905,0.8644036],[5.4,10.748415,0.8654838],[5.5,10.643875,0.8665533],[5.6,10.54307,0.8676125],[5.7,10.4458,0.8686619],[5.8,10.35189,0.8697017],[5.9,10.261165,0.8707323],[6.0,10.173465,0.8717539],[6.1,10.088635,0.872767],[6.2,10.006545,0.8737717],[6.3,9.927065,0.8747683],[6.4,9.850065,0.8757571],[6.5,9.775435,0.8767383],[6.6,9.703075,0.8777122],[6.7,9.63287,0.8786789],[6.8,9.564725,0.8796387],[6.9,9.49856,0.8805918],[7.0,9.434285,0.8815384],[7.1,9.371825,0.8824787],[7.2,9.311095,0.8834128],[7.3,9.25203,0.8843409],[7.4,9.19457,0.8852632],[7.5,9.138635,0.8861798],[7.6,9.08417,0.8870909],[7.7,9.03112,0.8879967],[7.8,8.979435,0.8888972],[7.9,8.92906,0.8897926],[8.0,8.87994,0.890683],[8.1,8.83203,0.8915685],[8.2,8.785295,0.8924494],[8.3,8.73969,0.8933256],[8.4,8.695165,0.8941973],[8.5,8.651685,0.8950646],[8.6,8.60922,0.8959277],[8.7,8.56773,0.8967865],[8.8,8.527185,0.8976412],[8.9,8.487555,0.8984919],[9.0,8.448795,0.8993387],[9.1,8.410895,0.9001817],[9.2,8.37382,0.9010209],[9.3,8.337535,0.9018564],[9.4,8.30203,0.9026884],[9.5,8.26727,0.9035168],[9.6,8.23323,0.9043419],[9.7,8.199895,0.9051635],[9.8,8.16724,0.9059818],[9.9,8.13525,0.9067969],[10.0,8.103895,0.9076089],[10.1,8.07316,0.9084177],[10.2,8.04303,0.9092235],[10.3,8.01348,0.9100263],[10.4,7.984505,0.9108262],[10.5,7.95608,0.9116232],[10.6,7.92819,0.9124174],[10.7,7.900825,0.9132089],[10.8,7.87396,0.9139976],[10.9,7.847595,0.9147837],[11.0,7.821705,0.9155671],[11.1,7.79628,0.916348],[11.2,7.771315,0.9171264],[11.3,7.74679,0.9179023],[11.4,7.722695,0.9186757],[11.5,7.699015,0.9194468],[11.6,7.675745,0.9202155],[11.7,7.652875,0.9209819],[11.8,7.630395,0.9217461],[11.9,7.60829,0.922508],[12.0,7.58655,0.9232678],[12.1,7.565175,0.9240253],[12.2,7.54415,0.9247808],[12.3,7.52346,0.9255342],[12.4,7.50311,0.9262855],[12.5,7.483085,0.9270348],[12.6,7.463375,0.9277821],[12.7,7.44398,0.9285275],[12.8,7.424885,0.9292709],[12.9,7.40609,0.9300124],[13.0,7.38758,0.9307521],[13.1,7.36935,0.93149],[13.2,7.3514,0.932226],[13.3,7.33372,0.9329602],[13.4,7.316305,0.9336927],[13.5,7.299145,0.9344235],[13.6,7.28224,0.9351526],[13.7,7.26558,0.9358799],[13.8,7.249165,0.9366057],[13.9,7.23298,0.9373298],[14.0,7.21703,0.9380523],[14.1,7.20131,0.9387732],[14.2,7.1858,0.9394925],[14.3,7.170515,0.9402103],[14.4,7.155445,0.9409266],[14.5,7.14058,0.9416414],[14.6,7.12592,0.9423548],[14.7,7.111455,0.9430666],[14.8,7.097185,0.943777],[14.9,7.08311,0.9444861],[15.0,7.069225,0.9451937],[15.1,7.05552,0.9458999],[15.2,7.041995,0.9466048],[15.3,7.02865,0.9473083],[15.4,7.01548,0.9480105],[15.5,7.002475,0.9487114],[15.6,6.989635,0.949411],[15.7,6.97696,0.9501093],[15.8,6.96445,0.9508064],[15.9,6.952095,0.9515022],[16.0,6.939895,0.9521968],[16.1,6.927845,0.9528902],[16.2,6.91594,0.9535824],[16.3,6.90419,0.9542734],[16.4,6.89258,0.9549632],[16.5,6.88111,0.9556519],[16.6,6.869775,0.9563394],[16.7,6.85858,0.9570258],[16.8,6.847515,0.9577112],[16.9,6.83658,0.9583954],[17.0,6.82578,0.9590785],[17.1,6.815105,0.9597605],[17.2,6.80455,0.9604415],[17.3,6.79412,0.9611214],[17.4,6.78381,0.9618003],[17.5,6.77361,0.9624782],[17.6,6.763535,0.963155],[17.7,6.753575,0.9638309],[17.8,6.74372,0.9645058],[17.9,6.73398,0.9651796],[18.0,6.724345,0.9658525],[18.1,6.714815,0.9665245],[18.2,6.705395,0.9671955],[18.3,6.69608,0.9678656],[18.4,6.68686,0.9685347],[18.5,6.67774,0.969203],[18.6,6.66872,0.9698703],[18.7,6.659795,0.9705367],[18.8,6.65097,0.9712022],[18.9,6.642235,0.9718669],[19.0,6.63359,0.9725307],[19.1,6.625035,0.9731936],[19.2,6.61657,0.9738557],[19.3,6.608195,0.9745169],[19.4,6.599905,0.9751773],[19.5,6.5917,0.9758369],[19.6,6.58358,0.9764957],[19.7,6.57554,0.9771536],[19.8,6.567585,0.9778108],[19.9,6.55971,0.9784671],[20.0,6.55579,0.9791227]],"metrics":{"r tại 10 mA (Ω)":8.103895,"r theo công thức (Ω)":8.1038,"VD tại 10 mA (V)":0.907609},"deck":"Day 11 - diode-series-differential - RS=5 Ω\nIBIAS 0 a 0\nD1 a 0 diode\n.model diode D (IS=1e-14 N=1.2 RS=5)\n.temp 27\n.control\nset wr_singlescale\nset wr_vecnames\ndc IBIAS 0.0001 0.02 0.0001\nwrdata trace.txt v(a)\nquit\n.endc\n.end\n"},{"value":25,"label":"25 Ω","points":200,"curve":[[0.1,240.33743,0.7171819],[0.2,195.565185,0.7412156],[0.3,133.4754,0.7562949],[0.4,104.61553,0.7679107],[0.5,87.00119,0.777218],[0.6,76.820545,0.7853109],[0.7,69.55579,0.7925821],[0.8,63.96529,0.7992221],[0.9,59.609005,0.8053752],[1.0,56.130545,0.8111439],[1.1,53.28775,0.8166013],[1.2,50.920965,0.8218014],[1.3,48.91995,0.8267855],[1.4,47.206005,0.8315854],[1.5,45.72147,0.8362267],[1.6,44.42316,0.8407297],[1.7,43.278085,0.8451113],[1.8,42.2606,0.8493853],[1.9,41.35051,0.8535634],[2.0,40.53165,0.8576554],[2.1,39.79094,0.8616698],[2.2,39.11771,0.8656136],[2.3,38.50313,0.8694933],[2.4,37.93985,0.8733142],[2.5,37.42171,0.8770813],[2.6,36.94348,0.8807986],[2.7,36.500725,0.88447],[2.8,36.08964,0.8880987],[2.9,35.706935,0.8916879],[3.0,35.34977,0.8952401],[3.1,35.015675,0.8987578],[3.2,34.70248,0.9022433],[3.3,34.408285,0.9056983],[3.4,34.131415,0.9091249],[3.5,33.87037,0.9125246],[3.6,33.623845,0.915899],[3.7,33.390655,0.9192494],[3.8,33.169745,0.9225771],[3.9,32.960175,0.9258833],[4.0,32.761085,0.9291691],[4.1,32.571715,0.9324356],[4.2,32.39137,0.9356835],[4.3,32.219415,0.9389138],[4.4,32.055275,0.9421274],[4.5,31.89844,0.9453249],[4.6,31.74843,0.9485071],[4.7,31.604805,0.9516746],[4.8,31.467165,0.954828],[4.9,31.33514,0.957968],[5.0,31.208405,0.9610951],[5.1,31.08664,0.9642097],[5.2,30.96956,0.9673124],[5.3,30.856905,0.9704036],[5.4,30.748415,0.9734838],[5.5,30.643875,0.9765533],[5.6,30.54307,0.9796125],[5.7,30.4458,0.9826619],[5.8,30.35189,0.9857017],[5.9,30.261165,0.9887323],[6.0,30.173465,0.9917539],[6.1,30.088635,0.994767],[6.2,30.006535,0.9977717],[6.3,29.927075,1.0007683],[6.4,29.8501,1.0037571],[6.5,29.77545,1.0067383],[6.6,29.70305,1.0097122],[6.7,29.63285,1.0126789],[6.8,29.5647,1.0156387],[6.9,29.49855,1.0185918],[7.0,29.4343,1.0215384],[7.1,29.37185,1.0244787],[7.2,29.3111,1.0274128],[7.3,29.252,1.0303409],[7.4,29.19455,1.0332632],[7.5,29.13865,1.0361798],[7.6,29.0842,1.0390909],[7.7,29.0311,1.0419967],[7.8,28.97945,1.0448972],[7.9,28.92905,1.0477926],[8.0,28.8799,1.050683],[8.1,28.83205,1.0535685],[8.2,28.7853,1.0564494],[8.3,28.7397,1.0593256],[8.4,28.6952,1.0621973],[8.5,28.6517,1.0650646],[8.6,28.6092,1.0679277],[8.7,28.5677,1.0707865],[8.8,28.5272,1.0736412],[8.9,28.48755,1.0764919],[9.0,28.4488,1.0793387],[9.1,28.4109,1.0821817],[9.2,28.3738,1.0850209],[9.3,28.33755,1.0878564],[9.4,28.30205,1.0906884],[9.5,28.26725,1.0935169],[9.6,28.2332,1.0963418],[9.7,28.1999,1.0991635],[9.8,28.16725,1.1019818],[9.9,28.13525,1.1047969],[10.0,28.1039,1.1076089],[10.1,28.07315,1.1104177],[10.2,28.043,1.1132235],[10.3,28.0135,1.1160263],[10.4,27.98455,1.1188262],[10.5,27.9561,1.1216232],[10.6,27.92815,1.1244174],[10.7,27.9008,1.1272089],[10.8,27.874,1.1299976],[10.9,27.8476,1.1327837],[11.0,27.8217,1.1355671],[11.1,27.7963,1.138348],[11.2,27.7713,1.1411264],[11.3,27.74675,1.1439023],[11.4,27.7227,1.1466757],[11.5,27.69905,1.1494468],[11.6,27.67575,1.1522155],[11.7,27.65285,1.154982],[11.8,27.6304,1.1577461],[11.9,27.6083,1.160508],[12.0,27.58655,1.1632678],[12.1,27.56515,1.1660253],[12.2,27.54415,1.1687808],[12.3,27.5235,1.1715342],[12.4,27.5031,1.1742855],[12.5,27.48305,1.1770348],[12.6,27.46335,1.1797821],[12.7,27.444,1.1825275],[12.8,27.4249,1.1852709],[12.9,27.4061,1.1880124],[13.0,27.3876,1.1907521],[13.1,27.36935,1.19349],[13.2,27.3514,1.196226],[13.3,27.3337,1.1989602],[13.4,27.3163,1.2016927],[13.5,27.29915,1.2044235],[13.6,27.28225,1.2071526],[13.7,27.2656,1.2098799],[13.8,27.24915,1.2126057],[13.9,27.23295,1.2153298],[14.0,27.217,1.2180523],[14.1,27.2013,1.2207732],[14.2,27.18585,1.2234925],[14.3,27.17055,1.2262103],[14.4,27.1554,1.2289266],[14.5,27.14055,1.2316414],[14.6,27.12595,1.2343548],[14.7,27.11145,1.2370666],[14.8,27.0972,1.239777],[14.9,27.08315,1.2424861],[15.0,27.0692,1.2451937],[15.1,27.0555,1.2478999],[15.2,27.042,1.2506048],[15.3,27.02865,1.2533083],[15.4,27.01545,1.2560105],[15.5,27.0025,1.2587114],[15.6,26.98965,1.261411],[15.7,26.97695,1.2641093],[15.8,26.96445,1.2668064],[15.9,26.9521,1.2695022],[16.0,26.9399,1.2721968],[16.1,26.92785,1.2748902],[16.2,26.91595,1.2775824],[16.3,26.90415,1.2802734],[16.4,26.8926,1.2829632],[16.5,26.88115,1.2856519],[16.6,26.86975,1.2883394],[16.7,26.85855,1.2910259],[16.8,26.8475,1.2937112],[16.9,26.8366,1.2963954],[17.0,26.8258,1.2990785],[17.1,26.8151,1.3017605],[17.2,26.80455,1.3044415],[17.3,26.7941,1.3071214],[17.4,26.7838,1.3098003],[17.5,26.77365,1.3124782],[17.6,26.76355,1.315155],[17.7,26.75355,1.3178309],[17.8,26.7437,1.3205057],[17.9,26.734,1.3231796],[18.0,26.72435,1.3258526],[18.1,26.7148,1.3285245],[18.2,26.7054,1.3311955],[18.3,26.69605,1.3338656],[18.4,26.68685,1.3365347],[18.5,26.67775,1.339203],[18.6,26.66875,1.3418703],[18.7,26.6598,1.3445367],[18.8,26.65095,1.3472022],[18.9,26.64225,1.3498669],[19.0,26.6336,1.3525307],[19.1,26.62505,1.3551936],[19.2,26.61655,1.3578557],[19.3,26.60815,1.3605169],[19.4,26.5999,1.3631773],[19.5,26.59175,1.3658369],[19.6,26.5836,1.3684957],[19.7,26.5755,1.3711536],[19.8,26.5676,1.3738108],[19.9,26.5597,1.3764671],[20.0,26.5557,1.3791227]],"metrics":{"r tại 10 mA (Ω)":28.1039,"r theo công thức (Ω)":28.1038,"VD tại 10 mA (V)":1.107609},"deck":"Day 11 - diode-series-differential - RS=25 Ω\nIBIAS 0 a 0\nD1 a 0 diode\n.model diode D (IS=1e-14 N=1.2 RS=25)\n.temp 27\n.control\nset wr_singlescale\nset wr_vecnames\ndc IBIAS 0.0001 0.02 0.0001\nwrdata trace.txt v(a)\nquit\n.endc\n.end\n"}],"pairUrl":"../diode-recovery-charge/"}]</script><script>const $=s=>document.querySelector(s);
+const items=JSON.parse($('#dataset').textContent);
+const pairing=[2,3,0,1,5,4,9,8,7,6];
+let id=items.length===1?0:-1, v=0, probe=0, mode=0, download;
+const lab=()=>items[id];
+const data=()=>lab().variants[v];
+const curve=()=>data().curve;
+const n=(x,d=3)=>Number(x).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const take=(i)=>Object.values(data().metrics)[i];
+const action=(k,value,label,extra='')=>`<button type="button" data-${k}="${value}" class="${extra}">${label}</button>`;
+const readings=(list)=>list.map(([title,value])=>`<div class="reading"><small>${title}</small><strong>${value}</strong></div>`).join('');
+const options=(name=lab().control)=>`<label class="select">${name}<select data-select>${lab().variants.map((d,i)=>`<option value="${i}" ${i===v?'selected':''}>${d.label}</option>`).join('')}</select></label>`;
+const tabs=(cls='tabs')=>`<div class="${cls}" aria-label="${lab().control}">${lab().variants.map((d,i)=>action('case',i,d.label,i===v?'active':'')).join('')}</div>`;
+const toggle=(opts)=>`<div class="tabs">${opts.map((t,i)=>action('mode',i,t,mode===i?'active':'')).join('')}</div>`;
+const valuePoint=()=>curve()[probe];
+const scale=(txt)=>`<label class="scrub">${txt}<output>${n(valuePoint()[0],2)}</output><input type="range" data-scrub min="0" max="${curve().length-1}" value="${probe}"></label>`;
+const shell=()=>`<figure><canvas aria-label="${lab().yaxis}, ${lab().xaxis}" role="img"></canvas><figcaption>${lab().yaxis} / ${lab().xaxis}</figcaption></figure>`;
+const metric=(key,val)=>`<div class="measure"><small>${key}</small><b>${val}</b></div>`;
+const choose=(i,label,cls='')=>action('case',i,label,`${cls} ${i===v?'active':''}`);
+const press=(i,label,cls='')=>action('mode',i,label,`${cls} ${i===mode?'active':''}`);
+const probes=(xs,captions)=>xs.map((x,i)=>action('probe',curve().findIndex(p=>p[0]>=x),captions[i])).join('');
+const formats=['Bàn hồi quy','Máy dò điểm gối','Mặt cắt MOSFET','So bề rộng kênh','Máy đo vi sai','Máy hiện sóng','Thước mức logic','Bàn thử tụ tải','Kính soi chồng dẫn','Buồng nhiệt'];
+const views=[
+ ()=>`<section class="fit-board"><aside class="fit-controls"><h2>Chọn VDS</h2>${lab().variants.map((r,i)=>choose(i,r.label,'dial-key')).join('')}
+ <div class="formula">√I<sub>D</sub> = a(V<sub>GS</sub> − V<sub>TH</sub>)</div>
+ ${press(0,'Toàn dải')}${press(1,'Cửa sổ 0,72–1,10 V')}</aside>
+ <div class="fit-paper">${shell()}<div class="fit-result">${metric('Giao điểm với trục VGS',n(take(0),4)+' V')}${metric('Sai lệch VTH',n(take(2),3)+' mV')}</div></div></section>`,
+ ()=>`<section class="knee-console"><div class="knee-top"><strong>ĐẦU DÒ VDS</strong>${options('Đặt VGS')}</div>${shell()}
+ <div class="knee-rail">${scale('Dịch đầu dò')}<div>${probes([.1,take(0),1.55],['Tuyến tính','Điểm gối','Bão hòa'])}</div></div>
+ <div class="knee-meters">${metric('VDS',n(valuePoint()[0])+' V')}${metric('ID',n(valuePoint()[1])+' µA')}${metric('ro',n(take(1),1)+' kΩ')}</div></section>`,
+ ()=>`<section class="section-device"><div class="sample-cross" style="--depth:${22+data().value*51}%">
+ <div class="electrodes"><b>S</b><b>G</b><b>D</b></div><div class="oxide"></div><div class="silicon"><i></i><span>Nền p</span><i></i><em>Vùng nghèo minh họa</em></div>
+ <div class="bias-contacts"><small>Chọn điện áp tại tiếp xúc nền</small><div>${lab().variants.map((r,i)=>choose(i,r.label,'contact')).join('')}</div></div></div>
+ <div class="body-report"><h2>Ngưỡng dịch lên</h2>${metric('VTH trích xuất',n(take(0),4)+' V')}${metric('ID tại VGS = 1,2 V',n(take(2),2)+' µA')}
+ <p>Độ sâu vùng nghèo trên hình chỉ dùng để minh họa xu hướng.</p>${press(mode?0:1,mode?'Ẩn họ đường cong':'Mở họ đường cong')}</div></section>${mode?shell():''}`,
+ ()=>`<section class="channel-bench"><div class="four-strips" aria-label="Chọn chiều rộng kênh">${lab().variants.map((d,i)=>choose(i,`<span style="--w:${d.value*9+9}%"></span><b>${d.label}</b>`,'channel')).join('')}</div>
+ <div class="eff-compare"><div>${metric('gm/ID tại 1 V',n(take(0),3)+' V⁻¹')}${metric('Dòng ID tại 1 V',n(take(1),1)+' µA')}</div>
+ <p>Rộng kênh hơn làm tăng ID. Hệ số gm/ID tại cùng VGS gần như trùng nhau trong mô hình này.</p>${press(mode?0:1,mode?'Đóng so đường cong':'So đường cong gm/ID và ID')}</div></section>
+ ${mode?`<div class="subview-controls">${press(1,'Dòng ID')}${press(2,'Hiệu suất gm/ID')}${shell()}</div>`:''}`,
+ ()=>`<section class="meter-console"><div class="face"><div class="lcd"><small>ĐIỆN TRỞ VI SAI</small><b>${n(valuePoint()[1],2)} Ω</b><span>${n(valuePoint()[0],2)} mA</span></div>
+ <div class="button-bank">${probes([.5,1,5,10,15],['0,5 mA','1 mA','5 mA','10 mA','15 mA'])}</div>${scale('Tinh chỉnh dòng')}</div>
+ <aside><h2>Điện trở nối tiếp</h2>${options('RS')}${metric('Điện áp tại điểm đo',n(valuePoint()[2],3)+' V')}<p>dV/dI thay đổi theo dòng phân cực ngay cả khi giữ RS.</p></aside></section>`,
+ ()=>`<section class="recovery-screen"><div class="crt"><div class="crt-label"><b>CH 1 · ID</b><span>Đảo cực 20 ns</span></div>${shell()}</div>
+ <aside><h2>Trigger</h2>${press(0,'FULL SWEEP')}${press(1,'ZOOM ĐẢO CỰC')}${options('Transit time TT')}${metric('Điện tích ngược',n(take(0),2)+' pC')}${metric('Đỉnh ngược',n(take(1),2)+' mA')}</aside></section>`,
+ ()=>`<section class="logic-ruler"><div class="supply-taps">${lab().variants.map((r,i)=>choose(i,r.label,'supply')).join('')}</div>
+ <h2>Vùng ngõ vào tại VDD ${data().label}</h2>
+ <div class="bands" style="--low:${take(0)/data().value*100}%;--transition:${(take(1)-take(0))/data().value*100}%"><div>LOW</div><div></div><div>HIGH</div></div>
+ <div class="band-notes">${metric('Biên nhiễu thấp',n(take(2),3)+' V')}${metric('VIL / VIH',n(take(0),3)+' / '+n(take(1),3)+' V')}${metric('Biên nhiễu cao',n(take(3),3)+' V')}</div>
+ ${press(mode?0:1,mode?'Đóng đường truyền':'Xem đường truyền VOUT theo VIN')}</section>${mode?shell():''}`,
+ ()=>`<section class="cap-station"><div class="cap-grid">${lab().variants.map((d,i)=>choose(i,`<span class="capacitor"><i></i><i></i></span><b>${d.label}</b>`,'capacitor-key')).join('')}</div>
+ <div class="energy-bars"><h2>Năng lượng trên một chu kỳ</h2>${[['Tích phân từ nguồn',take(0)],['CL × VDD²',take(1)]].map(([l,x])=>`<div><span>${l}</span><b>${n(x,2)} fJ</b><meter min="0" max="120" value="${x}"></meter></div>`).join('')}
+ ${press(mode?0:1,mode?'Ẩn đường tích lũy':'Mở đường tích lũy năng lượng')}</div></section>${mode?shell():''}`,
+ ()=>`<section class="overlap-compare"><div class="timing-head"><h2>Kính soi cửa sổ chồng dẫn</h2>${options('Slew ngõ vào')}</div>
+ <div class="timing-tape">${press(0,'CẠNH LÊN · khoảng 4 ns')}${press(1,'CẠNH XUỐNG · sau xung')}</div>
+ <div class="sc-output">${shell()}<aside>${metric('Đỉnh chồng dẫn',n(take(1),2)+' µA')}${metric('Năng lượng cả chu kỳ',n(take(0),2)+' fJ')}</aside></div></section>`,
+ ()=>`<section class="climate"><div class="thermal-rail">${lab().variants.map((d,i)=>choose(i,d.label,'thermal-node')).join('')}</div>
+ <div class="climate-display"><div class="chamber" style="--level:${(data().value+25)/150*100}%"><small>NHIỆT ĐỘ MÔ PHỎNG</small><b>${data().label}</b><i></i></div>
+ <div class="delay-dials">${metric('Ngõ ra xuống',n(take(0),1)+' ps')}${metric('Ngõ ra lên',n(take(1),1)+' ps')}${metric('Trung bình',n(take(2),1)+' ps')}</div></div>
+ <div class="time-reveal">${press(0,'Thu dạng sóng')}${press(1,'Cạnh xuống')}${press(2,'Cạnh lên')}</div></section>${mode?shell():''}`,
+];
+
+function chart(){
+ const canvas=$('canvas');
+ if(!canvas)return;
+ const css=getComputedStyle(document.body), fg=css.getPropertyValue('--fg').trim(), accent=css.getPropertyValue('--accent').trim();
+ const pale=css.getPropertyValue('--grid').trim(), hot=css.getPropertyValue('--alt').trim();
+ const w=canvas.clientWidth,h=canvas.clientHeight, ratio=window.devicePixelRatio||1;
+ if(!w||!h)return;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ const design=lab().design;
+ let dataSets=[{data:curve(),col:1,color:accent,width:2.6}], guides=[], marker;
+ let domain=[curve()[0][0],curve().at(-1)[0]];
+ if(design===0){
+   if(mode)domain=[.72,1.10];
+   const vt=take(0), a=take(1);
+   guides=[vt];dataSets.push({data:Array.from({length:16},(_,i)=>{const x=.5+i*.044;return [x,(x-vt)*a];}),col:1,color:hot,width:1.5});
+ }
+ if(design===1){guides=[take(0)];marker=valuePoint();}
+ if(design===2){
+   dataSets=[...lab().variants.filter((_,i)=>i!==v).map(d=>({data:d.curve,col:1,color:pale,width:1.6})),...dataSets];
+   guides=[take(0)];
+ }
+ if(design===3&&mode===1){dataSets[0].col=2;canvas.setAttribute('aria-label','ID tại VGS');canvas.parentNode.querySelector('figcaption').textContent='ID (µA) / VGS (V)';}
+ if(design===4){marker=valuePoint();}
+ if(design===5&&mode)domain=[18,40];
+ if(design===6)guides=[take(0),take(1)];
+ if(design===8)domain=mode?[11,17]:[3.7,7.2];
+ if(design===9){
+   dataSets.push({data:curve(),col:2,color:hot,width:1.5});
+   if(mode)domain=mode===1?[3.88,4.7]:[11.9,12.9];
+ }
+ const all=dataSets.flatMap(d=>d.data.filter(p=>p[0]>=domain[0]&&p[0]<=domain[1]).map(p=>p[d.col]));
+ const max=Math.max(...all,0), min=Math.min(...all,0), yr=(max-min)||1;
+ const L=49,R=w-11,T=15,B=h-25;
+ const X=x=>L+(x-domain[0])*(R-L)/(domain[1]-domain[0]);
+ const Y=y=>B-(y-(min-.04*yr))*(B-T)/(yr*1.08);
+ ctx.strokeStyle=pale;ctx.fillStyle=fg;ctx.font='11px monospace';
+ for(let i=0;i<=4;i++){
+   const x=L+(R-L)*i/4,y=T+(B-T)*i/4;
+   ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,B);ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+   ctx.fillText(n(domain[0]+(domain[1]-domain[0])*i/4,2),Math.min(x-8,R-24),B+17);
+   ctx.fillText(n(max+.04*yr-1.08*yr*i/4,1),2,y+4);
+ }
+ ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+ for(const item of dataSets){
+   ctx.strokeStyle=item.color;ctx.lineWidth=item.width;ctx.beginPath();
+   item.data.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[item.col])):ctx.moveTo(X(p[0]),Y(p[item.col])));
+   ctx.stroke();
+ }
+ ctx.strokeStyle=hot;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+ for(const gx of guides){ctx.beginPath();ctx.moveTo(X(gx),T);ctx.lineTo(X(gx),B);ctx.stroke();}
+ if(marker){ctx.fillStyle=hot;ctx.beginPath();ctx.arc(X(marker[0]),Y(marker[1]),4,0,2*Math.PI);ctx.fill();}
+ ctx.restore();
+}
+
+function render(focus=''){
+ const home=id<0;
+ document.body.dataset.view=home?'home':lab().design;
+ $('#catalog').hidden=!home;
+ $('#demo').hidden=home;
+ if(home){document.title='Linh kiện và CMOS · Đợt 11';return;}
+ const p=lab();
+ document.title=p.title+' · Đợt 11';
+ $('#title').textContent=p.title;
+ $('#topic').textContent=p.group+' · '+formats[p.design];
+ $('#note').textContent=p.note;
+ $('#instrument').innerHTML=views[p.design]();
+ $('#details').innerHTML=`<details><summary>Số liệu ca ${data().label} · ${n(data().points,0)} điểm ngspice</summary><dl>${Object.entries(data().metrics).map(([k,val])=>`<dt>${k}</dt><dd>${n(val,4)}</dd>`).join('')}</dl></details>`;
+ const pair=items.findIndex(x=>x.design===pairing[p.design]);
+ $('#pair').hidden=pair<0 && !p.pairUrl;
+ if(p.pairUrl&&pair<0)$('#pair').innerHTML=`<a href="${p.pairUrl}">Mở demo cùng cặp ↗</a>`;
+ else if(pair>=0)$('#pair').innerHTML=action('open',pair,items[pair].title+' ↗');
+ if(download)URL.revokeObjectURL(download);
+ download=URL.createObjectURL(new Blob([data().deck],{type:'text/plain'}));
+ $('#source').href=download;
+ $('#source').download=p.slug+'-'+(v+1)+'.cir';
+ chart();
+ if(focus)$(focus)?.focus({preventScroll:true});
+}
+$('#tiles').innerHTML=items.map((d,i)=>action('open',i,`<small>${d.group}</small><strong>${d.title}</strong>`,'tile kind'+d.design)).join('');
+if(items.length===1)$('#home').hidden=true;
+function defaultProbe(){
+ probe=lab().design===4?Math.max(0,curve().findIndex(x=>x[0]>=10)):0;
+}
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.open!==undefined){id=Number(b.dataset.open);v=0;mode=0;if(id>=0)defaultProbe();render();window.scrollTo(0,0);$(id<0?'#catalog h1':'#title').focus({preventScroll:true});}
+ if(b.dataset.probe!==undefined){probe=Math.max(0,Number(b.dataset.probe));render(`[data-probe="${probe}"]`);}
+ if(b.dataset.case!==undefined){v=Number(b.dataset.case);defaultProbe();render(`[data-case="${v}"]`);}
+ if(b.dataset.mode!==undefined){mode=Number(b.dataset.mode);render(`[data-mode="${mode}"]`);}
+});
+$('#instrument').addEventListener('change',e=>{
+ if(e.target.matches('[data-select]')){v=Number(e.target.value);defaultProbe();render('[data-select]');}
+ if(e.target.matches('[data-scrub]')){probe=Number(e.target.value);render('[data-scrub]');}
+});
+window.addEventListener('resize',()=>{if(id>=0)chart()});
+if(id>=0)defaultProbe();
+render();
+</script></body></html>
