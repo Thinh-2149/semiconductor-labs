@@ -1,0 +1,19 @@
+Day 11 - inverter-delay-temperature - Nhiệt độ=27 °C
+VDD supply 0 1.8
+VIN in 0 PULSE(0 1.8 4n 0.1n 0.1n 8n 25n)
+VPM supply ps 0
+VNM ns 0 0
+MP out in ps supply pmod W=4u L=1u
+MN out in ns 0 nmod W=2u L=1u
+CL out 0 20f
+.model nmod NMOS (LEVEL=1 VTO=0.55 KP=160u GAMMA=0.48 PHI=0.7 LAMBDA=0.045)
+.model pmod PMOS (LEVEL=1 VTO=-0.55 KP=80u GAMMA=0.48 PHI=0.7 LAMBDA=0.055)
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.01n 22n
+wrdata trace.txt v(in) v(out) i(VPM) i(VNM)
+quit
+.endc
+.end

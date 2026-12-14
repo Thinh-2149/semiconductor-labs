@@ -26,3 +26,7 @@ Reproducible experiments in device physics, CMOS, mixed-signal circuits and ASIC
 Each lab's SOURCE.md records the original commit. The files under upstream-workflows preserve the original build instructions for reference. The root workflow runs verification and assembles the site. Original reference datasets retain their provenance and operating conditions.
 
 Run a reference experiment from its lab directory with Icarus Verilog and ngspice where applicable. For a full run on Linux, use `bash scripts/verify-and-build.sh` with Icarus Verilog, Yosys, Node.js and ngspice installed.
+
+## Day 11 · Devices and CMOS
+
+[Browse ten verified ngspice studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-11/)

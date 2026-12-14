@@ -1,0 +1,15 @@
+Day 11 - mos-gm-id-width - W=8 µm
+VD d 0 1.4
+VG g 0 0
+VB b 0 0
+M1 d g 0 b nmod W=8u L=1u
+.model nmod NMOS (LEVEL=1 VTO=0.55 KP=160u GAMMA=0.48 PHI=0.7 LAMBDA=0.045)
+.control
+set wr_singlescale
+set wr_vecnames
+dc VG 0 1.8 0.01
+let drain = -i(VD)
+wrdata trace.txt drain
+quit
+.endc
+.end
