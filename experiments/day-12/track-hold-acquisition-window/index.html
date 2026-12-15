@@ -1,0 +1,386 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mixed-signal · Đợt 12</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:system-ui,sans-serif}
+body{--bg:#e4e9e4;--fg:#1a3a30;--pad:#f7faf0;--line:#718377;--hot:#327857;--alt:#9d4231;--dim:#a6baaf;margin:0;background:var(--bg);color:var(--fg);min-height:100vh}
+body[data-lab="0"]{--bg:#152529;--fg:#e5fded;--pad:#244246;--line:#719a91;--hot:#b6eccb;--alt:#f3c099;--dim:#46696e;color-scheme:dark}
+body[data-lab="1"]{--bg:#edf3ff;--fg:#232b57;--pad:#fbfcff;--line:#7c8bb3;--hot:#464fb0;--alt:#a1422f;--dim:#b4c1da}
+body[data-lab="2"]{--bg:#162021;--fg:#d8f1df;--pad:#1d3530;--line:#719789;--hot:#b9f9a3;--alt:#ffbe86;--dim:#456b5f;color-scheme:dark}
+body[data-lab="3"]{--bg:#eadcfa;--fg:#36204d;--pad:#fff8ff;--line:#9981ac;--hot:#713fa4;--alt:#9a4539;--dim:#b6a1d2}
+body[data-lab="4"]{--bg:#1c253b;--fg:#edf1ff;--pad:#2c3a55;--line:#8490b3;--hot:#a8d8ff;--alt:#ffb897;--dim:#6090ad;color-scheme:dark}
+body[data-lab="5"]{--bg:#def0ed;--fg:#1d3438;--pad:#f5fcfa;--line:#679390;--hot:#266e66;--alt:#91513b;--dim:#a5c5bd}
+body[data-lab="6"]{--bg:#fcdfcd;--fg:#502d23;--pad:#fff0e5;--line:#ac715c;--hot:#aa4434;--alt:#24715a;--dim:#bfaea1}
+body[data-lab="7"]{--bg:#282137;--fg:#f7eaf9;--pad:#443352;--line:#a58bb0;--hot:#efb1de;--alt:#c9f594;--dim:#6c5984;color-scheme:dark}
+body[data-lab="8"]{--bg:#e5e9c5;--fg:#34391f;--pad:#f9fbda;--line:#878e56;--hot:#557025;--alt:#9f4929;--dim:#b3bf8b}
+body[data-lab="9"]{--bg:#29302e;--fg:#eaf4ee;--pad:#3c4d49;--line:#93a8a1;--hot:#a9f1df;--alt:#ffbe87;--dim:#648c81;color-scheme:dark}
+main{width:min(1080px,calc(100% - 32px));margin:auto;padding:25px 0 44px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--pad);border:1px solid var(--line);border-radius:5px;padding:.5rem .63rem;cursor:pointer}
+button.active{box-shadow:inset 0 0 0 1px var(--hot);border-color:var(--hot);font-weight:700}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--alt);outline-offset:3px}
+input[type=range]{width:100%;min-width:0;accent-color:var(--hot)}
+a{color:inherit}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(2.1rem,6.5vw,4.5rem);line-height:1;letter-spacing:-.045em;overflow-wrap:anywhere}
+h1:focus{outline:none}
+h2{font-size:1.2rem}
+small,label,figcaption{font-size:.84rem}
+nav{display:flex;justify-content:space-between;gap:9px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+nav span{font-size:.88rem;font-weight:700}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:end;margin:30px 0 21px}
+.hero p{line-height:1.52}
+#catalog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.tile{display:grid;text-align:left;align-content:center;gap:7px;min-height:105px;background:var(--tile,#f4f7ed)}
+.group0{--tile:#d9f0e6}.group1{--tile:#e0e8ff}.group2{--tile:#edf4cf}.group3{--tile:#efe0fb}.group4{--tile:#d9e9f5}.group5{--tile:#d4eceb}.group6{--tile:#ffdfc9}.group7{--tile:#f2e0ef}.group8{--tile:#e7ebc9}.group9{--tile:#dcebe3}
+.chips,.caps,.control,.slider{display:grid;gap:5px;min-width:0}
+.chips{display:flex;flex-wrap:wrap}
+.control select{width:100%;max-width:250px}
+.slider b{font:700 .92rem monospace}
+.read small,.read strong{display:block}.read strong{font:700 clamp(1.03rem,3vw,1.62rem) monospace;overflow-wrap:anywhere}
+figure{background:var(--pad);padding:9px;min-width:0}
+canvas{display:block;width:100%;height:clamp(170px,28vw,310px)}
+figcaption{margin-top:3px}
+.ladder,.trial,.droop,.race,.leak{background:var(--pad);padding:16px}
+.dac-bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dac-bits button{display:grid;gap:8px;background:var(--bg);padding:.7rem 3px}
+.dac-bits b{font:700 clamp(1.25rem,5vw,2.4rem) monospace}.dac-bits .on{border-top:5px solid var(--hot)}
+.dac-bits span{border:1px dashed var(--line);padding:3px;font-family:monospace}
+.out-bus{margin:11px 0;border-block:4px double var(--line);font-family:monospace;text-align:center;padding:4px}
+.dac-results,.scope-read,.bit-report{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.settle,.trim,.acquire,.schmitt{display:grid;grid-template-columns:.72fr 1.45fr;gap:12px}
+.bench,.trim aside,.switch-box,.loops{display:grid;align-content:start;gap:9px;background:var(--pad);padding:13px}
+.settle-screen,.trim-result,.loop-screen{min-width:0}.settle-screen p,.trim-result p,.loop-screen p{padding:7px}
+.glitch{border:7px double var(--line);background:var(--pad);padding:9px;font-family:Consolas,monospace}
+.scope-tools,.droop-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.scope-tools .chips{margin-right:auto}.scope-read{grid-template-columns:repeat(2,minmax(0,1fr));padding:7px}
+.trial{border-top:6px solid var(--hot);display:grid;gap:9px}
+.stepbar,.tanks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.stepbar button,.tanks button{padding:7px 2px;display:grid;place-items:center;gap:4px}
+.bit-report{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding:7px}
+.offset-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.offset-dials button{border-radius:20px;padding:8px 2px}
+.droop-top>*{flex:1;min-width:100px}.tanks{margin:11px 0}
+.tanks button span,.fill-tank{height:136px;width:88%;background:var(--bg);border:2px solid var(--line);position:relative;overflow:hidden}
+.tanks i,.fill-tank i{position:absolute;bottom:0;left:0;width:100%;height:var(--fill);background:linear-gradient(#398f91,#246e6b)}
+.loops{border-block:4px double var(--line);font-family:Georgia,serif}
+.lanes{display:grid;gap:6px}
+.lanes button{display:grid;grid-template-columns:4.6rem 1fr 6rem;gap:6px;align-items:center;text-align:left}
+meter{width:100%}
+.race-timer{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}
+.acquire{grid-template-columns:1.1fr .8fr}
+.phase-rail{display:flex;flex-wrap:wrap;gap:5px}
+.hold-cap{display:grid;justify-items:center;gap:10px;background:var(--pad);padding:12px}
+.fill-tank{width:min(110px,90%);display:grid;place-items:center}
+.fill-tank b{position:relative;font:800 2rem monospace;color:#162f2d;text-shadow:0 0 4px white}
+.leak header,.leak-plugs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.leak header>div:last-child{display:flex;gap:10px}
+.leak>button{margin:8px 4px 8px 0}
+#proof{margin:20px 0 9px;border-block:1px solid var(--line);padding:8px 0}
+dl{display:grid;grid-template-columns:2fr 1fr;gap:5px 10px;max-width:450px}dd{margin:0}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:.82rem}
+@media(max-width:800px){#catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:570px){
+ main{width:calc(100% - 24px)}#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero,.settle,.trim,.schmitt{grid-template-columns:1fr;gap:9px}
+ .dac-results .control{grid-column:1/-1}
+ .caps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stepbar small,.stepbar b{font-size:.72rem}.bit-report{grid-template-columns:1fr 1fr}
+ .tanks button span{height:93px}.fill-tank{height:106px}.lanes button{grid-template-columns:3rem 1fr 4.4rem;font-size:.83rem}
+}
+body{background:radial-gradient(ellipse at 87% 0,color-mix(in srgb,var(--hot) 26%,transparent),transparent 50%),var(--bg)}
+body[data-lab="home"]{--bg:#15211d;--fg:#f2ffe9;--pad:#14281f;--line:#597764;--hot:#afe3b5;--alt:#f3ad70}
+body[data-lab="0"]{--bg:#111f1b;--fg:#e1ffcf;--pad:#264439;--line:#739486;--hot:#d5f981;--alt:#ffd09a}
+body[data-lab="1"]{--bg:#dfebff;--fg:#1c315d;--pad:#f8faff;--line:#6c8abc;--hot:#245ec9;--alt:#9f4232}
+body[data-lab="2"]{--bg:#201826;--fg:#fde6fb;--pad:#2c1c34;--line:#a86a9c;--hot:#ff9bcd;--alt:#ffe7a6;--dim:#795778}
+body[data-lab="3"]{--bg:#262c3a;--fg:#f7eaff;--pad:#343a4b;--line:#8a90a3;--hot:#f1b7ec;--alt:#acefc1}
+body[data-lab="4"]{--bg:#fce6d8;--fg:#492c31;--pad:#fff6e9;--line:#a87c84;--hot:#9d2960;--alt:#176e71;--dim:#ae989e;color-scheme:light}
+body[data-lab="5"]{--bg:#0c303d;--fg:#e4fbff;--pad:#1c4754;--line:#6d9fa8;--hot:#99f5ea;--alt:#ffce98;color-scheme:dark}
+body[data-lab="6"]{--bg:#efe7d1;--fg:#352a24;--pad:#faf2e3;--line:#90745b;--hot:#854528;--alt:#336d61;--dim:#b89f85}
+body[data-lab="7"]{--bg:#121d35;--fg:#f4fcff;--pad:#1f334f;--line:#7890b9;--hot:#c6ff7b;--alt:#ffb788;--dim:#58749c}
+body[data-lab="8"]{--bg:#ead9be;--fg:#3b2e25;--pad:#fff2d9;--line:#a48a66;--hot:#816122;--alt:#187063}
+body[data-lab="9"]{--bg:#d8e8e4;--fg:#1a393a;--pad:#f1faf6;--line:#698a86;--hot:#236960;--alt:#b14328;--dim:#a4bcad;color-scheme:light}
+.answer{min-width:0}
+.answer small,.answer strong{display:block}
+.answer strong{font:750 clamp(1.13rem,3.1vw,1.8rem) monospace;overflow-wrap:anywhere}
+.choices{display:flex;gap:5px;flex-wrap:wrap}
+.sweep{display:grid;grid-template-columns:1fr auto;gap:5px}
+.sweep input{grid-column:1/-1}
+.sweep output{font:700 .9rem monospace}
+.transport{background:var(--hot);color:var(--bg);font-weight:700}
+.v2-gallery{margin:36px 0 18px;display:grid;grid-template-columns:1.25fr .75fr;gap:12px;align-items:end}
+.v2-gallery h1{font-size:clamp(2.5rem,9vw,6.4rem)}
+.v2-gallery p{line-height:1.5}
+#catalog{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense}
+#catalog button{min-height:102px;border-radius:0;border:0;align-content:end;padding:12px;color:#182722;background:linear-gradient(120deg,var(--tile),var(--tile2,#fcf8ed))}
+#catalog button:nth-child(1),#catalog button:nth-child(7){grid-column:span 2}
+#catalog button:nth-child(5){grid-column:span 2}
+#catalog button:nth-child(2),#catalog button:nth-child(6),#catalog button:nth-child(9){border-bottom:7px solid #5a8172}
+#catalog button:nth-child(4),#catalog button:nth-child(10){border-top:7px solid #bd7d68}
+#catalog button:hover{transform:translateY(-2px)}
+#catalog button:nth-child(3),#catalog button:nth-child(8){--tile2:#abeddf}
+#catalog button strong{font-size:clamp(1rem,2vw,1.3rem)}
+.synth{background:#20382e;border:5px solid #607a55;padding:15px;box-shadow:inset 0 0 0 5px #172b25}
+.synth-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.synth-keys button{display:grid;gap:5px;background:#243c32;border:2px solid #6d8568;justify-items:center}
+.synth-keys button i{border-radius:12px;width:36px;height:9px;background:#667f71}
+.synth-keys .energized i{background:#d5f981;box-shadow:0 0 15px #d5f981}
+.synth-keys strong{font:800 1.9rem monospace}
+.synth-bus{display:flex;align-items:center;gap:9px;padding:8px;margin:6px 0}
+.synth-bus i{flex:1;border-top:4px double #a2ba8e}
+.synth-display{display:grid;grid-template-columns:1.4fr .7fr;gap:12px;align-items:center}
+.synth-display>div{background:#0c1e16;color:#dcfaab;padding:14px;border:3px inset #8ca47e}
+.synth-display>div b{display:block;font:900 clamp(1.8rem,5.5vw,4.3rem) monospace}
+.synth-display>div b i{font-style:normal;font-size:.45em}
+.ledmeter{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.ledmeter span{height:7px;background:#354b38}.ledmeter span.lit{background:#d5f981}
+.finish{background:var(--pad);border-top:5px solid var(--hot);padding:14px}
+.finish-top{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;align-items:center}
+.finish-time b{font:850 clamp(1.9rem,6vw,4.2rem) monospace;color:var(--hot)}
+.finish-time small{display:block}
+.finish-track{margin:9px 0;background:linear-gradient(115deg,#f0f1ff,#eaf7ff)}
+.tape,.sampler-desk,.calipers{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px 0}
+.tape .answer,.calipers .answer{margin-left:auto}
+.sampler{background:#3a223b;border:7px solid #684769;padding:10px}
+.sampler-banner,.sampler-desk{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.binary-flip{font:750 clamp(1.35rem,4vw,3rem) monospace;display:flex;gap:10px}
+.binary-flip i{font-style:normal;color:#ec99bb}
+.scope-box{position:relative;background:#2c1c34;margin-top:10px;overflow:hidden;border:3px inset #785a78}
+.scan-line{pointer-events:none;position:absolute;top:0;bottom:0;width:10%;background:linear-gradient(90deg,transparent,#ffbae228);animation:scan 6s linear infinite}
+@keyframes scan{from{left:-10%}to{left:100%}}
+.sampler-desk .answer{padding-left:8px;border-left:2px solid #ad76a8}
+.sequencer{border-block:3px solid #9d89a4;background:#353a4a;padding:14px}
+.sequencer header{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.seq-word{background:#171d29;padding:9px;border:1px solid #9586b2;text-align:center;color:#ffd0f7}
+.seq-word b{display:block;font:900 clamp(1.5rem,5vw,3.3rem) monospace;letter-spacing:.1em}
+.step-switches,.cascade-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+.step-switches button,.cascade-cells button{display:grid;justify-items:center;gap:5px;padding:7px 3px}
+.step-switches i{width:10px;height:10px;border-radius:50%}.step-switches i.yes{background:#b7ffd7}.step-switches i.no{background:#fa9abf}
+.seq-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.seq-play{margin-top:10px}
+.nuller,.vinyl,.leak-balance{display:grid;grid-template-columns:.9fr 1.3fr;gap:12px}
+.null-instrument{background:#422333;color:#fff2ee;border:4px solid #8e5c6c;padding:14px}
+.null-instrument button{background:#542f46;color:#fff7f5}.null-instrument button.active{background:#f9cacd;color:#49212c}
+.null-label,.null-switch,.null-read{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.null-read>div{background:#271722;padding:8px 12px}.null-read span{display:block;font-size:.73rem}
+.null-read b{font:800 2rem monospace}.null-scope p{padding:7px}
+.cascade{background:linear-gradient(#31616e,#123640);padding:13px;border-top:5px solid #8edbcf}
+.cascade header{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reservoir,.cap-fill{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(79px,18vw,166px);border:2px solid var(--line);background:#142f3a}
+.reservoir i,.cap-fill i{position:absolute;bottom:0;left:0;width:100%;height:var(--water);z-index:-1;background:linear-gradient(#74d9c9,#257a8b)}
+.reservoir em{font:700 .84rem monospace;color:#e8fff5;text-shadow:0 1px 2px #10383f}
+.cascade-out{display:grid;grid-template-columns:1.35fr .75fr .75fr;gap:8px}
+.record{width:min(100%,370px);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;margin:auto;background:repeating-radial-gradient(circle,#2f2e31 0 4px,#454045 4px 6px);border:5px solid #756658}
+.record-label{width:55%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;gap:4px;background:#f4d6af;color:#442a22}
+.record-label b{font:700 clamp(1.2rem,4vw,2rem) monospace}
+.stylus{position:absolute;width:8%;height:42%;background:#9b7c65;right:8%;top:0;transform-origin:top center;transform:rotate(27deg);border-radius:8px}
+.vinyl-console{display:grid;gap:8px;min-width:0}.direction{display:flex;gap:5px}
+.raceway{background:#223958;padding:14px;border-block:5px double #8aa0c4}
+.race-lanes{display:grid;gap:8px}
+.race-lanes button{display:grid;grid-template-columns:5.2rem 1fr 6rem;gap:7px;align-items:center;text-align:left}
+.lane{height:13px;background:repeating-linear-gradient(90deg,#102442 0 15%,#334f79 15% 15.5%);position:relative}
+.lane i{display:block;background:#a5d972;width:var(--run);height:100%;animation:sprint .45s ease-out}
+@keyframes sprint{from{width:0}}
+.finish-line{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px}
+.capture-gate{display:grid;grid-template-columns:.8fr 1fr .7fr;gap:10px}
+.gate-input,.gate-box,.capture-cap{background:var(--pad);padding:13px;display:grid;gap:8px;align-content:center}
+.gate-input>b{font:800 2rem monospace}
+.gate-box{text-align:center;align-items:center}
+.gate-box>span{font-weight:700}.gate-box>div:last-child{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.lever{height:66px;position:relative;border-inline:5px double var(--line);display:grid;align-items:end;padding:0 6px}
+.lever i{position:relative;bottom:10px;height:5px;background:var(--hot);transform-origin:left;transform:rotate(-20deg);transition:transform .2s}
+.gate-box.closed .lever i{transform:rotate(0)}
+.cap-fill{background:#d9e3c6;height:85px;border-color:#869865}.cap-fill i{height:var(--fill);background:#8fbb84}.cap-fill b{font:900 1.6rem monospace}
+.leak-balance aside{background:#e9f4ed;border-left:5px solid #4b9487;padding:13px;display:grid;gap:9px;align-content:center}
+.plugs{display:flex;gap:6px;flex-wrap:wrap}
+.leak-mark{font:800 2rem monospace;border:2px dashed #6e9b88;padding:7px;justify-self:start}
+.leak-chart{min-width:0}
+body[data-lab="0"] h1,body[data-lab="2"] h1,body[data-lab="3"] h1{font-family:Consolas,monospace}
+body[data-lab="4"] h1,body[data-lab="6"] h1,body[data-lab="8"] h1{font-family:Georgia,serif}
+@media(max-width:720px){#catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:570px){
+ .v2-gallery,.nuller,.vinyl,.leak-balance{grid-template-columns:1fr}
+ #catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #catalog button{min-height:85px}
+ .finish-top{grid-template-columns:1fr 1fr}.finish-top .choices{grid-column:1/-1}
+ .seq-read{grid-template-columns:1fr 1fr}
+ .step-switches span,.step-switches strong{font-size:.75rem}
+ .race-lanes button{grid-template-columns:3rem 1fr 4.4rem;font-size:.8rem}
+ .capture-gate{grid-template-columns:1fr 1fr}.gate-input{grid-column:1/-1}
+ .tape .answer,.calipers .answer{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="home"><nav><b>Thinh-2149 · Đợt 12</b><span>15/12/2026</span></nav><header class="v2-gallery"><h1 tabindex="-1">Mixed-signal</h1><p>Gạt bit, bắt xung lỗi, chỉnh điểm không hoặc mở cửa lấy mẫu. Chọn dụng cụ để bắt đầu.</p></header><div id="catalog"></div></section>
+<article id="demo" hidden><nav><button type="button" data-open="-1" id="back">← Tất cả demo</button><b id="tag"></b></nav><header class="hero"><h1 id="title" tabindex="-1"></h1><p id="note"></p></header>
+<div id="panel"></div><div id="proof"></div><footer><span>15/12/2026 · dữ liệu mô phỏng</span><span id="pair" hidden></span><a id="source" download="circuit.cir">Netlist ca hiện tại ↗</a><a href="https://github.com/Thinh-2149/semiconductor-labs/tree/main/experiments/day-12/track-hold-acquisition-window">Source ↗</a></footer></article>
+</main><script id="data" type="application/json">[{"design":8,"slug":"track-hold-acquisition-window","title":"Cửa sổ lấy mẫu track-and-hold","group":"Track & hold","control":"Cửa sổ TRACK","note":"Nguồn 1 V nạp tụ qua điện trở khi công tắc bật. Điện áp giữ phụ thuộc thời gian TRACK.","xaxis":"Thời gian (ns)","yaxis":"V giữ (V)","variants":[{"label":"1 ns","points":838,"deck":"Day 12 track-hold-acquisition-window 1 ns\nVIN in 0 1\nVCLK clk 0 PWL(0 0 2n 0 2.01n 1 3n 1 3.01n 0 20n 0)\nR1 in a 100k\nS1 a hold clk 0 sm\n.model sm SW(Ron=100 Roff=1e12 Vt=.5 Vh=0)\nC1 hold 0 20f IC=0\nI1 hold 0 PWL(0 0 3n 0 3.02n 0n 20n 0n)\n.options method=gear maxord=2 reltol=1e-5\n.control\nset wr_singlescale\nset wr_vecnames\ntran .015n 20n 0 .025n uic\nwrdata trace.txt v(hold) v(clk)\nquit\n.endc\n.end\n","curve":[[0.00015,0.0,0.0],[0.0006,0.0,0.0],[0.0024,0.0,0.0],[0.0096,0.0,0.0],[0.01596,0.0,0.0],[0.02172,0.0,0.0],[0.04476,0.0,0.0],[0.09476,0.0,0.0],[0.14476,0.0,0.0],[0.19476,0.0,0.0],[0.24476,0.0,0.0],[0.29476,0.0,0.0],[0.34476,0.0,0.0],[0.39476,0.0,0.0],[0.44476,0.0,0.0],[0.49476,0.0,0.0],[0.54476,0.0,0.0],[0.59476,0.0,0.0],[0.64476,0.0,0.0],[0.69476,0.0,0.0],[0.74476,0.0,0.0],[0.79476,0.0,0.0],[0.84476,0.0,0.0],[0.89476,0.0,0.0],[0.94476,0.0,0.0],[0.99476,0.0,0.0],[1.04476,1e-07,0.0],[1.09476,1e-07,0.0],[1.14476,1e-07,0.0],[1.19476,1e-07,0.0],[1.24476,1e-07,0.0],[1.29476,1e-07,0.0],[1.34476,1e-07,0.0],[1.39476,1e-07,0.0],[1.44476,1e-07,0.0],[1.49476,1e-07,0.0],[1.54476,1e-07,0.0],[1.59476,1e-07,0.0],[1.64476,1e-07,0.0],[1.69476,1e-07,0.0],[1.74476,1e-07,0.0],[1.79476,1e-07,0.0],[1.84476,1e-07,0.0],[1.89476,1e-07,0.0],[1.94476,1e-07,0.0],[1.98488,1e-07,0.0],[2.001,1e-07,0.1],[2.005,0.0006657,0.5],[2.0085878,0.0023082,0.8587759],[2.0102825,0.0031448,1.0],[2.0119771,0.0039882,1.0],[2.0187559,0.007355,1.0],[2.0458709,0.0207089,1.0],[2.0958709,0.0448647,1.0],[2.1458709,0.068425,1.0],[2.1958709,0.0914042,1.0],[2.2458709,0.1138165,1.0],[2.2958709,0.135676,1.0],[2.3458709,0.1569963,1.0],[2.3958709,0.1777907,1.0],[2.4458709,0.1980721,1.0],[2.4958709,0.2178533,1.0],[2.5458709,0.2371465,1.0],[2.5958709,0.2559638,1.0],[2.6458709,0.274317,1.0],[2.6958709,0.2922174,1.0],[2.7458709,0.3096763,1.0],[2.7958709,0.3267045,1.0],[2.8458709,0.3433127,1.0],[2.8958709,0.3595112,1.0],[2.9458709,0.3753101,1.0],[2.9854355,0.3875349,1.0],[3.001,0.3922781,0.9],[3.005,0.3930871,0.5],[3.01,0.3932075,0.0],[3.0110102,0.3932075,0.0],[3.0150509,0.3932075,0.0],[3.0205388,0.3932075,0.0],[3.0237713,0.3932075,0.0],[3.0367016,0.3932075,0.0],[3.078942,0.3932075,0.0],[3.128942,0.3932075,0.0],[3.178942,0.3932075,0.0],[3.228942,0.3932075,0.0],[3.278942,0.3932075,0.0],[3.328942,0.3932075,0.0],[3.378942,0.3932075,0.0],[3.428942,0.3932075,0.0],[3.478942,0.3932075,0.0],[3.528942,0.3932075,0.0],[3.578942,0.3932075,0.0],[3.628942,0.3932075,0.0],[3.678942,0.3932075,0.0],[3.728942,0.3932075,0.0],[3.778942,0.3932075,0.0],[3.828942,0.3932075,0.0],[3.878942,0.3932075,0.0],[3.928942,0.3932075,0.0],[3.978942,0.3932075,0.0],[4.028942,0.3932075,0.0],[4.078942,0.3932075,0.0],[4.128942,0.3932075,0.0],[4.178942,0.3932075,0.0],[4.228942,0.3932075,0.0],[4.278942,0.3932075,0.0],[4.328942,0.3932075,0.0],[4.378942,0.3932075,0.0],[4.428942,0.3932075,0.0],[4.478942,0.3932075,0.0],[4.528942,0.3932075,0.0],[4.578942,0.3932075,0.0],[4.628942,0.3932075,0.0],[4.678942,0.3932075,0.0],[4.728942,0.3932075,0.0],[4.778942,0.3932075,0.0],[4.828942,0.3932075,0.0],[4.878942,0.3932075,0.0],[4.928942,0.3932075,0.0],[4.978942,0.3932075,0.0],[5.028942,0.3932075,0.0],[5.078942,0.3932075,0.0],[5.128942,0.3932076,0.0],[5.178942,0.3932076,0.0],[5.228942,0.3932076,0.0],[5.278942,0.3932076,0.0],[5.328942,0.3932076,0.0],[5.378942,0.3932076,0.0],[5.428942,0.3932076,0.0],[5.478942,0.3932076,0.0],[5.528942,0.3932076,0.0],[5.578942,0.3932076,0.0],[5.628942,0.3932076,0.0],[5.678942,0.3932076,0.0],[5.728942,0.3932076,0.0],[5.778942,0.3932076,0.0],[5.828942,0.3932076,0.0],[5.878942,0.3932076,0.0],[5.928942,0.3932076,0.0],[5.978942,0.3932076,0.0],[6.028942,0.3932076,0.0],[6.078942,0.3932076,0.0],[6.128942,0.3932076,0.0],[6.178942,0.3932076,0.0],[6.228942,0.3932076,0.0],[6.278942,0.3932076,0.0],[6.328942,0.3932076,0.0],[6.378942,0.3932076,0.0],[6.428942,0.3932076,0.0],[6.478942,0.3932076,0.0],[6.528942,0.3932076,0.0],[6.578942,0.3932076,0.0],[6.628942,0.3932076,0.0],[6.678942,0.3932076,0.0],[6.728942,0.3932076,0.0],[6.778942,0.3932076,0.0],[6.828942,0.3932076,0.0],[6.878942,0.3932076,0.0],[6.928942,0.3932076,0.0],[6.978942,0.3932076,0.0],[7.028942,0.3932076,0.0],[7.078942,0.3932076,0.0],[7.128942,0.3932076,0.0],[7.178942,0.3932076,0.0],[7.228942,0.3932076,0.0],[7.278942,0.3932076,0.0],[7.328942,0.3932076,0.0],[7.378942,0.3932076,0.0],[7.428942,0.3932076,0.0],[7.478942,0.3932076,0.0],[7.528942,0.3932076,0.0],[7.578942,0.3932076,0.0],[7.628942,0.3932076,0.0],[7.678942,0.3932076,0.0],[7.728942,0.3932076,0.0],[7.778942,0.3932076,0.0],[7.828942,0.3932076,0.0],[7.878942,0.3932076,0.0],[7.928942,0.3932076,0.0],[7.978942,0.3932076,0.0],[8.028942,0.3932076,0.0],[8.078942,0.3932076,0.0],[8.128942,0.3932076,0.0],[8.178942,0.3932076,0.0],[8.228942,0.3932076,0.0],[8.278942,0.3932076,0.0],[8.328942,0.3932076,0.0],[8.378942,0.3932076,0.0],[8.428942,0.3932077,0.0],[8.478942,0.3932077,0.0],[8.528942,0.3932077,0.0],[8.578942,0.3932077,0.0],[8.628942,0.3932077,0.0],[8.678942,0.3932077,0.0],[8.728942,0.3932077,0.0],[8.778942,0.3932077,0.0],[8.828942,0.3932077,0.0],[8.878942,0.3932077,0.0],[8.928942,0.3932077,0.0],[8.978942,0.3932077,0.0],[9.028942,0.3932077,0.0],[9.078942,0.3932077,0.0],[9.128942,0.3932077,0.0],[9.178942,0.3932077,0.0],[9.228942,0.3932077,0.0],[9.278942,0.3932077,0.0],[9.328942,0.3932077,0.0],[9.378942,0.3932077,0.0],[9.428942,0.3932077,0.0],[9.478942,0.3932077,0.0],[9.528942,0.3932077,0.0],[9.578942,0.3932077,0.0],[9.628942,0.3932077,0.0],[9.678942,0.3932077,0.0],[9.728942,0.3932077,0.0],[9.778942,0.3932077,0.0],[9.828942,0.3932077,0.0],[9.878942,0.3932077,0.0],[9.928942,0.3932077,0.0],[9.978942,0.3932077,0.0],[10.028942,0.3932077,0.0],[10.078942,0.3932077,0.0],[10.128942,0.3932077,0.0],[10.178942,0.3932077,0.0],[10.228942,0.3932077,0.0],[10.278942,0.3932077,0.0],[10.328942,0.3932077,0.0],[10.378942,0.3932077,0.0],[10.428942,0.3932077,0.0],[10.478942,0.3932077,0.0],[10.528942,0.3932077,0.0],[10.578942,0.3932077,0.0],[10.628942,0.3932077,0.0],[10.678942,0.3932077,0.0],[10.728942,0.3932077,0.0],[10.778942,0.3932077,0.0],[10.828942,0.3932077,0.0],[10.878942,0.3932077,0.0],[10.928942,0.3932077,0.0],[10.978942,0.3932077,0.0],[11.028942,0.3932077,0.0],[11.078942,0.3932077,0.0],[11.128942,0.3932077,0.0],[11.178942,0.3932077,0.0],[11.228942,0.3932077,0.0],[11.278942,0.3932077,0.0],[11.328942,0.3932077,0.0],[11.378942,0.3932077,0.0],[11.428942,0.3932077,0.0],[11.478942,0.3932077,0.0],[11.528942,0.3932077,0.0],[11.578942,0.3932077,0.0],[11.628942,0.3932077,0.0],[11.678942,0.3932077,0.0],[11.728942,0.3932078,0.0],[11.778942,0.3932078,0.0],[11.828942,0.3932078,0.0],[11.878942,0.3932078,0.0],[11.928942,0.3932078,0.0],[11.978942,0.3932078,0.0],[12.028942,0.3932078,0.0],[12.078942,0.3932078,0.0],[12.128942,0.3932078,0.0],[12.178942,0.3932078,0.0],[12.228942,0.3932078,0.0],[12.278942,0.3932078,0.0],[12.328942,0.3932078,0.0],[12.378942,0.3932078,0.0],[12.428942,0.3932078,0.0],[12.478942,0.3932078,0.0],[12.528942,0.3932078,0.0],[12.578942,0.3932078,0.0],[12.628942,0.3932078,0.0],[12.678942,0.3932078,0.0],[12.728942,0.3932078,0.0],[12.778942,0.3932078,0.0],[12.828942,0.3932078,0.0],[12.878942,0.3932078,0.0],[12.928942,0.3932078,0.0],[12.978942,0.3932078,0.0],[13.028942,0.3932078,0.0],[13.078942,0.3932078,0.0],[13.128942,0.3932078,0.0],[13.178942,0.3932078,0.0],[13.228942,0.3932078,0.0],[13.278942,0.3932078,0.0],[13.328942,0.3932078,0.0],[13.378942,0.3932078,0.0],[13.428942,0.3932078,0.0],[13.478942,0.3932078,0.0],[13.528942,0.3932078,0.0],[13.578942,0.3932078,0.0],[13.628942,0.3932078,0.0],[13.678942,0.3932078,0.0],[13.728942,0.3932078,0.0],[13.778942,0.3932078,0.0],[13.828942,0.3932078,0.0],[13.878942,0.3932078,0.0],[13.928942,0.3932078,0.0],[13.978942,0.3932078,0.0],[14.028942,0.3932078,0.0],[14.078942,0.3932078,0.0],[14.128942,0.3932078,0.0],[14.178942,0.3932078,0.0],[14.228942,0.3932078,0.0],[14.278942,0.3932078,0.0],[14.328942,0.3932078,0.0],[14.378942,0.3932078,0.0],[14.428942,0.3932078,0.0],[14.478942,0.3932078,0.0],[14.528942,0.3932078,0.0],[14.578942,0.3932078,0.0],[14.628942,0.3932078,0.0],[14.678942,0.3932078,0.0],[14.728942,0.3932078,0.0],[14.778942,0.3932078,0.0],[14.828942,0.3932078,0.0],[14.878942,0.3932078,0.0],[14.928942,0.3932078,0.0],[14.978942,0.3932078,0.0],[15.028942,0.3932079,0.0],[15.078942,0.3932079,0.0],[15.128942,0.3932079,0.0],[15.178942,0.3932079,0.0],[15.228942,0.3932079,0.0],[15.278942,0.3932079,0.0],[15.328942,0.3932079,0.0],[15.378942,0.3932079,0.0],[15.428942,0.3932079,0.0],[15.478942,0.3932079,0.0],[15.528942,0.3932079,0.0],[15.578942,0.3932079,0.0],[15.628942,0.3932079,0.0],[15.678942,0.3932079,0.0],[15.728942,0.3932079,0.0],[15.778942,0.3932079,0.0],[15.828942,0.3932079,0.0],[15.878942,0.3932079,0.0],[15.928942,0.3932079,0.0],[15.978942,0.3932079,0.0],[16.028942,0.3932079,0.0],[16.078942,0.3932079,0.0],[16.128942,0.3932079,0.0],[16.178942,0.3932079,0.0],[16.228942,0.3932079,0.0],[16.278942,0.3932079,0.0],[16.328942,0.3932079,0.0],[16.378942,0.3932079,0.0],[16.428942,0.3932079,0.0],[16.478942,0.3932079,0.0],[16.528942,0.3932079,0.0],[16.578942,0.3932079,0.0],[16.628942,0.3932079,0.0],[16.678942,0.3932079,0.0],[16.728942,0.3932079,0.0],[16.778942,0.3932079,0.0],[16.828942,0.3932079,0.0],[16.878942,0.3932079,0.0],[16.928942,0.3932079,0.0],[16.978942,0.3932079,0.0],[17.028942,0.3932079,0.0],[17.078942,0.3932079,0.0],[17.128942,0.3932079,0.0],[17.178942,0.3932079,0.0],[17.228942,0.3932079,0.0],[17.278942,0.3932079,0.0],[17.328942,0.3932079,0.0],[17.378942,0.3932079,0.0],[17.428942,0.3932079,0.0],[17.478942,0.3932079,0.0],[17.528942,0.3932079,0.0],[17.578942,0.3932079,0.0],[17.628942,0.3932079,0.0],[17.678942,0.3932079,0.0],[17.728942,0.3932079,0.0],[17.778942,0.3932079,0.0],[17.828942,0.3932079,0.0],[17.878942,0.3932079,0.0],[17.928942,0.3932079,0.0],[17.978942,0.3932079,0.0],[18.028942,0.3932079,0.0],[18.078942,0.3932079,0.0],[18.128942,0.3932079,0.0],[18.178942,0.3932079,0.0],[18.228942,0.3932079,0.0],[18.278942,0.3932079,0.0],[18.328942,0.393208,0.0],[18.378942,0.393208,0.0],[18.428942,0.393208,0.0],[18.478942,0.393208,0.0],[18.528942,0.393208,0.0],[18.578942,0.393208,0.0],[18.628942,0.393208,0.0],[18.678942,0.393208,0.0],[18.728942,0.393208,0.0],[18.778942,0.393208,0.0],[18.828942,0.393208,0.0],[18.878942,0.393208,0.0],[18.928942,0.393208,0.0],[18.978942,0.393208,0.0],[19.028942,0.393208,0.0],[19.078942,0.393208,0.0],[19.128942,0.393208,0.0],[19.178942,0.393208,0.0],[19.228942,0.393208,0.0],[19.278942,0.393208,0.0],[19.328942,0.393208,0.0],[19.378942,0.393208,0.0],[19.428942,0.393208,0.0],[19.478942,0.393208,0.0],[19.528942,0.393208,0.0],[19.578942,0.393208,0.0],[19.628942,0.393208,0.0],[19.678942,0.393208,0.0],[19.728942,0.393208,0.0],[19.778942,0.393208,0.0],[19.828942,0.393208,0.0],[19.878942,0.393208,0.0],[19.928942,0.393208,0.0],[19.976971,0.393208,0.0],[20.0,0.393208,0.0]],"metrics":{"V giữ (V)":0.393208,"Sai số so với 1 V (mV)":606.792029},"steps":[]},{"label":"3 ns","points":838,"deck":"Day 12 track-hold-acquisition-window 3 ns\nVIN in 0 1\nVCLK clk 0 PWL(0 0 2n 0 2.01n 1 5n 1 5.01n 0 20n 0)\nR1 in a 100k\nS1 a hold clk 0 sm\n.model sm SW(Ron=100 Roff=1e12 Vt=.5 Vh=0)\nC1 hold 0 20f IC=0\nI1 hold 0 PWL(0 0 5n 0 5.02n 0n 20n 0n)\n.options method=gear maxord=2 reltol=1e-5\n.control\nset wr_singlescale\nset wr_vecnames\ntran .015n 20n 0 .025n uic\nwrdata trace.txt v(hold) v(clk)\nquit\n.endc\n.end\n","curve":[[0.00015,0.0,0.0],[0.0006,0.0,0.0],[0.0024,0.0,0.0],[0.0096,0.0,0.0],[0.01596,0.0,0.0],[0.02172,0.0,0.0],[0.04476,0.0,0.0],[0.09476,0.0,0.0],[0.14476,0.0,0.0],[0.19476,0.0,0.0],[0.24476,0.0,0.0],[0.29476,0.0,0.0],[0.34476,0.0,0.0],[0.39476,0.0,0.0],[0.44476,0.0,0.0],[0.49476,0.0,0.0],[0.54476,0.0,0.0],[0.59476,0.0,0.0],[0.64476,0.0,0.0],[0.69476,0.0,0.0],[0.74476,0.0,0.0],[0.79476,0.0,0.0],[0.84476,0.0,0.0],[0.89476,0.0,0.0],[0.94476,0.0,0.0],[0.99476,0.0,0.0],[1.04476,1e-07,0.0],[1.09476,1e-07,0.0],[1.14476,1e-07,0.0],[1.19476,1e-07,0.0],[1.24476,1e-07,0.0],[1.29476,1e-07,0.0],[1.34476,1e-07,0.0],[1.39476,1e-07,0.0],[1.44476,1e-07,0.0],[1.49476,1e-07,0.0],[1.54476,1e-07,0.0],[1.59476,1e-07,0.0],[1.64476,1e-07,0.0],[1.69476,1e-07,0.0],[1.74476,1e-07,0.0],[1.79476,1e-07,0.0],[1.84476,1e-07,0.0],[1.89476,1e-07,0.0],[1.94476,1e-07,0.0],[1.98488,1e-07,0.0],[2.001,1e-07,0.1],[2.005,0.0006657,0.5],[2.0085878,0.0023082,0.8587759],[2.0102825,0.0031448,1.0],[2.0119771,0.0039882,1.0],[2.0187559,0.007355,1.0],[2.0458709,0.0207089,1.0],[2.0958709,0.0448647,1.0],[2.1458709,0.068425,1.0],[2.1958709,0.0914042,1.0],[2.2458709,0.1138165,1.0],[2.2958709,0.135676,1.0],[2.3458709,0.1569963,1.0],[2.3958709,0.1777907,1.0],[2.4458709,0.1980721,1.0],[2.4958709,0.2178533,1.0],[2.5458709,0.2371465,1.0],[2.5958709,0.2559638,1.0],[2.6458709,0.274317,1.0],[2.6958709,0.2922174,1.0],[2.7458709,0.3096763,1.0],[2.7958709,0.3267045,1.0],[2.8458709,0.3433127,1.0],[2.8958709,0.3595112,1.0],[2.9458709,0.3753101,1.0],[2.9958709,0.3907194,1.0],[3.0458709,0.4057485,1.0],[3.0958709,0.4204069,1.0],[3.1458709,0.4347037,1.0],[3.1958709,0.4486479,1.0],[3.2458709,0.4622481,1.0],[3.2958709,0.4755128,1.0],[3.3458709,0.4884504,1.0],[3.3958709,0.5010688,1.0],[3.4458709,0.5133759,1.0],[3.4958709,0.5253795,1.0],[3.5458709,0.5370869,1.0],[3.5958709,0.5485056,1.0],[3.6458709,0.5596426,1.0],[3.6958709,0.5705049,1.0],[3.7458709,0.5810993,1.0],[3.7958709,0.5914323,1.0],[3.8458709,0.6015105,1.0],[3.8958709,0.61134,1.0],[3.9458709,0.6209271,1.0],[3.9958709,0.6302777,1.0],[4.0458709,0.6393976,1.0],[4.0958709,0.6482926,1.0],[4.1458709,0.6569682,1.0],[4.1958709,0.6654297,1.0],[4.2458709,0.6736826,1.0],[4.2958709,0.6817319,1.0],[4.3458709,0.6895826,1.0],[4.3958709,0.6972396,1.0],[4.4458709,0.7047078,1.0],[4.4958709,0.7119918,1.0],[4.5458709,0.7190961,1.0],[4.5958709,0.7260252,1.0],[4.6458709,0.7327833,1.0],[4.6958709,0.7393747,1.0],[4.7458709,0.7458036,1.0],[4.7958709,0.7520739,1.0],[4.8458709,0.7581895,1.0],[4.8958709,0.7641542,1.0],[4.9458709,0.7699718,1.0],[4.9854355,0.7744733,1.0],[5.001,0.7762199,0.9],[5.005,0.7765178,0.5],[5.01,0.7765621,0.0],[5.0115,0.7765621,0.0],[5.01675,0.7765621,0.0],[5.02065,0.7765621,0.0],[5.02455,0.7765621,0.0],[5.04015,0.7765621,0.0],[5.08595,0.7765621,0.0],[5.13595,0.7765621,0.0],[5.18595,0.7765621,0.0],[5.23595,0.7765621,0.0],[5.28595,0.7765621,0.0],[5.33595,0.7765621,0.0],[5.38595,0.7765621,0.0],[5.43595,0.7765621,0.0],[5.48595,0.7765621,0.0],[5.53595,0.7765621,0.0],[5.58595,0.7765621,0.0],[5.63595,0.7765621,0.0],[5.68595,0.7765621,0.0],[5.73595,0.7765621,0.0],[5.78595,0.7765621,0.0],[5.83595,0.7765621,0.0],[5.88595,0.7765621,0.0],[5.93595,0.7765621,0.0],[5.98595,0.7765621,0.0],[6.03595,0.7765621,0.0],[6.08595,0.7765621,0.0],[6.13595,0.7765621,0.0],[6.18595,0.7765621,0.0],[6.23595,0.7765621,0.0],[6.28595,0.7765621,0.0],[6.33595,0.7765621,0.0],[6.38595,0.7765621,0.0],[6.43595,0.7765621,0.0],[6.48595,0.7765621,0.0],[6.53595,0.7765621,0.0],[6.58595,0.7765621,0.0],[6.63595,0.7765621,0.0],[6.68595,0.7765621,0.0],[6.73595,0.7765621,0.0],[6.78595,0.7765621,0.0],[6.83595,0.7765621,0.0],[6.88595,0.7765621,0.0],[6.93595,0.7765621,0.0],[6.98595,0.7765621,0.0],[7.03595,0.7765621,0.0],[7.08595,0.7765621,0.0],[7.13595,0.7765621,0.0],[7.18595,0.7765621,0.0],[7.23595,0.7765621,0.0],[7.28595,0.7765621,0.0],[7.33595,0.7765621,0.0],[7.38595,0.7765621,0.0],[7.43595,0.7765621,0.0],[7.48595,0.7765621,0.0],[7.53595,0.7765621,0.0],[7.58595,0.7765621,0.0],[7.63595,0.7765621,0.0],[7.68595,0.7765621,0.0],[7.73595,0.7765621,0.0],[7.78595,0.7765621,0.0],[7.83595,0.7765621,0.0],[7.88595,0.7765621,0.0],[7.93595,0.7765621,0.0],[7.98595,0.7765621,0.0],[8.03595,0.7765621,0.0],[8.08595,0.7765621,0.0],[8.13595,0.7765621,0.0],[8.18595,0.7765621,0.0],[8.23595,0.7765621,0.0],[8.28595,0.7765621,0.0],[8.33595,0.7765621,0.0],[8.38595,0.7765621,0.0],[8.43595,0.7765621,0.0],[8.48595,0.7765621,0.0],[8.53595,0.7765621,0.0],[8.58595,0.7765621,0.0],[8.63595,0.7765621,0.0],[8.68595,0.7765621,0.0],[8.73595,0.7765621,0.0],[8.78595,0.7765621,0.0],[8.83595,0.7765622,0.0],[8.88595,0.7765622,0.0],[8.93595,0.7765622,0.0],[8.98595,0.7765622,0.0],[9.03595,0.7765622,0.0],[9.08595,0.7765622,0.0],[9.13595,0.7765622,0.0],[9.18595,0.7765622,0.0],[9.23595,0.7765622,0.0],[9.28595,0.7765622,0.0],[9.33595,0.7765622,0.0],[9.38595,0.7765622,0.0],[9.43595,0.7765622,0.0],[9.48595,0.7765622,0.0],[9.53595,0.7765622,0.0],[9.58595,0.7765622,0.0],[9.63595,0.7765622,0.0],[9.68595,0.7765622,0.0],[9.73595,0.7765622,0.0],[9.78595,0.7765622,0.0],[9.83595,0.7765622,0.0],[9.88595,0.7765622,0.0],[9.93595,0.7765622,0.0],[9.98595,0.7765622,0.0],[10.03595,0.7765622,0.0],[10.08595,0.7765622,0.0],[10.13595,0.7765622,0.0],[10.18595,0.7765622,0.0],[10.23595,0.7765622,0.0],[10.28595,0.7765622,0.0],[10.33595,0.7765622,0.0],[10.38595,0.7765622,0.0],[10.43595,0.7765622,0.0],[10.48595,0.7765622,0.0],[10.53595,0.7765622,0.0],[10.58595,0.7765622,0.0],[10.63595,0.7765622,0.0],[10.68595,0.7765622,0.0],[10.73595,0.7765622,0.0],[10.78595,0.7765622,0.0],[10.83595,0.7765622,0.0],[10.88595,0.7765622,0.0],[10.93595,0.7765622,0.0],[10.98595,0.7765622,0.0],[11.03595,0.7765622,0.0],[11.08595,0.7765622,0.0],[11.13595,0.7765622,0.0],[11.18595,0.7765622,0.0],[11.23595,0.7765622,0.0],[11.28595,0.7765622,0.0],[11.33595,0.7765622,0.0],[11.38595,0.7765622,0.0],[11.43595,0.7765622,0.0],[11.48595,0.7765622,0.0],[11.53595,0.7765622,0.0],[11.58595,0.7765622,0.0],[11.63595,0.7765622,0.0],[11.68595,0.7765622,0.0],[11.73595,0.7765622,0.0],[11.78595,0.7765622,0.0],[11.83595,0.7765622,0.0],[11.88595,0.7765622,0.0],[11.93595,0.7765622,0.0],[11.98595,0.7765622,0.0],[12.03595,0.7765622,0.0],[12.08595,0.7765622,0.0],[12.13595,0.7765622,0.0],[12.18595,0.7765622,0.0],[12.23595,0.7765622,0.0],[12.28595,0.7765622,0.0],[12.33595,0.7765622,0.0],[12.38595,0.7765622,0.0],[12.43595,0.7765622,0.0],[12.48595,0.7765622,0.0],[12.53595,0.7765622,0.0],[12.58595,0.7765622,0.0],[12.63595,0.7765622,0.0],[12.68595,0.7765622,0.0],[12.73595,0.7765622,0.0],[12.78595,0.7765622,0.0],[12.83595,0.7765622,0.0],[12.88595,0.7765622,0.0],[12.93595,0.7765622,0.0],[12.98595,0.7765622,0.0],[13.03595,0.7765622,0.0],[13.08595,0.7765622,0.0],[13.13595,0.7765622,0.0],[13.18595,0.7765622,0.0],[13.23595,0.7765622,0.0],[13.28595,0.7765622,0.0],[13.33595,0.7765622,0.0],[13.38595,0.7765622,0.0],[13.43595,0.7765622,0.0],[13.48595,0.7765622,0.0],[13.53595,0.7765622,0.0],[13.58595,0.7765622,0.0],[13.63595,0.7765622,0.0],[13.68595,0.7765622,0.0],[13.73595,0.7765622,0.0],[13.78595,0.7765622,0.0],[13.83595,0.7765622,0.0],[13.88595,0.7765622,0.0],[13.93595,0.7765622,0.0],[13.98595,0.7765622,0.0],[14.03595,0.7765622,0.0],[14.08595,0.7765622,0.0],[14.13595,0.7765622,0.0],[14.18595,0.7765622,0.0],[14.23595,0.7765622,0.0],[14.28595,0.7765622,0.0],[14.33595,0.7765622,0.0],[14.38595,0.7765622,0.0],[14.43595,0.7765622,0.0],[14.48595,0.7765622,0.0],[14.53595,0.7765622,0.0],[14.58595,0.7765622,0.0],[14.63595,0.7765622,0.0],[14.68595,0.7765622,0.0],[14.73595,0.7765622,0.0],[14.78595,0.7765622,0.0],[14.83595,0.7765622,0.0],[14.88595,0.7765622,0.0],[14.93595,0.7765622,0.0],[14.98595,0.7765622,0.0],[15.03595,0.7765622,0.0],[15.08595,0.7765622,0.0],[15.13595,0.7765622,0.0],[15.18595,0.7765622,0.0],[15.23595,0.7765622,0.0],[15.28595,0.7765622,0.0],[15.33595,0.7765622,0.0],[15.38595,0.7765622,0.0],[15.43595,0.7765622,0.0],[15.48595,0.7765622,0.0],[15.53595,0.7765622,0.0],[15.58595,0.7765622,0.0],[15.63595,0.7765622,0.0],[15.68595,0.7765622,0.0],[15.73595,0.7765622,0.0],[15.78595,0.7765622,0.0],[15.83595,0.7765622,0.0],[15.88595,0.7765622,0.0],[15.93595,0.7765622,0.0],[15.98595,0.7765622,0.0],[16.03595,0.7765622,0.0],[16.08595,0.7765622,0.0],[16.13595,0.7765622,0.0],[16.18595,0.7765622,0.0],[16.23595,0.7765622,0.0],[16.28595,0.7765622,0.0],[16.33595,0.7765622,0.0],[16.38595,0.7765622,0.0],[16.43595,0.7765622,0.0],[16.48595,0.7765622,0.0],[16.53595,0.7765622,0.0],[16.58595,0.7765622,0.0],[16.63595,0.7765622,0.0],[16.68595,0.7765622,0.0],[16.73595,0.7765622,0.0],[16.78595,0.7765622,0.0],[16.83595,0.7765622,0.0],[16.88595,0.7765622,0.0],[16.93595,0.7765622,0.0],[16.98595,0.7765622,0.0],[17.03595,0.7765622,0.0],[17.08595,0.7765622,0.0],[17.13595,0.7765622,0.0],[17.18595,0.7765622,0.0],[17.23595,0.7765622,0.0],[17.28595,0.7765622,0.0],[17.33595,0.7765622,0.0],[17.38595,0.7765622,0.0],[17.43595,0.7765622,0.0],[17.48595,0.7765622,0.0],[17.53595,0.7765622,0.0],[17.58595,0.7765622,0.0],[17.63595,0.7765622,0.0],[17.68595,0.7765623,0.0],[17.73595,0.7765623,0.0],[17.78595,0.7765623,0.0],[17.83595,0.7765623,0.0],[17.88595,0.7765623,0.0],[17.93595,0.7765623,0.0],[17.98595,0.7765623,0.0],[18.03595,0.7765623,0.0],[18.08595,0.7765623,0.0],[18.13595,0.7765623,0.0],[18.18595,0.7765623,0.0],[18.23595,0.7765623,0.0],[18.28595,0.7765623,0.0],[18.33595,0.7765623,0.0],[18.38595,0.7765623,0.0],[18.43595,0.7765623,0.0],[18.48595,0.7765623,0.0],[18.53595,0.7765623,0.0],[18.58595,0.7765623,0.0],[18.63595,0.7765623,0.0],[18.68595,0.7765623,0.0],[18.73595,0.7765623,0.0],[18.78595,0.7765623,0.0],[18.83595,0.7765623,0.0],[18.88595,0.7765623,0.0],[18.93595,0.7765623,0.0],[18.98595,0.7765623,0.0],[19.03595,0.7765623,0.0],[19.08595,0.7765623,0.0],[19.13595,0.7765623,0.0],[19.18595,0.7765623,0.0],[19.23595,0.7765623,0.0],[19.28595,0.7765623,0.0],[19.33595,0.7765623,0.0],[19.38595,0.7765623,0.0],[19.43595,0.7765623,0.0],[19.48595,0.7765623,0.0],[19.53595,0.7765623,0.0],[19.58595,0.7765623,0.0],[19.63595,0.7765623,0.0],[19.68595,0.7765623,0.0],[19.73595,0.7765623,0.0],[19.78595,0.7765623,0.0],[19.83595,0.7765623,0.0],[19.88595,0.7765623,0.0],[19.93595,0.7765623,0.0],[19.980475,0.7765623,0.0],[20.0,0.7765623,0.0]],"metrics":{"V giữ (V)":0.776562,"Sai số so với 1 V (mV)":223.437735},"steps":[]},{"label":"8 ns","points":838,"deck":"Day 12 track-hold-acquisition-window 8 ns\nVIN in 0 1\nVCLK clk 0 PWL(0 0 2n 0 2.01n 1 10n 1 10.01n 0 20n 0)\nR1 in a 100k\nS1 a hold clk 0 sm\n.model sm SW(Ron=100 Roff=1e12 Vt=.5 Vh=0)\nC1 hold 0 20f IC=0\nI1 hold 0 PWL(0 0 10n 0 10.02n 0n 20n 0n)\n.options method=gear maxord=2 reltol=1e-5\n.control\nset wr_singlescale\nset wr_vecnames\ntran .015n 20n 0 .025n uic\nwrdata trace.txt v(hold) v(clk)\nquit\n.endc\n.end\n","curve":[[0.00015,0.0,0.0],[0.0006,0.0,0.0],[0.0024,0.0,0.0],[0.0096,0.0,0.0],[0.01596,0.0,0.0],[0.02172,0.0,0.0],[0.04476,0.0,0.0],[0.09476,0.0,0.0],[0.14476,0.0,0.0],[0.19476,0.0,0.0],[0.24476,0.0,0.0],[0.29476,0.0,0.0],[0.34476,0.0,0.0],[0.39476,0.0,0.0],[0.44476,0.0,0.0],[0.49476,0.0,0.0],[0.54476,0.0,0.0],[0.59476,0.0,0.0],[0.64476,0.0,0.0],[0.69476,0.0,0.0],[0.74476,0.0,0.0],[0.79476,0.0,0.0],[0.84476,0.0,0.0],[0.89476,0.0,0.0],[0.94476,0.0,0.0],[0.99476,0.0,0.0],[1.04476,1e-07,0.0],[1.09476,1e-07,0.0],[1.14476,1e-07,0.0],[1.19476,1e-07,0.0],[1.24476,1e-07,0.0],[1.29476,1e-07,0.0],[1.34476,1e-07,0.0],[1.39476,1e-07,0.0],[1.44476,1e-07,0.0],[1.49476,1e-07,0.0],[1.54476,1e-07,0.0],[1.59476,1e-07,0.0],[1.64476,1e-07,0.0],[1.69476,1e-07,0.0],[1.74476,1e-07,0.0],[1.79476,1e-07,0.0],[1.84476,1e-07,0.0],[1.89476,1e-07,0.0],[1.94476,1e-07,0.0],[1.98488,1e-07,0.0],[2.001,1e-07,0.1],[2.005,0.0006657,0.5],[2.0085878,0.0023082,0.8587759],[2.0102825,0.0031448,1.0],[2.0119771,0.0039882,1.0],[2.0187559,0.007355,1.0],[2.0458709,0.0207089,1.0],[2.0958709,0.0448647,1.0],[2.1458709,0.068425,1.0],[2.1958709,0.0914042,1.0],[2.2458709,0.1138165,1.0],[2.2958709,0.135676,1.0],[2.3458709,0.1569963,1.0],[2.3958709,0.1777907,1.0],[2.4458709,0.1980721,1.0],[2.4958709,0.2178533,1.0],[2.5458709,0.2371465,1.0],[2.5958709,0.2559638,1.0],[2.6458709,0.274317,1.0],[2.6958709,0.2922174,1.0],[2.7458709,0.3096763,1.0],[2.7958709,0.3267045,1.0],[2.8458709,0.3433127,1.0],[2.8958709,0.3595112,1.0],[2.9458709,0.3753101,1.0],[2.9958709,0.3907194,1.0],[3.0458709,0.4057485,1.0],[3.0958709,0.4204069,1.0],[3.1458709,0.4347037,1.0],[3.1958709,0.4486479,1.0],[3.2458709,0.4622481,1.0],[3.2958709,0.4755128,1.0],[3.3458709,0.4884504,1.0],[3.3958709,0.5010688,1.0],[3.4458709,0.5133759,1.0],[3.4958709,0.5253795,1.0],[3.5458709,0.5370869,1.0],[3.5958709,0.5485056,1.0],[3.6458709,0.5596426,1.0],[3.6958709,0.5705049,1.0],[3.7458709,0.5810993,1.0],[3.7958709,0.5914323,1.0],[3.8458709,0.6015105,1.0],[3.8958709,0.61134,1.0],[3.9458709,0.6209271,1.0],[3.9958709,0.6302777,1.0],[4.0458709,0.6393976,1.0],[4.0958709,0.6482926,1.0],[4.1458709,0.6569682,1.0],[4.1958709,0.6654297,1.0],[4.2458709,0.6736826,1.0],[4.2958709,0.6817319,1.0],[4.3458709,0.6895826,1.0],[4.3958709,0.6972396,1.0],[4.4458709,0.7047078,1.0],[4.4958709,0.7119918,1.0],[4.5458709,0.7190961,1.0],[4.5958709,0.7260252,1.0],[4.6458709,0.7327833,1.0],[4.6958709,0.7393747,1.0],[4.7458709,0.7458036,1.0],[4.7958709,0.7520739,1.0],[4.8458709,0.7581895,1.0],[4.8958709,0.7641542,1.0],[4.9458709,0.7699718,1.0],[4.9958709,0.7756459,1.0],[5.0458709,0.7811801,1.0],[5.0958709,0.7865777,1.0],[5.1458709,0.7918422,1.0],[5.1958709,0.7969768,1.0],[5.2458709,0.8019848,1.0],[5.2958709,0.8068692,1.0],[5.3458709,0.8116332,1.0],[5.3958709,0.8162796,1.0],[5.4458709,0.8208115,1.0],[5.4958709,0.8252315,1.0],[5.5458709,0.8295425,1.0],[5.5958709,0.8337472,1.0],[5.6458709,0.8378482,1.0],[5.6958709,0.841848,1.0],[5.7458709,0.8457491,1.0],[5.7958709,0.849554,1.0],[5.8458709,0.8532651,1.0],[5.8958709,0.8568846,1.0],[5.9458709,0.8604148,1.0],[5.9958709,0.8638579,1.0],[6.0458709,0.8672162,1.0],[6.0958709,0.8704915,1.0],[6.1458709,0.8736861,1.0],[6.1958709,0.8768019,1.0],[6.2458709,0.8798408,1.0],[6.2958709,0.8828048,1.0],[6.3458709,0.8856957,1.0],[6.3958709,0.8885152,1.0],[6.4458709,0.8912652,1.0],[6.4958709,0.8939474,1.0],[6.5458709,0.8965634,1.0],[6.5958709,0.8991148,1.0],[6.6458709,0.9016034,1.0],[6.6958709,0.9040305,1.0],[6.7458709,0.9063978,1.0],[6.7958709,0.9087067,1.0],[6.8458709,0.9109586,1.0],[6.8958709,0.913155,1.0],[6.9458709,0.9152972,1.0],[6.9958709,0.9173866,1.0],[7.0458709,0.9194244,1.0],[7.0958709,0.921412,1.0],[7.1458709,0.9233505,1.0],[7.1958709,0.9252412,1.0],[7.2458709,0.9270853,1.0],[7.2958709,0.9288839,1.0],[7.3458709,0.9306381,1.0],[7.3958709,0.932349,1.0],[7.4458709,0.9340178,1.0],[7.4958709,0.9356454,1.0],[7.5458709,0.9372328,1.0],[7.5958709,0.9387811,1.0],[7.6458709,0.9402912,1.0],[7.6958709,0.941764,1.0],[7.7458709,0.9432005,1.0],[7.7958709,0.9446016,1.0],[7.8458709,0.9459681,1.0],[7.8958709,0.9473009,1.0],[7.9458709,0.9486008,1.0],[7.9958709,0.9498687,1.0],[8.0458709,0.9511053,1.0],[8.0958709,0.9523114,1.0],[8.1458709,0.9534877,1.0],[8.1958709,0.954635,1.0],[8.2458709,0.9557541,1.0],[8.2958709,0.9568455,1.0],[8.3458709,0.95791,1.0],[8.3958709,0.9589482,1.0],[8.4458709,0.9599608,1.0],[8.4958709,0.9609485,1.0],[8.5458709,0.9619118,1.0],[8.5958709,0.9628513,1.0],[8.6458709,0.9637676,1.0],[8.6958709,0.9646614,1.0],[8.7458709,0.9655331,1.0],[8.7958709,0.9663833,1.0],[8.8458709,0.9672125,1.0],[8.8958709,0.9680213,1.0],[8.9458709,0.9688101,1.0],[8.9958709,0.9695794,1.0],[9.0458709,0.9703298,1.0],[9.0958709,0.9710617,1.0],[9.1458709,0.9717755,1.0],[9.1958709,0.9724717,1.0],[9.2458709,0.9731508,1.0],[9.2958709,0.9738131,1.0],[9.3458709,0.974459,1.0],[9.3958709,0.975089,1.0],[9.4458709,0.9757035,1.0],[9.4958709,0.9763028,1.0],[9.5458709,0.9768874,1.0],[9.5958709,0.9774575,1.0],[9.6458709,0.9780136,1.0],[9.6958709,0.9785559,1.0],[9.7458709,0.9790849,1.0],[9.7958709,0.9796008,1.0],[9.8458709,0.980104,1.0],[9.8958709,0.9805947,1.0],[9.9458709,0.9810734,1.0],[9.9854355,0.9814438,1.0],[10.001,0.9815875,0.9],[10.005,0.981612,0.5],[10.01,0.9816156,0.0],[10.0115,0.9816156,0.0],[10.01675,0.9816156,0.0],[10.02065,0.9816156,0.0],[10.02455,0.9816156,0.0],[10.04015,0.9816156,0.0],[10.08595,0.9816156,0.0],[10.13595,0.9816156,0.0],[10.18595,0.9816156,0.0],[10.23595,0.9816156,0.0],[10.28595,0.9816156,0.0],[10.33595,0.9816156,0.0],[10.38595,0.9816156,0.0],[10.43595,0.9816156,0.0],[10.48595,0.9816156,0.0],[10.53595,0.9816156,0.0],[10.58595,0.9816156,0.0],[10.63595,0.9816156,0.0],[10.68595,0.9816156,0.0],[10.73595,0.9816156,0.0],[10.78595,0.9816156,0.0],[10.83595,0.9816156,0.0],[10.88595,0.9816156,0.0],[10.93595,0.9816156,0.0],[10.98595,0.9816156,0.0],[11.03595,0.9816156,0.0],[11.08595,0.9816156,0.0],[11.13595,0.9816156,0.0],[11.18595,0.9816156,0.0],[11.23595,0.9816156,0.0],[11.28595,0.9816156,0.0],[11.33595,0.9816156,0.0],[11.38595,0.9816156,0.0],[11.43595,0.9816156,0.0],[11.48595,0.9816156,0.0],[11.53595,0.9816156,0.0],[11.58595,0.9816156,0.0],[11.63595,0.9816156,0.0],[11.68595,0.9816156,0.0],[11.73595,0.9816156,0.0],[11.78595,0.9816156,0.0],[11.83595,0.9816156,0.0],[11.88595,0.9816156,0.0],[11.93595,0.9816156,0.0],[11.98595,0.9816156,0.0],[12.03595,0.9816156,0.0],[12.08595,0.9816156,0.0],[12.13595,0.9816156,0.0],[12.18595,0.9816156,0.0],[12.23595,0.9816156,0.0],[12.28595,0.9816156,0.0],[12.33595,0.9816156,0.0],[12.38595,0.9816156,0.0],[12.43595,0.9816156,0.0],[12.48595,0.9816156,0.0],[12.53595,0.9816156,0.0],[12.58595,0.9816156,0.0],[12.63595,0.9816156,0.0],[12.68595,0.9816156,0.0],[12.73595,0.9816156,0.0],[12.78595,0.9816156,0.0],[12.83595,0.9816156,0.0],[12.88595,0.9816156,0.0],[12.93595,0.9816156,0.0],[12.98595,0.9816156,0.0],[13.03595,0.9816156,0.0],[13.08595,0.9816156,0.0],[13.13595,0.9816156,0.0],[13.18595,0.9816156,0.0],[13.23595,0.9816156,0.0],[13.28595,0.9816156,0.0],[13.33595,0.9816156,0.0],[13.38595,0.9816156,0.0],[13.43595,0.9816156,0.0],[13.48595,0.9816156,0.0],[13.53595,0.9816156,0.0],[13.58595,0.9816156,0.0],[13.63595,0.9816156,0.0],[13.68595,0.9816156,0.0],[13.73595,0.9816156,0.0],[13.78595,0.9816156,0.0],[13.83595,0.9816156,0.0],[13.88595,0.9816156,0.0],[13.93595,0.9816157,0.0],[13.98595,0.9816157,0.0],[14.03595,0.9816157,0.0],[14.08595,0.9816157,0.0],[14.13595,0.9816157,0.0],[14.18595,0.9816157,0.0],[14.23595,0.9816157,0.0],[14.28595,0.9816157,0.0],[14.33595,0.9816157,0.0],[14.38595,0.9816157,0.0],[14.43595,0.9816157,0.0],[14.48595,0.9816157,0.0],[14.53595,0.9816157,0.0],[14.58595,0.9816157,0.0],[14.63595,0.9816157,0.0],[14.68595,0.9816157,0.0],[14.73595,0.9816157,0.0],[14.78595,0.9816157,0.0],[14.83595,0.9816157,0.0],[14.88595,0.9816157,0.0],[14.93595,0.9816157,0.0],[14.98595,0.9816157,0.0],[15.03595,0.9816157,0.0],[15.08595,0.9816157,0.0],[15.13595,0.9816157,0.0],[15.18595,0.9816157,0.0],[15.23595,0.9816157,0.0],[15.28595,0.9816157,0.0],[15.33595,0.9816157,0.0],[15.38595,0.9816157,0.0],[15.43595,0.9816157,0.0],[15.48595,0.9816157,0.0],[15.53595,0.9816157,0.0],[15.58595,0.9816157,0.0],[15.63595,0.9816157,0.0],[15.68595,0.9816157,0.0],[15.73595,0.9816157,0.0],[15.78595,0.9816157,0.0],[15.83595,0.9816157,0.0],[15.88595,0.9816157,0.0],[15.93595,0.9816157,0.0],[15.98595,0.9816157,0.0],[16.03595,0.9816157,0.0],[16.08595,0.9816157,0.0],[16.13595,0.9816157,0.0],[16.18595,0.9816157,0.0],[16.23595,0.9816157,0.0],[16.28595,0.9816157,0.0],[16.33595,0.9816157,0.0],[16.38595,0.9816157,0.0],[16.43595,0.9816157,0.0],[16.48595,0.9816157,0.0],[16.53595,0.9816157,0.0],[16.58595,0.9816157,0.0],[16.63595,0.9816157,0.0],[16.68595,0.9816157,0.0],[16.73595,0.9816157,0.0],[16.78595,0.9816157,0.0],[16.83595,0.9816157,0.0],[16.88595,0.9816157,0.0],[16.93595,0.9816157,0.0],[16.98595,0.9816157,0.0],[17.03595,0.9816157,0.0],[17.08595,0.9816157,0.0],[17.13595,0.9816157,0.0],[17.18595,0.9816157,0.0],[17.23595,0.9816157,0.0],[17.28595,0.9816157,0.0],[17.33595,0.9816157,0.0],[17.38595,0.9816157,0.0],[17.43595,0.9816157,0.0],[17.48595,0.9816157,0.0],[17.53595,0.9816157,0.0],[17.58595,0.9816157,0.0],[17.63595,0.9816157,0.0],[17.68595,0.9816157,0.0],[17.73595,0.9816157,0.0],[17.78595,0.9816157,0.0],[17.83595,0.9816157,0.0],[17.88595,0.9816157,0.0],[17.93595,0.9816157,0.0],[17.98595,0.9816157,0.0],[18.03595,0.9816157,0.0],[18.08595,0.9816157,0.0],[18.13595,0.9816157,0.0],[18.18595,0.9816157,0.0],[18.23595,0.9816157,0.0],[18.28595,0.9816157,0.0],[18.33595,0.9816157,0.0],[18.38595,0.9816157,0.0],[18.43595,0.9816157,0.0],[18.48595,0.9816157,0.0],[18.53595,0.9816157,0.0],[18.58595,0.9816157,0.0],[18.63595,0.9816157,0.0],[18.68595,0.9816157,0.0],[18.73595,0.9816157,0.0],[18.78595,0.9816157,0.0],[18.83595,0.9816157,0.0],[18.88595,0.9816157,0.0],[18.93595,0.9816157,0.0],[18.98595,0.9816157,0.0],[19.03595,0.9816157,0.0],[19.08595,0.9816157,0.0],[19.13595,0.9816157,0.0],[19.18595,0.9816157,0.0],[19.23595,0.9816157,0.0],[19.28595,0.9816157,0.0],[19.33595,0.9816157,0.0],[19.36095,0.9816157,0.0],[19.38595,0.9816157,0.0],[19.43595,0.9816157,0.0],[19.48595,0.9816157,0.0],[19.53595,0.9816157,0.0],[19.58595,0.9816157,0.0],[19.63595,0.9816157,0.0],[19.68595,0.9816157,0.0],[19.73595,0.9816157,0.0],[19.78595,0.9816157,0.0],[19.83595,0.9816157,0.0],[19.88595,0.9816157,0.0],[19.93595,0.9816157,0.0],[19.980475,0.9816157,0.0],[20.0,0.9816157,0.0]],"metrics":{"V giữ (V)":0.981616,"Sai số so với 1 V (mV)":18.384345},"steps":[]}],"pairUrl":"../comparator-schmitt-window/"}]</script><script>const $=s=>document.querySelector(s);
+const items=JSON.parse($('#data').textContent);
+const pairing=[4,3,7,1,0,9,8,2,6,5];
+const labels=['Bàn gạt DAC','Bàn đo 1%','Máy dò glitch','Dây chuyền thử bit','Bàn hiệu chuẩn','Bể giữ mẫu','Vòng Schmitt','Bộ đua tái sinh','Cổng lấy mẫu','Thước dòng rò'];
+let id=items.length===1?0:-1,c=0,probe=0,bit=0,mode=0,url;
+const lab=()=>items[id], cfg=()=>lab().variants[c], rows=()=>cfg().curve, p=()=>rows()[probe];
+const nm=(v,d=3)=>Number(v).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const metric=i=>Object.values(cfg().metrics)[i];
+const b=(kind,i,t,cls='')=>`<button type="button" data-${kind}="${i}" class="${cls}">${t}</button>`;
+const caseBtns=(classes='chips')=>`<div class="${classes}" role="group" aria-label="${lab().control}">${lab().variants.map((s,i)=>b('case',i,s.label,i===c?'active':'')).join('')}</div>`;
+const select=(title=lab().control)=>`<label class="control">${title}<select data-case-select>${lab().variants.map((s,i)=>`<option value="${i}" ${i===c?'selected':''}>${s.label}</option>`).join('')}</select></label>`;
+const slider=(title)=>`<label class="slider">${title} <b>${nm(p()[0])}</b><input aria-label="${title}" type="range" min="0" max="${rows().length-1}" value="${probe}" data-slider></label>`;
+const read=(title,num)=>`<div class="read"><small>${title}</small><strong>${num}</strong></div>`;
+const graph=(text=lab().yaxis+' / '+lab().xaxis)=>`<figure><canvas role="img" aria-label="${text}"></canvas><figcaption>${text}</figcaption></figure>`;
+const sample=()=>cfg().steps[probe];
+const mono=(n)=>n.toString(2).padStart(6,'0');
+const closest=x=>rows().reduce((best,p,i)=>Math.abs(p[0]-x)<Math.abs(rows()[best][0]-x)?i:best,0);
+const modeBtn=(i,l)=>b('mode',i,l,i===mode?'active':'');
+let playing=false, timer=null;
+function stop(){
+ clearInterval(timer);timer=null;playing=false;
+}
+function replay(){
+ stop();
+ probe=closest(9.9);
+ playing=true;render('[data-play]');
+ timer=setInterval(()=>{
+   const end=closest(10+metric(0)+14);
+   probe=Math.min(end,probe+Math.max(1,Math.ceil((end-closest(9.9))/45)));
+   if(probe>=end){stop();render('[data-play]');return;}
+   $('[data-slider]').value=probe;
+   $('.finish .sweep output').textContent=nm(p()[0],3);
+   $('.finish .tape .answer strong').textContent=nm(p()[1],4)+' V';
+   plot();
+ },45);
+}
+const acc=(title,value,cls='')=>`<div class="answer ${cls}"><small>${title}</small><strong>${value}</strong></div>`;
+const scene=['Ladder synth','Photofinish','Glitch sampler','SAR sequencer','Offset nuller','Droop cascade','Schmitt loop','Regeneration race','Sample gate','Leakage balance'];
+const tags=['Gạt bit','Đo xác lập','Bắt glitch','Thử bit','Chỉnh offset','Theo dõi mẫu','Đảo chiều','Đua ngưỡng','Đóng/mở switch','Đo sụt áp'];
+const cases=(style='choices')=>`<div class="${style}" role="group" aria-label="${lab().control}">${lab().variants.map((x,i)=>b('case',i,x.label,i===c?'active':'')).join('')}</div>`;
+const modeKey=(i,t)=>b('mode',i,t,mode===i?'active':'');
+const sweep=(name)=>`<label class="sweep">${name}<output>${nm(p()[0],3)}</output><input aria-label="${name}" type="range" data-slider min="0" max="${rows().length-1}" value="${probe}"></label>`;
+const probeKey=(x,t)=>b('probe',closest(x),t);
+const rail=(t)=>`<figure><canvas role="img" aria-label="${t}"></canvas><figcaption>${t}</figcaption></figure>`;
+const clockTime=(t)=>nm(t,2)+' ns';
+const start=()=>b('play',playing?0:1,playing?'Tạm dừng':'Phát dạng sóng', 'transport');
+const views=[
+ ()=>`<section class="synth"><div class="synth-keys">${[3,2,1,0].map(i=>b('probe',probe^(1<<i),`<span>BIT ${i}</span><i></i><strong>${probe>>i&1}</strong><small>2R</small>`,probe>>i&1?'energized':'')).join('')}</div>
+ <div class="synth-bus"><i></i><b>R–2R</b><i></i></div><div class="synth-display"><div><small>VOUT</small><b>${nm(p()[1],4)} <i>V</i></b><div class="ledmeter">${Array.from({length:16},(_,i)=>`<span class="${p()[1]>i/16?'lit':''}"></span>`).join('')}</div></div>
+ <aside>${acc('Mã DAC',p()[0])}${cases()}</aside></div></section>`,
+ ()=>{const end=closest(10+metric(0));return `<article class="finish"><div class="finish-top"><span>DAC 0 → 15</span><div class="finish-time"><b>${nm(metric(0),1)}</b><small>ns đến dải 1%</small></div>${cases()}</div>
+ <div class="finish-track">${rail('VOUT (V) / thời gian (ns)')}<div class="tape">${start()}${b('probe',end,'Nhảy đến mốc 1%')}${acc('Đầu dò',nm(p()[1],4)+' V')}</div></div>${sweep('Đọc ở thời điểm (ns)')}</article>`;},
+ ()=>`<section class="sampler"><div class="sampler-banner"><div class="binary-flip"><b>0111</b><i>⟶</i><b>1000</b></div>${cases()}</div>
+ <div class="scope-box">${rail('Glitch VOUT (V) / thời gian (ns)')}<div class="scan-line"></div></div>
+ <div class="sampler-desk">${modeKey(0,'Dải rộng')}${modeKey(1,'Trigger ở 10 ns')}${acc('Lệch đỉnh',nm(metric(1),1)+' mV')}${acc('Diện tích lệch',nm(metric(0),3)+' V·ns')}</div></section>`,
+ ()=>{const s=sample()[bit];return `<section class="sequencer"><header><div>${cases()}${sweep('Điện áp vào (V)')}</div><div class="seq-word"><small>MÃ SAU B${s[0]}</small><b>${mono(s[5])}</b></div></header>
+ <div class="step-switches">${sample().map((a,i)=>b('bit',i,`<span>B${a[0]}</span><i class="${a[4]?'yes':'no'}"></i><strong>${a[4]?'Giữ':'Bỏ'}</strong>`,i===bit?'active':'' )).join('')}</div>
+ <div class="seq-read">${acc('Thử mã',mono(s[1]))}${acc('DAC tại thời điểm so',nm(s[2],4)+' V')}${acc('Mẫu vào',nm(s[3],4)+' V')}${acc('Kết quả cuối',p()[1]+' / '+p()[2]+' lý tưởng')}</div>
+ <div class="seq-play">${b('bit',(bit+1)%6,bit===5?'Chạy lại chuỗi':'Thử bit kế →','transport')}</div></section>`;},
+ ()=>`<section class="nuller"><div class="null-instrument"><div class="null-label"><h2>Offset comparator</h2>${cases()}</div>
+ <div class="null-switch">${modeKey(0,'Bù tắt')}${modeKey(1,'Bù bật')}</div>
+ <div class="null-read"><div><span>MÃ QUAN SÁT</span><b>${mode?p()[4]:p()[1]}</b></div><div><span>SAI SỐ</span><b>${(mode?p()[4]:p()[1])-p()[2]} <small>LSB</small></b></div></div>${sweep('Chọn VIN (V)')}</div>
+ <div class="null-scope">${rail('Mã quan sát và mã lý tưởng / VIN (V)')}<p>Đường mờ biểu diễn mã lý tưởng.</p></div></section>`,
+ ()=>`<section class="cascade"><header>${select('Điện trở rò')}${sweep('Mẫu ban đầu (V)')}</header>
+ <div class="cascade-cells">${sample().map((s,i)=>b('bit',i,`<span class="reservoir" style="--water:${s[3]*100}%"><i></i><em>${nm(s[3],2)}</em></span><b>B${s[0]}</b>`,i===bit?'active':'')).join('')}</div>
+ <div class="cascade-out">${acc('Mẫu còn lại tại bit chọn',nm(sample()[bit][3],4)+' V')}${acc('Mã thu được',p()[1])}${acc('Mã lý tưởng',p()[2])}</div></section>`,
+ ()=>`<section class="vinyl"><div class="record"><div class="record-label"><small>${mode?'QUÉT XUỐNG':'QUÉT LÊN'}</small><b>${nm(metric(mode),4)} V</b></div><div class="stylus"></div></div>
+ <div class="vinyl-console"><h2>Cửa sổ Schmitt</h2>${cases()}<div class="direction">${modeKey(0,'↗ Quét lên')}${modeKey(1,'↘ Quét xuống')}</div>
+ ${rail('VOUT (V) / VIN (V)')}<p>Hai ngưỡng cách nhau ${nm(metric(2),1)} mV.</p></div></section>`,
+ ()=>`<section class="raceway"><div class="race-lanes">${lab().variants.map((d,i)=>{const val=Object.values(d.metrics)[0];return b('case',i,`<small>${d.label}</small><span class="lane"><i style="--run:${val/21*100}%"></i></span><b>${clockTime(val)}</b>`,i===c?'active':'')}).join('')}</div>
+ <div class="finish-line">${acc('Chạm ngưỡng 0,8 V',clockTime(metric(0)))}${modeKey(mode?0:1,mode?'Thu dạng sóng':'Xem trace của làn chọn')}</div></section>${mode?rail('VOUT (V) / thời gian (ns)'):''}`,
+ ()=>`<section class="capture-gate"><div class="gate-input"><small>ĐẦU VÀO</small><b>1 V</b>${select('Cửa sổ TRACK')}${sweep('Thời điểm (ns)')}</div>
+ <div class="gate-box ${p()[2]>.5?'closed':''}"><div class="lever"><i></i></div><span>${p()[2]>.5?'TRACK · ĐÓNG':'HOLD · MỞ'}</span><div>${probeKey(2.08,'Chạm TRACK')}${probeKey(19,'Chạm HOLD')}</div></div>
+ <div class="capture-cap"><div class="cap-fill" style="--fill:${Math.max(0,p()[1])*100}%"><i></i><b>C</b></div>${acc('Điện áp trên tụ',nm(p()[1],4)+' V')}${acc('Mẫu cuối',nm(metric(0),4)+' V')}</div></section>`,
+ ()=>`<section class="leak-balance"><aside><h2>Dòng rò qua tụ</h2>${cases('plugs')}<div class="leak-mark">I / C</div>${acc('Sụt trong 10 ns',nm(metric(0),2)+' mV')}</aside>
+ <div class="leak-chart">${rail('V giữ (V) / thời gian (ns)')}<div class="calipers">${probeKey(8,'│ Mốc 8 ns')}${probeKey(18,'│ Mốc 18 ns')}${acc('Đầu dò',nm(p()[1],5)+' V')}</div></div></section>`,
+];
+
+function plot(){
+ const canvas=$('canvas');
+ if(!canvas)return;
+ const style=getComputedStyle(document.body), hue=k=>style.getPropertyValue(k).trim();
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio;
+ if(!w||!h)return;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ const g=canvas.getContext('2d');g.scale(dpr,dpr);
+ const i=lab().design,r=rows();
+ let set=[{rows:r,col:1,color:hue('--hot')}], guides=[], dots=p();
+ if(i===4){
+   set=[{rows:r,col:2,color:hue('--dim')},{rows:r,col:mode?4:1,color:hue('--hot')}];
+   dots=[p()[0],p()[mode?4:1]];
+ }
+ if(i===6){
+   set=[{rows:r.filter(p=>p[2]<=30),col:1,color:hue(mode?'--dim':'--hot')},
+        {rows:r.filter(p=>p[2]>=30),col:1,color:hue(mode?'--hot':'--dim')}];
+   guides=[metric(mode)];dots=null;
+ }
+ if(i===1)guides=[10+metric(0)];
+ if(i===2)dots=null;
+ let xmin=Math.min(...r.map(p=>p[0])),xmax=Math.max(...r.map(p=>p[0]));
+ if(i===1)xmax=Math.min(xmax,10+metric(0)*1.15+15);
+ if(i===2&&mode){xmin=9.7;xmax=15;}
+ const ys=set.flatMap(s=>s.rows.map(p=>p[s.col]));
+ let ymin=Math.min(...ys),ymax=Math.max(...ys);
+ if(ymin===ymax)ymax=ymin+1;
+ const margin=(ymax-ymin)*.08;
+ ymin-=margin;ymax+=margin;
+ const left=44,right=w-10,top=12,base=h-27;
+ const X=x=>left+(x-xmin)/(xmax-xmin)*(right-left);
+ const Y=y=>base-(y-ymin)/(ymax-ymin)*(base-top);
+ g.font='10px monospace';g.fillStyle=hue('--fg');g.strokeStyle=hue('--dim');
+ for(let k=0;k<5;k++){
+   const a=left+(right-left)*k/4,b=top+(base-top)*k/4;
+   g.beginPath();g.moveTo(a,top);g.lineTo(a,base);g.moveTo(left,b);g.lineTo(right,b);g.stroke();
+   g.fillText(nm(xmin+(xmax-xmin)*k/4,2),Math.min(a-6,right-26),base+15);
+   g.fillText(nm(ymax-(ymax-ymin)*k/4,2),2,b+4);
+ }
+ g.save();g.beginPath();g.rect(left,top,right-left,base-top);g.clip();
+ for(const s of set){
+   g.strokeStyle=s.color;g.lineWidth=2.2;g.beginPath();
+   s.rows.forEach((p,k)=>k?g.lineTo(X(p[0]),Y(p[s.col])):g.moveTo(X(p[0]),Y(p[s.col])));g.stroke();
+ }
+ g.strokeStyle=hue('--alt');g.setLineDash([5,4]);g.lineWidth=1;
+ for(const t of guides){g.beginPath();g.moveTo(X(t),top);g.lineTo(X(t),base);g.stroke();}
+ if(dots){g.fillStyle=hue('--alt');g.beginPath();g.arc(X(dots[0]),Y(dots[1]),3.6,0,Math.PI*2);g.fill();}
+ g.restore();
+}
+
+function render(focus){
+ document.body.dataset.lab=id<0?'home':lab().design;
+ $('#home').hidden=id>=0;$('#demo').hidden=id<0;
+ if(id<0){document.title='Mixed-signal · Đợt 12';return;}
+ const d=lab();
+ document.title=d.title;
+ $('#title').textContent=d.title;$('#tag').textContent=scene[d.design];$('#note').textContent=d.note;
+ $('#panel').innerHTML=views[d.design]();
+ $('#proof').innerHTML=`<details><summary>Minh chứng ca ${cfg().label} · ${nm(cfg().points,0)} điểm SPICE</summary><dl>${Object.entries(cfg().metrics).map(([k,v])=>`<dt>${k}</dt><dd>${nm(v,5)}</dd>`).join('')}</dl></details>`;
+ const other=items.findIndex(x=>x.design===pairing[d.design]);
+ $('#pair').hidden=other<0&&!d.pairUrl;
+ if(other>=0)$('#pair').innerHTML=b('open',other,items[other].title+' ↗');
+ else if(d.pairUrl)$('#pair').innerHTML=`<a href="${d.pairUrl}">Mở demo cùng cặp ↗</a>`;
+ if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(new Blob([cfg().deck],{type:'text/plain'}));
+ $('#source').href=url;$('#source').download=d.slug+'-'+(c+1)+'.cir';
+ plot();
+ if(focus)$(focus)?.focus({preventScroll:true});
+}
+function reset(){
+ probe=[3,4,5].includes(lab().design)?99:0;
+ if(lab().design===8)probe=closest(5);
+ if(lab().design===9)probe=closest(8);
+ bit=0;
+}
+$('#catalog').innerHTML=items.map((x,i)=>b('open',i,`<small>${x.group}</small><strong>${scene[x.design]}</strong><span>${tags[x.design]}</span>`,'tile group'+x.design)).join('');
+if(items.length===1)$('#back').hidden=true;
+document.body.addEventListener('click',e=>{
+ const key=e.target.closest('button')?.dataset;
+ if(!key)return;
+ if(key.open!==undefined){stop();id=Number(key.open);c=0;mode=0;if(id>=0)reset();render();window.scrollTo(0,0);$(id>=0?'#title':'#home h1').focus({preventScroll:true});}
+ if(key.case!==undefined){stop();c=Number(key.case);reset();render(`[data-case="${c}"]`);}
+ if(key.play!==undefined){if(Number(key.play))replay();else{stop();render('[data-play]');}}
+ if(key.probe!==undefined){stop();probe=Number(key.probe);render(`[data-probe="${probe}"]`);}
+ if(key.mode!==undefined){mode=Number(key.mode);render(`[data-mode="${mode}"]`);}
+ if(key.bit!==undefined){bit=Number(key.bit);render(`[data-bit="${bit}"]`);}
+});
+$('#panel').addEventListener('change',e=>{
+ if(e.target.matches('[data-case-select]')){c=Number(e.target.value);reset();render('[data-case-select]');}
+ if(e.target.matches('[data-slider]')){stop();probe=Number(e.target.value);render('[data-slider]');}
+});
+window.addEventListener('resize',()=>{if(id>=0)plot()});
+if(id>=0)reset();
+render();
+</script></body></html>

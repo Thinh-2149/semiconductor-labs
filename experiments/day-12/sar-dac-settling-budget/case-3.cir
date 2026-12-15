@@ -1,0 +1,13 @@
+Day 12 sar-dac-settling-budget 22 ns
+VSTEP in 0 PULSE(0 1 1n .015n .015n 48n 100n)
+R1 in out 3k
+C1 out 0 1p
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .03n 30n 0 .04n
+wrdata trace.txt v(out)
+quit
+.endc
+.end

@@ -1,0 +1,12 @@
+Day 12 sar-hold-droop-budget 80 MΩ
+C1 hold 0 2f IC=1
+R1 hold 0 80Meg
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .04n 26n 0 .05n uic
+wrdata trace.txt v(hold)
+quit
+.endc
+.end

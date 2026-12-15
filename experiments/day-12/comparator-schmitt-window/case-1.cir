@@ -1,0 +1,15 @@
+Day 12 comparator-schmitt-window 20 mV
+VIN in 0 PWL(0 0 30n 1 60n 0)
+VDD supply 0 1
+RP supply out 5k
+S1 out 0 in 0 sm
+.model sm SW(Ron=10 Roff=1e10 Vt=.5 Vh=0.02)
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .03n 60n 0 .04n
+wrdata trace.txt v(out) v(in)
+quit
+.endc
+.end
