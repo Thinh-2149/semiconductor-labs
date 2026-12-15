@@ -74,3 +74,15 @@ for folder in experiments/day-11/*/; do
   mkdir -p "$route"
   cp "$folder/index.html" "$route/"
 done
+
+# Verify the Day 12 SPICE studies and SAR decision models.
+DAY12_OUTPUT="$root/build/verification/day-12" python3 "$root/experiments/day-12/run.py"
+python3 "$root/experiments/day-12/check-release.py" "$root/build/verification/day-12/manifest.json"
+mkdir -p _site/experiments/day-12
+cp experiments/day-12/index.html _site/experiments/day-12/
+for folder in experiments/day-12/*/; do
+  test -f "$folder/index.html" || continue
+  route="_site/experiments/day-12/$(basename "$folder")"
+  mkdir -p "$route"
+  cp "$folder/index.html" "$route/"
+done

@@ -1,0 +1,31 @@
+390px r2r-load-line | V2 interaction and pairing PASS
+390px r2r-capacitive-settling | V2 interaction and pairing PASS
+390px r2r-major-carry-glitch | V2 interaction and pairing PASS
+390px sar-dac-settling-budget | V2 interaction and pairing PASS
+390px sar-comparator-offset-map | V2 interaction and pairing PASS
+390px sar-hold-droop-budget | V2 interaction and pairing PASS
+390px comparator-schmitt-window | V2 interaction and pairing PASS
+390px comparator-overdrive-regeneration | V2 interaction and pairing PASS
+390px track-hold-acquisition-window | V2 interaction and pairing PASS
+390px track-hold-leakage-droop | V2 interaction and pairing PASS
+1366px r2r-load-line | V2 interaction and pairing PASS
+1366px r2r-capacitive-settling | V2 interaction and pairing PASS
+1366px r2r-major-carry-glitch | V2 interaction and pairing PASS
+1366px sar-dac-settling-budget | V2 interaction and pairing PASS
+1366px sar-comparator-offset-map | V2 interaction and pairing PASS
+1366px sar-hold-droop-budget | V2 interaction and pairing PASS
+1366px comparator-schmitt-window | V2 interaction and pairing PASS
+1366px comparator-overdrive-regeneration | V2 interaction and pairing PASS
+1366px track-hold-acquisition-window | V2 interaction and pairing PASS
+1366px track-hold-leakage-droop | V2 interaction and pairing PASS
+r2r-load-line | exact netlist, keyboard and paired standalone PASS
+r2r-capacitive-settling | exact netlist, keyboard and paired standalone PASS
+r2r-major-carry-glitch | exact netlist, keyboard and paired standalone PASS
+sar-dac-settling-budget | exact netlist, keyboard and paired standalone PASS
+sar-comparator-offset-map | exact netlist, keyboard and paired standalone PASS
+sar-hold-droop-budget | exact netlist, keyboard and paired standalone PASS
+comparator-schmitt-window | exact netlist, keyboard and paired standalone PASS
+comparator-overdrive-regeneration | exact netlist, keyboard and paired standalone PASS
+track-hold-acquisition-window | exact netlist, keyboard and paired standalone PASS
+track-hold-leakage-droop | exact netlist, keyboard and paired standalone PASS
+Settling replay advances and pauses without moving the probe PASS

@@ -30,3 +30,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 11 · Devices and CMOS
 
 [Browse ten verified ngspice studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-11/)
+
+## Day 12 · Mixed-signal
+
+[Explore ten verified SPICE and SAR studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-12/)

@@ -1,0 +1,23 @@
+Day 12 r2r-capacitive-settling 1 pF
+V0 b0 0 PWL(0 0 10n 0 10.1n 1 500n 1)
+Rleg0 n0 b0 20k
+Rpath0 n0 n1 10k
+V1 b1 0 PWL(0 0 10n 0 10.1n 1 500n 1)
+Rleg1 n1 b1 20k
+Rpath1 n1 n2 10k
+V2 b2 0 PWL(0 0 10n 0 10.1n 1 500n 1)
+Rleg2 n2 b2 20k
+Rpath2 n2 n3 10k
+V3 b3 0 PWL(0 0 10n 0 10.1n 1 500n 1)
+Rleg3 n3 b3 20k
+Rterm n3 0 20k
+Cload n0 0 1p
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .08n 500n 0 .1n
+wrdata trace.txt v(n0)
+quit
+.endc
+.end

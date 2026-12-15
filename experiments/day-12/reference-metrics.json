@@ -1,0 +1,154 @@
+{
+  "r2r-load-line": [
+    {
+      "Mã 15 (V)": 0.46875,
+      "Độ dốc (mV/mã)": 31.25
+    },
+    {
+      "Mã 15 (V)": 0.703125,
+      "Độ dốc (mV/mã)": 46.875
+    },
+    {
+      "Mã 15 (V)": 0.852273,
+      "Độ dốc (mV/mã)": 56.818182
+    }
+  ],
+  "r2r-capacitive-settling": [
+    {
+      "Xác lập 1% (ns)": 46.100302,
+      "RC dự báo (ns)": 46.051702
+    },
+    {
+      "Xác lập 1% (ns)": 138.204611,
+      "RC dự báo (ns)": 138.155106
+    },
+    {
+      "Xác lập 1% (ns)": 322.411676,
+      "RC dự báo (ns)": 322.361913
+    }
+  ],
+  "r2r-major-carry-glitch": [
+    {
+      "Glitch ngoài hai mức (V·ns)": 0.0,
+      "Lệch đỉnh (mV)": 0
+    },
+    {
+      "Glitch ngoài hai mức (V·ns)": 0.37643,
+      "Lệch đỉnh (mV)": 372.794441
+    },
+    {
+      "Glitch ngoài hai mức (V·ns)": 1.247567,
+      "Lệch đỉnh (mV)": 436.303038
+    }
+  ],
+  "sar-dac-settling-budget": [
+    {
+      "Sai số lớn nhất (LSB)": 17,
+      "Sai số trung bình (LSB)": 5.890625,
+      "Mẫu sai mã": 121
+    },
+    {
+      "Sai số lớn nhất (LSB)": 5,
+      "Sai số trung bình (LSB)": 0.242188,
+      "Mẫu sai mã": 40
+    },
+    {
+      "Sai số lớn nhất (LSB)": 0,
+      "Sai số trung bình (LSB)": 0.0,
+      "Mẫu sai mã": 0
+    }
+  ],
+  "sar-comparator-offset-map": [
+    {
+      "Sai số lớn nhất (LSB)": 1,
+      "Sai số trung bình (LSB)": 0.984375,
+      "Mẫu sai mã": 126
+    },
+    {
+      "Sai số lớn nhất (LSB)": 0,
+      "Sai số trung bình (LSB)": 0.0,
+      "Mẫu sai mã": 0
+    },
+    {
+      "Sai số lớn nhất (LSB)": 1,
+      "Sai số trung bình (LSB)": -0.984375,
+      "Mẫu sai mã": 126
+    }
+  ],
+  "sar-hold-droop-budget": [
+    {
+      "Sai số lớn nhất (LSB)": 21,
+      "Sai số trung bình (LSB)": -9.0625,
+      "Mẫu sai mã": 126
+    },
+    {
+      "Sai số lớn nhất (LSB)": 8,
+      "Sai số trung bình (LSB)": -3.40625,
+      "Mẫu sai mã": 120
+    },
+    {
+      "Sai số lớn nhất (LSB)": 2,
+      "Sai số trung bình (LSB)": -0.789062,
+      "Mẫu sai mã": 85
+    }
+  ],
+  "comparator-schmitt-window": [
+    {
+      "Ngưỡng quét lên (V)": 0.520561,
+      "Ngưỡng quét xuống (V)": 0.480001,
+      "Cửa sổ (mV)": 40.56
+    },
+    {
+      "Ngưỡng quét lên (V)": 0.549895,
+      "Ngưỡng quét xuống (V)": 0.449335,
+      "Cửa sổ (mV)": 100.56
+    },
+    {
+      "Ngưỡng quét lên (V)": 0.600561,
+      "Ngưỡng quét xuống (V)": 0.400001,
+      "Cửa sổ (mV)": 200.56
+    }
+  ],
+  "comparator-overdrive-regeneration": [
+    {
+      "Chạm 0,8 V (ns)": 18.283955,
+      "VOUT cuối (V)": 0.916344
+    },
+    {
+      "Chạm 0,8 V (ns)": 17.284764,
+      "VOUT cuối (V)": 0.924299
+    },
+    {
+      "Chạm 0,8 V (ns)": 16.466779,
+      "VOUT cuối (V)": 0.930245
+    }
+  ],
+  "track-hold-acquisition-window": [
+    {
+      "V giữ (V)": 0.393208,
+      "Sai số so với 1 V (mV)": 606.792029
+    },
+    {
+      "V giữ (V)": 0.776562,
+      "Sai số so với 1 V (mV)": 223.437735
+    },
+    {
+      "V giữ (V)": 0.981616,
+      "Sai số so với 1 V (mV)": 18.384345
+    }
+  ],
+  "track-hold-leakage-droop": [
+    {
+      "Sụt áp trong 10 ns (mV)": 4.999886,
+      "Độ dốc lý thuyết (mV/ns)": 0.5
+    },
+    {
+      "Sụt áp trong 10 ns (mV)": 14.999882,
+      "Độ dốc lý thuyết (mV/ns)": 1.5
+    },
+    {
+      "Sụt áp trong 10 ns (mV)": 39.999872,
+      "Độ dốc lý thuyết (mV/ns)": 4.0
+    }
+  ]
+}

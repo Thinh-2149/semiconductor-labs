@@ -1,0 +1,14 @@
+Day 12 comparator-overdrive-regeneration 16 mV
+VIN in 0 0.016
+BAMP drive 0 V=tanh(14*v(out)+30*v(in))
+R1 drive out 10k
+C1 out 0 1p IC=0
+.options method=gear maxord=2 reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran .012n 27n 0 .02n uic
+wrdata trace.txt v(out)
+quit
+.endc
+.end
