@@ -34,3 +34,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 12 · Mixed-signal
 
 [Explore ten verified SPICE and SAR studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-12/)
+
+## Day 13 · ASIC / RTL
+
+[Explore six ALU variants and four equivalence studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-13/)

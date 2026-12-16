@@ -1,0 +1,206 @@
+{
+  "4": {
+    "vectors": 2048,
+    "variants": [
+      {
+        "name": "carry_skip",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 17,
+          "$_AND_": 42,
+          "$_OR_": 45,
+          "$_MUX_": 6
+        }
+      },
+      {
+        "name": "carry_select",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 17,
+          "$_AND_": 38,
+          "$_OR_": 45,
+          "$_MUX_": 6
+        }
+      },
+      {
+        "name": "kogge_stone",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 17,
+          "$_AND_": 50,
+          "$_OR_": 50,
+          "$_MUX_": 4
+        }
+      },
+      {
+        "name": "sklansky",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 17,
+          "$_AND_": 48,
+          "$_OR_": 49,
+          "$_MUX_": 4
+        }
+      },
+      {
+        "name": "sparse_prefix",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 17,
+          "$_AND_": 46,
+          "$_OR_": 48,
+          "$_MUX_": 4
+        }
+      },
+      {
+        "name": "carry_increment",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 16,
+          "$_XOR_": 19,
+          "$_AND_": 44,
+          "$_OR_": 47,
+          "$_MUX_": 4
+        }
+      }
+    ],
+    "vector_sha256": "544475586d3c66acf742bda5329e9e2073ee1de5a433d5f57d7ce5a85147aca0"
+  },
+  "8": {
+    "vectors": 1536,
+    "variants": [
+      {
+        "name": "carry_skip",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 80,
+          "$_OR_": 77,
+          "$_XOR_": 33,
+          "$_MUX_": 12
+        }
+      },
+      {
+        "name": "carry_select",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 72,
+          "$_OR_": 77,
+          "$_XOR_": 33,
+          "$_MUX_": 12
+        }
+      },
+      {
+        "name": "kogge_stone",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 110,
+          "$_OR_": 94,
+          "$_XOR_": 33,
+          "$_MUX_": 8
+        }
+      },
+      {
+        "name": "sklansky",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 100,
+          "$_OR_": 89,
+          "$_XOR_": 33,
+          "$_MUX_": 8
+        }
+      },
+      {
+        "name": "sparse_prefix",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 94,
+          "$_OR_": 86,
+          "$_XOR_": 33,
+          "$_MUX_": 8
+        }
+      },
+      {
+        "name": "carry_increment",
+        "groups": [
+          "add_value_and_carry",
+          "subtract_value_and_no_borrow",
+          "logic_and_one_bit_shifts",
+          "status_flags"
+        ],
+        "gates": {
+          "$_NOT_": 20,
+          "$_AND_": 84,
+          "$_OR_": 81,
+          "$_XOR_": 37,
+          "$_MUX_": 8
+        }
+      }
+    ],
+    "vector_sha256": "beb0d9620c8e052b37ce9186e1c036fe50addf570e728ea81b2bd5cc0b583a87"
+  }
+}

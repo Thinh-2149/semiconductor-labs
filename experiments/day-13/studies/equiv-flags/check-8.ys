@@ -1,0 +1,24 @@
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_0 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_1 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_2 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_3 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_4 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1
+design -reset
+read_verilog -sv miter-8.sv
+prep -top proof_5 -flatten
+sat -verify -set-def-inputs -prove ok_flags 1

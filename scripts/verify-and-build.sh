@@ -86,3 +86,17 @@ for folder in experiments/day-12/*/; do
   mkdir -p "$route"
   cp "$folder/index.html" "$route/"
 done
+
+# Verify six Day 13 ALU variants and their four equivalence suites.
+day13="$root/experiments/day-13"
+day13_results="$root/build/verification/day-13"
+PYTHONDONTWRITEBYTECODE=1 python3 "$day13/verify.py" --yosys yosys --output "$day13_results"
+python3 "$day13/check-release.py" "$day13_results"
+mkdir -p _site/experiments/day-13
+cp "$day13/index.html" "$day13/demo.css" "$day13/demo.js" "$day13/demo-data.js" _site/experiments/day-13/
+for folder in "$day13"/*/; do
+  test -f "$folder/index.html" || continue
+  route="_site/experiments/day-13/$(basename "$folder")"
+  mkdir -p "$route"
+  cp "$folder/index.html" "$route/"
+done
