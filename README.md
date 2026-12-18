@@ -38,3 +38,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 13 · ASIC / RTL
 
 [Explore six ALU variants and four equivalence studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-13/)
+
+## Day 15 · Analog Motion V2
+
+[Explore ten interactive analog studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-15/) · [Source, tests and measurements](experiments/day-15/)

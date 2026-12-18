@@ -1,0 +1,21 @@
+* pair-steering
+VL supply left 0
+VR supply right 0
+VD supply 0 1.8
+ML left gl tail 0 N W=4u L=1u
+MR right gr tail 0 N W=4u L=1u
+VIN in 0 0
+Bleft gl 0 V=1+v(in)/2
+Bright gr 0 V=1-v(in)/2
+I0 tail 0 160u
+.model N NMOS (LEVEL=1 VTO=0.5 KP=200u GAMMA=0 LAMBDA=0)
+.temp 27
+.options reltol=1e-6
+.control
+set wr_singlescale
+set wr_vecnames
+dc VIN -.4 .4 .002
+wrdata trace.txt i(VL) i(VR) v(tail)
+quit
+.endc
+.end

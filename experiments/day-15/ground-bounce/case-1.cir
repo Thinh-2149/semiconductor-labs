@@ -1,0 +1,14 @@
+* ground-bounce
+Istep 0 out PULSE(0 20m 1n .5n .5n 2n 12n)
+Lret out 0 0.5n
+.model N NMOS (LEVEL=1 VTO=0.5 KP=200u GAMMA=0 LAMBDA=0)
+.temp 27
+.options reltol=1e-6
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5p 8n 0 5p
+wrdata trace.txt v(out)
+quit
+.endc
+.end

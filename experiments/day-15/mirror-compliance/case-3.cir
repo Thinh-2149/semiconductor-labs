@@ -1,0 +1,16 @@
+* mirror-compliance
+Iref 0 ref 100u
+Mref ref ref 0 0 N W=4u L=1u
+Mout out ref 0 0 N W=4u L=1u
+VIN out 0 0
+.model N NMOS (LEVEL=1 VTO=0.5 KP=200u GAMMA=0 LAMBDA=0)
+.temp 27
+.options reltol=1e-6
+.control
+set wr_singlescale
+set wr_vecnames
+dc VIN 0 1.8 .005
+wrdata trace.txt i(VIN) v(ref)
+quit
+.endc
+.end

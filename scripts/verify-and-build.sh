@@ -100,3 +100,15 @@ for folder in "$day13"/*/; do
   mkdir -p "$route"
   cp "$folder/index.html" "$route/"
 done
+
+# Day 15: rerun 30 SPICE decks and publish the approved replay data.
+day15="$root/experiments/day-15"
+DAY15_OUTPUT="$root/build/verification/day-15" python3 "$day15/verify.py" | tee build/verification/day-15.log
+dest="$root/_site/experiments/day-15"
+mkdir -p "$dest"
+cp "$day15"/{index.html,demo.css,demo.js,demo-data.js} "$dest/"
+for page in "$day15"/*/index.html; do
+  sub=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$sub"
+  cp "$page" "$dest/$sub/"
+done
