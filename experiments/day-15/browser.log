@@ -1,0 +1,30 @@
+PASS 390 mirror-ratio
+PASS 1366 mirror-ratio
+PASS 1366 mirror-compliance
+PASS 390 mirror-compliance
+PASS 1366 pair-steering
+PASS 390 pair-steering
+PASS 1366 pair-common-mode
+PASS 390 pair-common-mode
+PASS 1366 source-follower-load
+PASS 390 source-follower-load
+PASS 1366 common-source-gain
+PASS 390 common-source-gain
+PASS 1366 rc-wire-flight
+PASS 390 rc-wire-flight
+PASS 1366 capacitive-crosstalk
+PASS 390 capacitive-crosstalk
+PASS 1366 decap-pulse
+PASS 390 decap-pulse
+PASS 1366 ground-bounce
+PASS 390 ground-bounce
+PASS source + partner mirror-ratio
+PASS source + partner mirror-compliance
+PASS source + partner pair-steering
+PASS source + partner pair-common-mode
+PASS source + partner source-follower-load
+PASS source + partner common-source-gain
+PASS source + partner rc-wire-flight
+PASS source + partner capacitive-crosstalk
+PASS source + partner decap-pulse
+PASS source + partner ground-bounce

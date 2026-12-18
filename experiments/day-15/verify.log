@@ -1,0 +1,11 @@
+mirror-compliance [0.205, 0.32, 0.455] PASS
+mirror-ratio [20.0, 40.0, 80.0] PASS
+pair-steering [89.44182, 126.49048, 178.885] PASS
+pair-common-mode [0.65, 0.795, 0.94] PASS
+common-source-gain [-0.72, -1.44, -2.16] PASS
+source-follower-load [0.5, 0.66667, 0.79044] PASS
+capacitive-crosstalk [156.4227, 449.80883, 778.19253] PASS
+decap-pulse [79.52319, 51.54701, 15.0919] PASS
+rc-wire-flight [28.16485, 83.30935, 166.42194] PASS
+ground-bounce [20.0, 40.0, 80.0] PASS
+Total samples 26338

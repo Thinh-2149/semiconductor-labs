@@ -1,0 +1,16 @@
+* capacitive-crosstalk
+Vin in 0 PULSE(0 1.8 1n 20p 20p 3n 10n)
+Cc in out 10f
+Cv out 0 100f
+Rv out 0 2k
+.model N NMOS (LEVEL=1 VTO=0.5 KP=200u GAMMA=0 LAMBDA=0)
+.temp 27
+.options reltol=1e-6
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5p 8n 0 5p
+wrdata trace.txt v(out) v(in)
+quit
+.endc
+.end

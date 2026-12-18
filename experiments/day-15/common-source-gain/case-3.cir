@@ -1,0 +1,16 @@
+* common-source-gain
+VD d 0 1.8
+VIN in 0 0
+M1 out in 0 0 N W=4u L=1u
+RD d out 9k
+.model N NMOS (LEVEL=1 VTO=0.5 KP=200u GAMMA=0 LAMBDA=0)
+.temp 27
+.options reltol=1e-6
+.control
+set wr_singlescale
+set wr_vecnames
+dc VIN 0 1.8 .005
+wrdata trace.txt v(out)
+quit
+.endc
+.end
