@@ -1,0 +1,17 @@
+* hall-polarity | 3
+Vin in 0 0
+Ib 0 bias 3m
+Vprobe bias 0 0
+Bh src 0 V=100*i(Vprobe)*v(in)*1e-3
+Ro src out 1k
+Rl out 0 9k
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vin -100 100 .5
+wrdata raw.txt v(out)
+quit
+.endc
+.end

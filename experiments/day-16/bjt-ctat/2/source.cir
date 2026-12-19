@@ -1,0 +1,14 @@
+* bjt-ctat | 25
+.model M NPN(IS=1e-15 BF=200)
+I1 0 out 25u
+Q1 out out 0 M
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc temp -20 100 .5
+wrdata raw.txt v(out)
+quit
+.endc
+.end

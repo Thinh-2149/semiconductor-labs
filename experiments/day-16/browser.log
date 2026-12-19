@@ -1,0 +1,30 @@
+PASS 390 photo-tia
+PASS 1366 photo-tia
+PASS 1366 solar-mpp
+PASS 390 solar-mpp
+PASS 1366 bjt-ctat
+PASS 390 bjt-ctat
+PASS 1366 delta-vbe-ptat
+PASS 390 delta-vbe-ptat
+PASS 1366 strain-quarter
+PASS 390 strain-quarter
+PASS 1366 hall-polarity
+PASS 390 hall-polarity
+PASS 390 piezo-relax
+PASS 1366 piezo-relax
+PASS 1366 touch-rc
+PASS 390 touch-rc
+PASS 390 ntc-beta
+PASS 1366 ntc-beta
+PASS 390 rtd-leads
+PASS 1366 rtd-leads
+PASS source + partner photo-tia
+PASS source + partner solar-mpp
+PASS source + partner bjt-ctat
+PASS source + partner delta-vbe-ptat
+PASS source + partner strain-quarter
+PASS source + partner hall-polarity
+PASS source + partner piezo-relax
+PASS source + partner touch-rc
+PASS source + partner ntc-beta
+PASS source + partner rtd-leads
