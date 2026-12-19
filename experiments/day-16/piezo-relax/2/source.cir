@@ -1,0 +1,14 @@
+* piezo-relax | 2
+Ihit 0 out PULSE(0 1u 0 1n 1n 100u 20m)
+Cp out 0 1n
+Rp out 0 2meg
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5u 10m
+wrdata raw.txt v(out)
+quit
+.endc
+.end

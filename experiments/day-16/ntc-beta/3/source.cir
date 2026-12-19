@@ -1,0 +1,15 @@
+* ntc-beta | 4400
+Vin in 0 0
+Vdd dd 0 3.3
+Rtop dd out 10k
+Rntc out 0 R={10000*exp(4400*(1/(v(in)+273.15)-1/298.15))}
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vin 0 100 .25
+wrdata raw.txt v(out)
+quit
+.endc
+.end

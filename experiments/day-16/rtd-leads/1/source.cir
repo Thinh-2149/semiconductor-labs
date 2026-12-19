@@ -1,0 +1,16 @@
+* rtd-leads | 0
+Vin in 0 0
+Iexc 0 out 1m
+Rw1 out a 1u
+Rpt a b R={100+0.385*v(in)}
+Rw2 b 0 1u
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vin 0 100 .25
+wrdata raw.txt v(out)
+quit
+.endc
+.end

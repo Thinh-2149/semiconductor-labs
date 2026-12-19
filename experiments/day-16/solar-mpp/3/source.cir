@@ -1,0 +1,15 @@
+* solar-mpp | 20
+Iph 0 p 20m
+Dcell p 0 PV
+.model PV D(IS=1e-10 N=1.2)
+Vload p 0 0
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vload 0 .64 .001
+wrdata raw.txt i(Vload)
+quit
+.endc
+.end

@@ -1,0 +1,14 @@
+* photo-tia | 22
+Iph n 0 0
+Rf out n 22k
+Eamp out 0 0 n 100k
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Iph 0 40u 100n
+wrdata raw.txt v(out)
+quit
+.endc
+.end

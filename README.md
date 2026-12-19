@@ -42,3 +42,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 15 · Analog Motion V2
 
 [Explore ten interactive analog studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-15/) · [Source, tests and measurements](experiments/day-15/)
+
+## Day 16 · Sensor Atlas
+
+[Explore ten sensor circuits](https://thinh-2149.github.io/semiconductor-labs/experiments/day-16/) · [Source and verification](experiments/day-16/)

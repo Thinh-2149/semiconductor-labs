@@ -1,0 +1,17 @@
+* strain-quarter | 2
+Vin in 0 0
+Vdd dd 0 3.3
+R1 dd a 350
+R2 a 0 350
+R3 dd b 350
+R4 b 0 R={350*(1+2*v(in)*1e-6)}
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vin -1000 1000 5
+wrdata raw.txt v(b,a)
+quit
+.endc
+.end

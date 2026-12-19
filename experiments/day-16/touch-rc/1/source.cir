@@ -1,0 +1,14 @@
+* touch-rc | 10
+Vstep src 0 PULSE(0 3.3 0 1n 1n 30u 60u)
+R src out 100k
+C out 0 10p
+.temp 27
+.options reltol=1e-7 abstol=1e-14
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10n 20u
+wrdata raw.txt v(out)
+quit
+.endc
+.end

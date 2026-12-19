@@ -112,3 +112,15 @@ for page in "$day15"/*/index.html; do
   mkdir -p "$dest/$sub"
   cp "$page" "$dest/$sub/"
 done
+
+# Day 16: simulate the 30 sensor cases and publish their approved interactive traces.
+day16="$root/experiments/day-16"
+DAY16_OUTPUT="$root/build/verification/day-16" python3 "$day16/verify.py" | tee build/verification/day-16.log
+dest="$root/_site/experiments/day-16"
+mkdir -p "$dest"
+cp "$day16"/{index.html,demo.css,demo.js,demo-data.js} "$dest/"
+for page in "$day16"/*/index.html; do
+  sub=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$sub"
+  cp "$page" "$dest/$sub/"
+done
