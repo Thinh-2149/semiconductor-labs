@@ -1,0 +1,20 @@
+body:not([class]),body[class=""]{background:radial-gradient(ellipse at 12% 0%,#223446,transparent 55%),#0c1119;color:#edf5ff;--a:#8ff4b4}
+#home h1{font-size:clamp(34px,4.6vw,62px);font-weight:650}#home i{font-family:inherit;font-weight:300;font-style:normal}
+#home #gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#home #gallery button:nth-child(n){grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:13px;border-radius:6px;height:203px;justify-content:space-between}
+#home #gallery button:nth-child(odd){grid-row:1}
+#home #gallery button:nth-child(even){grid-row:2}
+#home #gallery b{font-size:16px;line-height:1.2;min-height:39px}#home #gallery span{height:115px}
+#home #gallery button:nth-child(10) text,#home #gallery button:nth-child(6) text{display:block}
+#rack{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:12px}
+#rack button{background:#ffffff09;border-radius:3px;padding:11px;text-align:left;font:600 13px Consolas,monospace;border:1px solid #55667c77}
+#rack button:before{content:'';display:inline-block;background:#8ff4b4;width:8px;height:8px;box-shadow:0 0 10px #8ff4b4;margin-right:9px;border-radius:50%}
+#rack button[aria-pressed=true]{background:#b9f4d1;color:#17352c}
+#home #gallery button[hidden]{display:none!important}
+#home #gallery.isolated{grid-template-columns:1fr 1fr}
+#home #gallery.isolated button:nth-child(n){grid-row:auto;height:310px}
+#home #gallery.isolated span{height:210px}
+#home #gallery.isolated text{display:block}
+#home #gallery.isolated b{font-size:21px}
+#home .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}#home .bar p{margin:0}#home .bar button{font-size:13px}
+@media(max-width:990px){#home #gallery{grid-template-columns:1fr 1fr}#home #gallery button:nth-child(n){grid-row:auto;padding:9px;height:176px}#home #gallery span{height:94px}#rack{display:flex;flex-wrap:wrap;gap:6px}#rack button{font-size:12px;padding:8px}#home #gallery.isolated{grid-template-columns:1fr}#home #gallery.isolated button:nth-child(n){height:255px}#home #gallery.isolated span{height:175px}}

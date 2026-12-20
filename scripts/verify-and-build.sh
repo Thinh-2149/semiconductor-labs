@@ -124,3 +124,19 @@ for page in "$day16"/*/index.html; do
   mkdir -p "$dest/$sub"
   cp "$page" "$dest/$sub/"
 done
+
+# Day 17: verify each RTL design and reproduce the approved interactive pages.
+day17="$root/experiments/day-17"
+proof="$root/build/verification/day-17"
+dest="$root/_site/experiments/day-17"
+mkdir -p "$proof" "$dest"
+python3 "$day17/run.py" | tee "$proof/checks.log"
+python3 "$day17/build.py"
+cp "$day17/deliverables/Day-17-Signal-Studio.html" "$dest/index.html"
+for folder in "$day17"/labs/*/; do
+  slug=$(basename "$folder")
+  mkdir -p "$dest/$slug" "$proof/$slug"
+  cp "$folder/demo.html" "$dest/$slug/index.html"
+  cp "$folder/demo.html" "$dest/$slug/demo.html"
+  cp "$folder"/{actual.csv,waves.vcd,sim.log,synth.log,vectors.txt} "$proof/$slug/"
+done

@@ -46,3 +46,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 16 · Sensor Atlas
 
 [Explore ten sensor circuits](https://thinh-2149.github.io/semiconductor-labs/experiments/day-16/) · [Source and verification](experiments/day-16/)
+
+## Day 17 · Signal Studio
+
+[Replay ten sensor RTL designs](https://thinh-2149.github.io/semiconductor-labs/experiments/day-17/) · [SystemVerilog, tests and synthesis](experiments/day-17/)

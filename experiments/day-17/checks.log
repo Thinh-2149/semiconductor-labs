@@ -1,0 +1,10 @@
+thermal-trip PASS 803 cycles + synthesis
+solar-argmax PASS 803 cycles + synthesis
+dark-clamp PASS 803 cycles + synthesis
+ptat-scale PASS 803 cycles + synthesis
+strain-tare PASS 803 cycles + synthesis
+hall-reversals PASS 803 cycles + synthesis
+impact-envelope PASS 803 cycles + synthesis
+touch-latency PASS 803 cycles + synthesis
+ntc-median PASS 803 cycles + synthesis
+lead-trim PASS 803 cycles + synthesis
