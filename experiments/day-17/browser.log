@@ -1,0 +1,30 @@
+PASS 390 dark-clamp
+PASS 1366 dark-clamp
+PASS 1366 solar-argmax
+PASS 390 solar-argmax
+PASS 1366 thermal-trip
+PASS 390 thermal-trip
+PASS 1366 ptat-scale
+PASS 390 ptat-scale
+PASS 1366 strain-tare
+PASS 390 strain-tare
+PASS 1366 hall-reversals
+PASS 390 hall-reversals
+PASS 1366 impact-envelope
+PASS 390 impact-envelope
+PASS 390 touch-latency
+PASS 1366 touch-latency
+PASS 390 ntc-median
+PASS 1366 ntc-median
+PASS 390 lead-trim
+PASS 1366 lead-trim
+PASS source + partner dark-clamp
+PASS source + partner solar-argmax
+PASS source + partner thermal-trip
+PASS source + partner ptat-scale
+PASS source + partner strain-tare
+PASS source + partner hall-reversals
+PASS source + partner impact-envelope
+PASS source + partner touch-latency
+PASS source + partner ntc-median
+PASS source + partner lead-trim
