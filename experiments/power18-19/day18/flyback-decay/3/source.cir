@@ -1,0 +1,22 @@
+* flyback-decay 68
+Vs dd 0 5
+Vc in 0 pulse(5 0 100u 5n 5n 2m 4m)
+L1 dd sw 1m ic=0
+S1 sw 0 in 0 SW
+D1 sw r D
+Rfree r dd 68
+.model D D(IS=1n N=1.2 RS=.1)
+.model Z D(BV=5.1 IBV=1m RS=2)
+.model N NPN(IS=1e-14 BF=120)
+.model P PMOS(LEVEL=1 VTO=-.7 KP=100u)
+.model SW SW(Ron=.05 Roff=1e9 Vt=2.5 Vh=.1)
+.options reltol=1e-6
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+tran 100n 350u uic
+wrdata raw.txt v(sw) i(L1)
+quit
+.endc
+.end

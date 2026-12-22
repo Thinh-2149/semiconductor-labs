@@ -1,0 +1,11 @@
+PASS peak-memory [0.59495, 2.10767, 3.05571]
+PASS half-wave-store [2.48181, 0.74156, 0.3613]
+PASS diode-bridge [1.18229, 0.30559, 0.14566]
+PASS zener-knee [5.22569, 5.17485, 5.13562]
+PASS pass-regulator [4.50165, 4.45942, 4.44071]
+PASS greinacher [3.16053, 5.11381, 7.07517]
+PASS bjt-fold-limit [65.53625, 30.05184, 14.12257]
+PASS flyback-decay [162.9852, 61.5852, 31.7852]
+PASS buck-inductor [312.48211, 143.68356, 64.63163]
+PASS pmos-inrush [235.4326, 133.85306, 71.61535]
+samples 115730

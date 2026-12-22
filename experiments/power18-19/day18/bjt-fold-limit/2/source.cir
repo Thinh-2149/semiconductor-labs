@@ -1,0 +1,23 @@
+* bjt-fold-limit 22
+Vs in 0 0
+Vdd dd 0 5
+Rl dd load 20
+Q1 load b e N
+Rs e 0 22
+Rb in b 2k
+Q2 b e 0 N
+.model D D(IS=1n N=1.2 RS=.1)
+.model Z D(BV=5.1 IBV=1m RS=2)
+.model N NPN(IS=1e-14 BF=120)
+.model P PMOS(LEVEL=1 VTO=-.7 KP=100u)
+.model SW SW(Ron=.05 Roff=1e9 Vt=2.5 Vh=.1)
+.options reltol=1e-6
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+dc Vs 0 5 .01
+wrdata raw.txt v(in) i(Vdd)
+quit
+.endc
+.end

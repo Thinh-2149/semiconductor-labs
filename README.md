@@ -50,3 +50,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 17 · Signal Studio
 
 [Replay ten sensor RTL designs](https://thinh-2149.github.io/semiconductor-labs/experiments/day-17/) · [SystemVerilog, tests and synthesis](experiments/day-17/)
+
+## Days 18 and 19 · Power management
+
+[Power Path · ten analog experiments](https://thinh-2149.github.io/semiconductor-labs/experiments/day-18/) · [Power Control · ten RTL designs](https://thinh-2149.github.io/semiconductor-labs/experiments/day-19/) · [Sources and verification](experiments/power18-19/)

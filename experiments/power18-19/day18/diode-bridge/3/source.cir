@@ -1,0 +1,26 @@
+* diode-bridge 10
+Vs in n sin(0 5 1k)
+Rbias1 in 0 10meg
+Rbias2 n 0 10meg
+Rs in p 5
+D1 p out D
+D2 n out D
+D3 0 p D
+D4 0 n D
+Cl out 0 10u
+Rl out 0 1k
+.model D D(IS=1n N=1.2 RS=.1)
+.model Z D(BV=5.1 IBV=1m RS=2)
+.model N NPN(IS=1e-14 BF=120)
+.model P PMOS(LEVEL=1 VTO=-.7 KP=100u)
+.model SW SW(Ron=.05 Roff=1e9 Vt=2.5 Vh=.1)
+.options reltol=1e-6
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2u 12m
+wrdata raw.txt v(in,n) v(out) i(Vs)
+quit
+.endc
+.end
