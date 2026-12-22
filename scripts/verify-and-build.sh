@@ -140,3 +140,24 @@ for folder in "$day17"/labs/*/; do
   cp "$folder/demo.html" "$dest/$slug/demo.html"
   cp "$folder"/{actual.csv,waves.vcd,sim.log,synth.log,vectors.txt} "$proof/$slug/"
 done
+
+# Days 18 and 19: check full simulations separately from approved browser snapshots.
+power="$root/experiments/power18-19"
+proof="$root/build/verification/power18-19"
+mkdir -p "$proof"
+cp -a "$power/." "$proof/"
+python3 "$proof/analog.py" | tee "$proof/analog.log"
+python3 "$proof/digital.py" | tee "$proof/digital.log"
+cmp "$power/day19/data.json" "$proof/day19/data.json"
+python3 "$power/build.py"
+for day in 18 19; do
+  dest="$root/_site/experiments/day-$day"
+  mkdir -p "$dest"
+  cp "$power/deliverables/Day-$day-"*.html "$dest/index.html"
+  for page in "$power/day$day"/*/demo.html; do
+    slug=$(basename "$(dirname "$page")")
+    mkdir -p "$dest/$slug"
+    cp "$page" "$dest/$slug/index.html"
+    cp "$page" "$dest/$slug/demo.html"
+  done
+done

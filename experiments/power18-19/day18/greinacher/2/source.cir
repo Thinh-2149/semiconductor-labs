@@ -1,0 +1,23 @@
+* greinacher 3
+Vs in 0 sin(0 3 1k)
+Rs in p 10
+Cp p mid 1u
+D1 0 mid D
+D2 mid out D
+Co out 0 1u
+Rl out 0 100k
+.model D D(IS=1n N=1.2 RS=.1)
+.model Z D(BV=5.1 IBV=1m RS=2)
+.model N NPN(IS=1e-14 BF=120)
+.model P PMOS(LEVEL=1 VTO=-.7 KP=100u)
+.model SW SW(Ron=.05 Roff=1e9 Vt=2.5 Vh=.1)
+.options reltol=1e-6
+.temp 27
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2u 12m
+wrdata raw.txt v(in) v(out) v(mid)
+quit
+.endc
+.end

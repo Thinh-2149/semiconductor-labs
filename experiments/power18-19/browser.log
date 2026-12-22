@@ -1,0 +1,60 @@
+PASS 18 390 half-wave-store
+PASS 18 1366 half-wave-store
+PASS 18 1366 diode-bridge
+PASS 18 390 diode-bridge
+PASS 18 390 peak-memory
+PASS 18 1366 peak-memory
+PASS 18 1366 greinacher
+PASS 18 390 greinacher
+PASS 18 390 zener-knee
+PASS 18 1366 zener-knee
+PASS 18 1366 pass-regulator
+PASS 18 390 pass-regulator
+PASS 18 390 pmos-inrush
+PASS 18 1366 pmos-inrush
+PASS 18 1366 bjt-fold-limit
+PASS 18 390 bjt-fold-limit
+PASS 18 1366 buck-inductor
+PASS 18 390 buck-inductor
+PASS 18 390 flyback-decay
+PASS 18 1366 flyback-decay
+PASS source + partner 18 half-wave-store
+PASS source + partner 18 diode-bridge
+PASS source + partner 18 peak-memory
+PASS source + partner 18 greinacher
+PASS 19 390 soft-ramp
+PASS source + partner 18 zener-knee
+PASS source + partner 18 pass-regulator
+PASS source + partner 18 pmos-inrush
+PASS 19 390 rail-slew
+PASS source + partner 18 bjt-fold-limit
+PASS source + partner 18 buck-inductor
+PASS source + partner 18 flyback-decay
+PASS 19 390 nonoverlap
+PASS 19 390 phase-bank
+PASS 19 1366 soft-ramp
+PASS 19 390 density-mod
+PASS 19 1366 rail-slew
+PASS 19 1366 nonoverlap
+PASS 19 390 skip-reg
+PASS 19 390 bor-release
+PASS 19 1366 phase-bank
+PASS 19 1366 density-mod
+PASS 19 390 rail-order
+PASS 19 390 energy-trip
+PASS 19 1366 skip-reg
+PASS 19 1366 bor-release
+PASS 19 390 hiccup-retry
+PASS 19 1366 rail-order
+PASS 19 1366 energy-trip
+PASS 19 1366 hiccup-retry
+PASS source + partner 19 soft-ramp
+PASS source + partner 19 rail-slew
+PASS source + partner 19 nonoverlap
+PASS source + partner 19 phase-bank
+PASS source + partner 19 density-mod
+PASS source + partner 19 skip-reg
+PASS source + partner 19 bor-release
+PASS source + partner 19 rail-order
+PASS source + partner 19 energy-trip
+PASS source + partner 19 hiccup-retry
