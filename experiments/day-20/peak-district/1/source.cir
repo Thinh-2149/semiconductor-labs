@@ -1,0 +1,16 @@
+peak-district | 1
+Vin in 0 dc 0 ac 1
+R1 in a 10k
+R2 a b 10k
+C1 a out 1n
+C2 b 0 1n
+Eamp out 0 b 0 1
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end

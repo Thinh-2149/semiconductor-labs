@@ -1,0 +1,17 @@
+bypass-tunnel | 1
+Vin in 0 dc 2 ac 1
+.model N NMOS (level=1 kp=500u vto=0.5 lambda=0 gamma=0)
+Vdd dd 0 5
+M1 out in a 0 N w=10u l=10u
+Rs a 0 2k
+Cs a 0 1n
+Rd dd out 8k
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end

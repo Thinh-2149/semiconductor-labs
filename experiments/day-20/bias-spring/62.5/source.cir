@@ -1,0 +1,17 @@
+bias-spring | 62.5
+Vin in 0 dc 0 ac 1
+.model N NMOS (level=1 kp=500u vto=0.5 lambda=0 gamma=0)
+Vdd dd 0 5
+I1 0 out dc 62.5u
+M1 out out 0 0 N w=10u l=10u
+C1 out 0 100p
+G1 0 out in 0 1m
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end

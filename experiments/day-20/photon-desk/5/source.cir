@@ -1,0 +1,16 @@
+photon-desk | 5
+Vin in 0 dc 0 ac 1
+Gphoto 0 a in 0 1u
+Eamp out 0 0 a 999
+Rf out a 100k
+Cf out a 5p
+Cd a 0 1n
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end

@@ -1,0 +1,15 @@
+signal-eclipse | 5
+Vin in 0 dc 0 ac 1
+R1 in out 100
+L1 out a 1m
+C1 a b 5n
+Resr b 0 1
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end
