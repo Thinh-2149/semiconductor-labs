@@ -1,0 +1,16 @@
+cargo-lift | 10
+Vin in 0 dc 2 ac 1
+.model N NMOS (level=1 kp=500u vto=0.5 lambda=0 gamma=0)
+Vdd dd 0 5
+M1 dd in out 0 N w=10u l=10u
+Ib out 0 250u
+Cl out 0 10p
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end

@@ -161,3 +161,18 @@ for day in 18 19; do
     cp "$page" "$dest/$slug/demo.html"
   done
 done
+
+# Verify fresh AC results separately from the approved browser traces.
+atlas="$root/experiments/day-20"
+proof="$root/build/verification/day-20"
+dest="$root/_site/experiments/day-20"
+mkdir -p "$proof" "$dest"
+cp -a "$atlas/." "$proof/"
+python3 "$proof/run.py" | tee "$proof/checks.log"
+python3 "$atlas/build.py"
+cp "$atlas/deliverables/Day-20-Signal-Atlas.html" "$dest/index.html"
+for page in "$atlas"/*/index.html; do
+  slug=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$slug"
+  cp "$page" "$dest/$slug/index.html"
+done

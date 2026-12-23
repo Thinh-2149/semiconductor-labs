@@ -54,3 +54,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Days 18 and 19 · Power management
 
 [Power Path · ten analog experiments](https://thinh-2149.github.io/semiconductor-labs/experiments/day-18/) · [Power Control · ten RTL designs](https://thinh-2149.github.io/semiconductor-labs/experiments/day-19/) · [Sources and verification](experiments/power18-19/)
+
+## Day 20 · Signal Atlas
+
+[Explore ten AC studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-20/) · [Circuits, equations and verification](experiments/day-20/)

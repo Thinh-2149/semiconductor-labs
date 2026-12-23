@@ -1,0 +1,18 @@
+gain-exchange | 10
+Vin in 0 dc 0 ac 1
+G1 0 a in b 1m
+Ro a 0 1meg
+Cc a 0 100p
+Ebuf out 0 a 0 1
+* feedback divider below
+Rf out b 9k
+Rb b 0 1k
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 100 10 100meg
+wrdata raw.txt v(out)
+quit
+.endc
+.end
