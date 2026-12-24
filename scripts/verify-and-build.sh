@@ -176,3 +176,19 @@ for page in "$atlas"/*/index.html; do
   mkdir -p "$dest/$slug"
   cp "$page" "$dest/$slug/index.html"
 done
+
+# Day 21: reproduce every displayed pixel and verify the approved pages.
+pixel="$root/experiments/day-21"
+proof="$root/build/verification/day-21"
+dest="$root/_site/experiments/day-21"
+mkdir -p "$proof" "$dest"
+cp -a "$pixel/." "$proof/"
+python3 "$proof/verify.py" | tee "$proof/checks.log"
+cmp "$pixel/data.json" "$proof/data.json"
+python3 "$pixel/build.py"
+cp "$pixel/deliverables/Day-21-Pixel-Works.html" "$dest/index.html"
+for page in "$pixel"/labs/*/index.html; do
+  slug=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$slug"
+  cp "$page" "$dest/$slug/index.html"
+done

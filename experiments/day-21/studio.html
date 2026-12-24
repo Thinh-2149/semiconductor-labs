@@ -1,0 +1,119 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Pixel Works · Thịnh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Arial,sans-serif}main{max-width:1220px;margin:auto;padding:22px 4%}a{color:inherit;text-decoration:none}header,nav,.row,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer,small,nav,figcaption,.stats{font: bold 13px/1.5 Consolas,monospace}header{border-bottom:1px solid;padding-bottom:13px;letter-spacing:1px}footer{margin:26px 0;font-weight:400}h1,h2,h3,p,figure{margin:0}h1{font:900 clamp(52px,8vw,102px)/.91 Arial;letter-spacing:-.085em}h1 em{color:var(--a);font:italic 1.04em Georgia;letter-spacing:-.08em}p{max-width:40ch}#hero{display:flex;align-items:center;justify-content:space-between;padding:31px 0;gap:24px}#hero canvas{width:44%;image-rendering:pixelated;clip-path:polygon(0 0,100% 0,100% 84%,92% 84%,92% 100%,0 100%)}#hero p{margin-top:20px;color:#ccc}#wall{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}article{display:grid;gap:10px;grid-template-rows:auto 1fr 1fr}article a{padding:10px;border-radius:5px;transition:transform .22s}article a:hover{transform:rotate(-2deg) translateY(-5px)}article canvas{display:block;width:100%;image-rendering:pixelated;margin-bottom:8px}article b{font-size:21px;letter-spacing:-.05em}article small{display:block;font-size:12px}button,nav a{border:1px solid;background:transparent;color:inherit;font:inherit;border-radius:6px;padding:9px 13px;cursor:pointer}button:hover,nav a:hover,.active{background:var(--fg);color:var(--bg)}nav{margin:17px 0}.lab{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;grid-template-areas:'art intro' 'art ctrl';align-items:center}section{grid-area:intro}aside{grid-area:ctrl}figure{grid-area:art;min-width:0}#art{width:100%;display:block;cursor:crosshair;touch-action:none}figcaption{margin:10px 0;text-align:center}h2{font:bold clamp(41px,5vw,80px)/1 Arial;letter-spacing:-.075em;margin:10px 0 16px}section p{margin-bottom:15px}.buttons{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}.stats{border-block:1px solid;display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;justify-content:space-between}.stats b{font-size:20px}input{width:100%;margin:18px 0;accent-color:var(--a)}#detail{margin:10px 0;display:block;min-height:40px}.s1,.s4,.s8{grid-template-areas:'intro art' 'ctrl art';grid-template-columns:1fr 2fr}.s1 h2,.s6 h2,.s9 h2{font:italic clamp(54px,7vw,94px)/1 Georgia}.s1 canvas{border-radius:48% 48% 7% 7%}.s2,.s7{grid-template-areas:'intro ctrl' 'art art';grid-template-columns:1fr 1fr}.s2 figure,.s7 figure{width:min(100%,710px);margin:auto}.s3,.s5{grid-template-areas:'intro intro' 'art ctrl'}.s3 section,.s5 section{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.s3 h2,.s7 h2{text-transform:uppercase}.s4 h2{font:italic bold 68px Georgia}.s5 canvas{border-radius:90px 0}.s6 figure{transform:rotate(-1deg);background:#fff;padding:12px;box-shadow:0 12px 32px #342a2f25}.s8 aside{border:1px dashed;padding:14px}.s9 canvas{border:6px double}
+@media(max-width:820px){#wall{grid-template-columns:repeat(2,1fr)}article:last-child{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-column:span 2}article:last-child>small{grid-column:span 2}.lab{display:flex;flex-direction:column;align-items:stretch;gap:10px}.lab section{display:block}#hero{display:block;padding:16px 0}#hero canvas{width:100%;margin-top:14px}main{padding:14px}button,nav a{padding:8px;font-size:13px}nav{gap:5px}h2{margin:4px 0}article b{font-size:19px}section p{margin:8px 0}#detail{min-height:20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main><header><a href="#home">▦ THỊNH / 21</a><span>24 DEC 2026 · RTL</span></header><div id=app></div><footer><span>ICARUS VERILOG &nbsp; / &nbsp; YOSYS</span><span>8-BIT KERNELS · SYNTHETIC FRAMES · 64 × 40</span></footer></main>
+<script>
+const labs=LOADLABS,$=id=>document.getElementById(id),colors=['29111c ffd6bd ff6147','d8e5fe 152453 395ac2','0a251e d3ffbb cbff32','ffbd38 3a211a 9f3422','202144 ffe7fb ff70be','e5ffc7 184335 167660','f9e0d5 743249 bc3851','eae0c8 31241b 95452f','0a2035 bcecff 00def4','f6f2e4 251e19 c63327'].map(s=>s.split(' ').map(x=>'#'+x))
+function theme([b,f,a]){document.body.style.cssText='--bg:'+b+';--fg:'+f+';--a:'+a}
+const bytes=h=>Uint8Array.from(h.match(/../g),v=>parseInt(v,16))
+function raster(arr,rgb=false,tint=null){
+let c=document.createElement('canvas');c.width=64;c.height=40
+let g=c.getContext('2d'),im=g.createImageData(64,40)
+for(let j=0;j<2560;j++){
+let v=arr[j]
+im.data.set(rgb?arr.slice(j*3,j*3+3):tint?tint.map(q=>q*v/255):[v,v,v],4*j);im.data[4*j+3]=255}
+g.putImageData(im,0,0);return c}
+let timer,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+function home(){
+theme(['#101418','#fff8ed','#d6fa69'])
+$('app').innerHTML='<div id=hero><div><small>FIELD NOTES &nbsp; / &nbsp; IMAGE PROCESSING</small><h1>Pixel <em>Works</em></h1><p>From sensor offset to ink on paper. Open a study and inspect the exact pixel returned by its hardware simulation.</p></div><canvas id=banner width=128 height=56></canvas></div><div id=wall></div>'
+let g=$('banner').getContext('2d');g.imageSmoothingEnabled=false
+let sunset=raster(bytes(labs[4].frames[0].src),true),edge=raster(bytes(labs[8].frames[0].out),false,[207,255,82])
+function reveal(x){g.drawImage(sunset,0,-12,128,80);g.save();g.beginPath();g.rect(x,0,128,56);g.clip();g.fillStyle='#292d29';g.fillRect(0,0,128,56);g.drawImage(edge,0,-12,128,80);g.restore();g.fillStyle='white';g.fillRect(x,0,1,56)}
+reveal(87);$('banner').onpointermove=e=>reveal(128*e.offsetX/e.target.clientWidth);$('banner').onpointerleave=()=>reveal(87)
+;['Sensor','Repair','Color','Spatial','Features'].forEach((v,m)=>{
+let col=document.createElement('article');col.innerHTML='<small>0'+(m+1)+' / '+v+'</small>'
+for(let i of [2*m,2*m+1]){
+let [b,f,a]=colors[i],l=labs[i],el=document.createElement('a');el.href='#'+(i+1);el.className='tile';el.style='background:'+b+';color:'+f+';border:1px solid '+f+'44'
+el.innerHTML='<b>'+l.title+' ↗</b><small>'+l.label+'</small>'
+let fr=l.frames[[0,2,1,0,2,0,1,2,0,1][i]],tint=f.slice(1).match(/../g).map(x=>parseInt(x,16))
+let art=raster(bytes(fr.out),false,i%2?[255,222,165]:tint)
+if(i==4||i==5)art=raster(bytes(fr.src),true)
+el.prepend(art);col.append(el)}
+$('wall').append(col)})
+}
+const tips=['Slide the vertical divider to expose corrected pixels.','Move the circular lens over a corner to recover the shading.','Tap a bright defect or jump directly to the next repaired pixel.','Tap a bar to locate its value in the five-pixel cross.','Pick a color on the left to measure the three mixer inputs.','Tap a ring to find a pixel where that channel is strongest.','Tap any weight to shift the focus one pixel.','Drag along the graph to sample a row, or pick a new row above.','Tap the compass to find an edge facing that direction.','Roll the paper down to reveal the threshold mask.']
+const clamp=(v,m)=>Math.max(0,Math.min(m,Math.floor(v)))
+function route(){
+clearInterval(timer);let i=Number(location.hash.slice(1))-1,l=labs[i]
+if(!l)return home()
+theme(colors[i]);let [bg,fg,a]=colors[i],rgb=i==4||i==5
+$('app').innerHTML='<nav><a href="#home">← Studio</a><a id=pair href="#'+((i^1)+1)+'">↗ '+labs[i^1].title+'</a><a id=rtl>↓ RTL</a></nav><div class="lab s'+i+'"><section><small>'+(i+1)+' / '+l.label+'</small><h2>'+l.title+'</h2><p>'+l.desc+'</p><div class=buttons>'+['Beacon','City','Chart'].map(x=>'<button class=scene>'+x+'</button>').join('')+'</div></section><figure><canvas aria-label="'+l.label+'" id=art width=960 height=640></canvas><figcaption>'+tips[i]+'</figcaption></figure><aside><div class=stats><span>XY<br><b id=xy></b></span><span>'+(rgb?'RGB':'INPUT')+'<br><b id=src></b></span><span>RTL OUT<br><b id=out></b></span></div><small id=detail></small><input aria-label="Pixel address" id=seek type=range min=0 max=2559><div class=buttons><button id=back>−1</button><button id=play></button><button id=next>+1</button><button id=jump>'+['Darkest','Corner','Find hot','Impulse','Bright','Max Δ','Texture','Clip','Edge','White'][i]+'</button></div></aside></div>'
+$('rtl').href='data:text/plain;charset=utf-8,'+encodeURIComponent(l.rtl);$('rtl').download=l.slug+'.sv'
+let cv=$('art'),g=cv.getContext('2d'),j=0,src,out,raw,res,frame,play=!reduce,targets,box
+g.imageSmoothingEnabled=false
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function text(s,x,y,c=fg,z=24){g.textAlign='center';g.font='bold '+z+'px monospace';g.fillStyle=c;g.fillText(s,x,y)}
+function circle(x,y,r,c,w=0){g.beginPath();g.arc(x,y,r,0,7);if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke()}else{g.fillStyle=c;g.fill()}}
+function line(points,c,w=3){g.beginPath();points.forEach(p=>g.lineTo(...p));g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function draw(){
+let x=j%64,y=j>>6,v=src[j],z=out[j],ch=Array.from(src.slice(j*3,j*3+3))
+$('xy').textContent=x+','+y;$('src').textContent=rgb?ch.join('/'):v;$('out').textContent=z;$('seek').value=j
+let p=Array.from({length:9},(_,q)=>src[clamp(y+(q/3|0)-1,39)*64+clamp(x+q%3-1,63)]),cross=[p[1],p[3],p[4],p[5],p[7]].sort((a,b)=>a-b)
+let gx=p[2]+2*p[5]+p[8]-p[0]-2*p[3]-p[6],gy=p[6]+2*p[7]+p[8]-p[0]-2*p[1]-p[2]
+$('detail').textContent=['Offset 38 · '+(z?'subtracted':'clamped'),'Gain '+(frame.gain[j]/128).toFixed(3)+'×',z==v?'Kept original':'Repaired · Δ '+(v-z),'Sorted · '+cross.join(' '),'77R + 150G + 29B · rounded / 256','Range '+Math.min(...ch)+' → '+Math.max(...ch),'Weighted sum '+p.reduce((s,b,k)=>s+b*[1,2,1,2,4,2,1,2,1][k],0),'Before clipping · '+(5*v-p[1]-p[3]-p[5]-p[7]),'Gx '+gx+' · Gy '+gy,'Mean '+(p.reduce((a,b)=>a+b)/9).toFixed(2)+' · '+(z?'white':'black')][i]
+rect(0,0,960,640,['#481c23','#192a52','#0d3429','#ffda8a','#151331','#184335','#fff','#38291c','#0d2d4d','#d8ceb9'][i])
+function photo(im,left,top,s){box=[left,top,s];g.drawImage(im,left,top,s*64,s*40);return [left+(x+.5)*s,top+(y+.5)*s]}
+function pin(X,Y){circle(X,Y,14,'#111',6);circle(X,Y,14,'#fff',3)}
+function clip(fn){g.save();g.beginPath();fn();g.clip();g.drawImage(res,box[0],box[1],box[2]*64,box[2]*40);g.restore()}
+let X,Y
+switch(i){
+case 0:
+for(let n=0;n<25;n++){rect(12+n*38,14,22,18,fg);rect(12+n*38,608,22,18,fg)}
+;[X,Y]=photo(raw,64,60,13);clip(()=>g.rect(X,50,940,540));rect(X-2,50,4,540,a);pin(X,Y);text('RAW',36,328,fg,18);text('OUT',925,328,fg,18);break
+case 1:
+;[X,Y]=photo(raw,32,40,14);clip(()=>g.arc(X,Y,134,0,7));circle(X,Y,136,'white',6);circle(X,Y,149,'#9bdfff',2);pin(X,Y);break
+case 2:
+;[X,Y]=photo(raw,32,100,10);targets.forEach(n=>circle(37+10*(n%64),105+10*(n>>6),6,a,1.5));pin(X,Y)
+g.drawImage(res,698,100,240,150);text('REPAIRS',818,325);text(targets.length,818,424,a,80);text('INPUT  /  MARKED DEFECTS',310,564);break
+case 3:
+;[X,Y]=photo(raw,24,48,8);pin(X,Y);g.drawImage(res,550,48,384,240)
+cross.forEach((q,k)=>{let h=q*.68+15;rect(50+k*177,582-h,150,h,k==2?a:fg);text(q,125+k*177,571-h)});text('MEDIAN',478,618);break
+case 4:
+;[X,Y]=photo(raw,20,46,8);pin(X,Y)
+g.drawImage(res,546,262,384,240)
+ch.forEach((q,k)=>{let c=['#ff6564','#76ed9d','#72bfff'][k];line([[X,Y],[544,70+k*68],[551+q*1.35,70+k*68]],c,4);circle(551+q*1.35,70+k*68,9,c);text('RGB'[k]+' × '+[77,150,29][k],160+310*k,577,c,32)});break
+case 5:
+;[X,Y]=photo(raw,40,66,8);pin(X,Y);g.drawImage(res,600,355,320,200)
+ch.forEach((q,k)=>{circle(750,172,60+33*k,'#336953',17);g.beginPath();g.arc(750,172,60+33*k,-Math.PI/2,-Math.PI/2+6.28*q/255);g.strokeStyle=['#ff836d','#bcf58b','#77bdff'][k];g.lineWidth=17;g.stroke()});text(z,750,184,bg,36);text('MAX − MIN',291,553,bg,38);break
+case 6:
+;[X,Y]=photo(res,20,34,9);pin(X,Y);g.drawImage(raw,20,411,320,200)
+p.forEach((q,k)=>{let xx=627+102*(k%3),yy=94+102*(k/3|0);rect(xx,yy,98,98,'rgb('+[q,q,q]+')');text(q,xx+49,yy+43,q>128?'black':'white');text('×'+[1,2,1,2,4,2,1,2,1][k],xx+49,yy+78,q>128?'black':'white',19)})
+text('÷16 → '+z,766,501,fg,37);text('RAW',433,515);break
+case 7:
+;[X,Y]=photo(res,32,16,10);pin(X,Y);rect(32,Y,640,2,'#ffb057');g.drawImage(raw,683,16,256,160);text('IN',794,246,'#e7ddc6');text('OUT',794,302,'#ffb057')
+;[src,out].forEach((arr,n)=>line(Array.from({length:64},(_,k)=>[32+k*14,609-arr[64*y+k]*.64]),n?'#ffb057':'#e7ddc6',4));rect(31+x*14,435,2,176,'#ffffff');break
+case 8:
+;[X,Y]=photo(res,16,122,9);pin(X,Y);circle(770,225,144,a,2);circle(770,225,74,a,1)
+line([[626,225],[914,225]],a,1);line([[770,81],[770,369]],a,1)
+let scale=132/Math.max(255,Math.hypot(gx,gy));line([[770,225],[770+gx*scale,225+gy*scale]],'#ffe271',7);circle(770+gx*scale,225+gy*scale,9,'#ffe271');g.drawImage(raw,620,402,288,180);text('SOBEL  /  |GX| + |GY|',301,83,a);break
+case 9:
+rect(74,20,812,600,'#fffdf0');[X,Y]=photo(raw,96,80,12);clip(()=>g.rect(96,80,768,Y-80));rect(47,Y-9,866,18,fg);circle(X,Y,13,a);text('THRESHOLD PRESS  •  '+(y+1)+' / 40',480,53);break
+}}
+function pause(){play=false;clearInterval(timer);$('play').textContent='▶ Play'}
+function start(){pause();play=true;$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{if(i==2)j=targets.find(n=>n>j)??targets[0];else j=(j+[1,3,1,5,1,2,3,64,5,64][i])%2560;draw()},i==2?450:115)}
+function set(n){pause();j=(n+2560)%2560;draw()}
+function scene(s){
+frame=l.frames[s];src=bytes(frame.src);out=bytes(frame.out);raw=raster(src,rgb);res=raster(out)
+let max=Math.max(...out),min=Math.min(...out);targets=Array.from({length:2560},(_,k)=>k).filter(k=>[out[k]==min,frame.gain[k]>221,out[k]!=src[k],out[k]!=src[k],out[k]>165,out[k]==max,Math.abs(out[k]-src[k])>18,out[k]==255,out[k]==255,out[k]==255][i])
+if(!targets.length)targets=[0]
+j=i==2?targets[0]:i==3?targets[1]??0:64*19+32
+document.querySelectorAll('.scene').forEach((b,k)=>b.classList.toggle('active',k==s));draw()}
+document.querySelectorAll('.scene').forEach((b,k)=>b.onclick=()=>{pause();scene(k)})
+$('jump').onclick=()=>set(targets.find(n=>n>j)??targets[0]);$('play').onclick=()=>play?pause():start();$('back').onclick=()=>set(j-1);$('next').onclick=()=>set(j+1);$('seek').oninput=e=>set(+e.target.value)
+function pick(e){let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*640/r.height;
+let col=j%64,row=j>>6,near=(dx,dy)=>clamp(col+dx,63)+64*clamp(row+dy,39)
+if(i==2){let score=n=>(37+10*(n%64)-x)**2+(105+10*(n>>6)-y)**2;return set(targets.reduce((m,n)=>score(m)<score(n)?m:n))}
+if(i==3&&y>372){let sorted=[near(0,-1),near(-1,0),j,near(1,0),near(0,1)].sort((a,b)=>src[a]-src[b]);return set(sorted[clamp((x-36)/177,4)])}
+if(i==5&&x>=565&&y<340){let channel=clamp((Math.hypot(x-750,y-172)-44)/33,2);for(let k=1;k<=2560;k++){let n=(j+k)%2560;if(src[3*n+channel]==Math.max(...src.slice(n*3,n*3+3)))return set(n)}}
+if(i==6&&x>=627&&y<410)return set(near(clamp((x-627)/102,2)-1,clamp((y-94)/102,2)-1))
+if(i==7&&y>425)return set(64*row+clamp((x-25)/14,63))
+if(i==8&&x>615&&y<390){let score=n=>{let at=(dx,dy)=>src[clamp((n>>6)+dy,39)*64+clamp(n%64+dx,63)],h=0,v=0;for(let k=-1;k<=1;k++){h+=(k?1:2)*(at(1,k)-at(-1,k));v+=(k?1:2)*(at(k,1)-at(k,-1))}return (h*(x-770)+v*(y-225))/(Math.hypot(h,v)||1)};return set(targets.reduce((a,b)=>score(a)>score(b)?a:b))}
+set(clamp((x-box[0])/box[2],63)+64*clamp((y-box[1])/box[2],39))}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pick(e)};cv.onpointermove=e=>{if(e.buttons)pick(e)}
+scene([0,0,1,0,2,0,1,0,0,2][i]);if(play)start();else pause()
+}
+window.onhashchange=route;route()
+</script></html>

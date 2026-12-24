@@ -1,0 +1,11 @@
+PASS black-level 9984 vectors + synthesis
+PASS shading-correction 9984 vectors + synthesis
+PASS hot-pixel-repair 9984 vectors + synthesis
+PASS color-spread 9984 vectors + synthesis
+PASS rgb-to-luma 9984 vectors + synthesis
+PASS median-filter 9984 vectors + synthesis
+PASS gaussian-blur 9984 vectors + synthesis
+PASS laplacian-sharpen 9984 vectors + synthesis
+PASS sobel-edges 9984 vectors + synthesis
+PASS adaptive-threshold 9984 vectors + synthesis
+PASS 99840 comparisons, 10 kernels
