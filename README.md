@@ -58,3 +58,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 20 · Signal Atlas
 
 [Explore ten AC studies](https://thinh-2149.github.io/semiconductor-labs/experiments/day-20/) · [Circuits, equations and verification](experiments/day-20/)
+
+## Day 21 · Pixel Works
+
+[Explore ten image processing kernels](https://thinh-2149.github.io/semiconductor-labs/experiments/day-21/) · [RTL, testbenches and verification](experiments/day-21/)

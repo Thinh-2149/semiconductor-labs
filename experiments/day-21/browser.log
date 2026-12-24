@@ -1,0 +1,31 @@
+PASS 390 Darkroom
+PASS 1366 Darkroom
+PASS 390 Iris
+PASS 1366 Iris
+PASS 390 Fireflies
+PASS 1366 Fireflies
+PASS 390 Rank five
+PASS 1366 Rank five
+PASS 390 Prism
+PASS 1366 Prism
+PASS 390 Chroma
+PASS 1366 Chroma
+PASS 390 Soft focus
+PASS 1366 Soft focus
+PASS 390 Etching
+PASS 1366 Etching
+PASS 390 Fault lines
+PASS 1366 Fault lines
+PASS 390 Paper cut
+PASS 1366 Paper cut
+PASS standalone + RTL download labs/black-level
+PASS standalone + RTL download labs/shading-correction
+PASS standalone + RTL download labs/hot-pixel-repair
+PASS standalone + RTL download labs/median-filter
+PASS standalone + RTL download labs/rgb-to-luma
+PASS standalone + RTL download labs/color-spread
+PASS standalone + RTL download labs/gaussian-blur
+PASS standalone + RTL download labs/laplacian-sharpen
+PASS standalone + RTL download labs/sobel-edges
+PASS standalone + RTL download labs/adaptive-threshold
+PASS Chrome 20 viewport checks + 10 standalone downloads
