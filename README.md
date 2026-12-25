@@ -62,3 +62,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 21 · Pixel Works
 
 [Explore ten image processing kernels](https://thinh-2149.github.io/semiconductor-labs/experiments/day-21/) · [RTL, testbenches and verification](experiments/day-21/)
+
+## Day 22 · Logic in Motion
+
+[Explore ten transistor-level CMOS cells](https://thinh-2149.github.io/semiconductor-labs/experiments/day-22/) · [Netlists, timing and verification](experiments/day-22/)

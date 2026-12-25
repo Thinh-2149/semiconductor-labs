@@ -1,0 +1,11 @@
+PASS NAND2 12 truth rows 6 delay checks
+PASS NOR2 12 truth rows 6 delay checks
+PASS AOI21 24 truth rows 12 delay checks
+PASS OAI21 24 truth rows 12 delay checks
+PASS AOI22 48 truth rows 24 delay checks
+PASS OAI22 48 truth rows 12 delay checks
+PASS XOR2 12 truth rows 12 delay checks
+PASS XNOR2 12 truth rows 12 delay checks
+PASS MAJ3 24 truth rows 12 delay checks
+PASS PAR3 24 truth rows 24 delay checks
+PASS 30 decks 240 states 132 delays 151680 time points

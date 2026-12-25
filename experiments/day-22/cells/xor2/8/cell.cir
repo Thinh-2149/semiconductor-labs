@@ -1,0 +1,33 @@
+XOR2 | 8 fF | educational models
+Vdd dd 0 1.8
+.model nn nmos(level=1 kp=180u vto=0.45 lambda=0.025 gamma=0.3 phi=0.7)
+.model pp pmos(level=1 kp=90u vto=-0.45 lambda=0.025 gamma=0.3 phi=0.7)
+VA A 0 PWL(0 1.8 1000p 1.8 1060p 0.0 7000p 0.0 7060p 1.8)
+VB B 0 PWL(0 0.0 4000p 0.0 4060p 1.8 10000p 1.8 10060p 0.0)
+M1 nA A 0 0 nn W=1u L=0.18u
+M2 nA A dd dd pp W=2u L=0.18u
+M3 nB B 0 0 nn W=1u L=0.18u
+M4 nB B dd dd pp W=2u L=0.18u
+M5 out A j2 0 nn W=1u L=0.18u
+M6 j2 B 0 0 nn W=1u L=0.18u
+M7 out nA j3 0 nn W=1u L=0.18u
+M8 j3 nB 0 0 nn W=1u L=0.18u
+M9 out A j4 dd pp W=2u L=0.18u
+M10 out B j4 dd pp W=2u L=0.18u
+M11 j4 nA dd dd pp W=2u L=0.18u
+M12 j4 nB dd dd pp W=2u L=0.18u
+C0 nA 0 2f
+C1 nB 0 2f
+C2 j2 0 2f
+C3 j3 0 2f
+C4 j4 0 2f
+Cload out 0 8f
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=10
+tran 5p 13000p 0 5p
+wrdata wave.txt v(out) v(A) v(B)
+quit
+.endc
+.end

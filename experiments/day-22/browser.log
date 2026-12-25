@@ -1,0 +1,31 @@
+PASS 390 NAND2
+PASS 1366 NAND2
+PASS 390 NOR2
+PASS 1366 NOR2
+PASS 390 AOI21
+PASS 1366 AOI21
+PASS 390 OAI21
+PASS 1366 OAI21
+PASS 390 AOI22
+PASS 1366 AOI22
+PASS 390 OAI22
+PASS 1366 OAI22
+PASS 390 XOR2
+PASS 1366 XOR2
+PASS 390 XNOR2
+PASS 1366 XNOR2
+PASS 390 MAJ3
+PASS 1366 MAJ3
+PASS 390 PAR3
+PASS 1366 PAR3
+PASS standalone + deck download cells/nand2
+PASS standalone + deck download cells/nor2
+PASS standalone + deck download cells/aoi21
+PASS standalone + deck download cells/oai21
+PASS standalone + deck download cells/aoi22
+PASS standalone + deck download cells/oai22
+PASS standalone + deck download cells/xor2
+PASS standalone + deck download cells/xnor2
+PASS standalone + deck download cells/maj3
+PASS standalone + deck download cells/par3
+PASS Chrome 20 viewport checks + 10 standalone downloads

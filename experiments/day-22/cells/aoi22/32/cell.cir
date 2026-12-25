@@ -1,0 +1,29 @@
+AOI22 | 32 fF | educational models
+Vdd dd 0 1.8
+.model nn nmos(level=1 kp=180u vto=0.45 lambda=0.025 gamma=0.3 phi=0.7)
+.model pp pmos(level=1 kp=90u vto=-0.45 lambda=0.025 gamma=0.3 phi=0.7)
+VA A 0 PWL(0 1.8 1000p 1.8 1060p 0.0 25000p 0.0 25060p 1.8)
+VB B 0 PWL(0 0.0 13000p 0.0 13060p 1.8 37000p 1.8 37060p 0.0)
+VC C 0 PWL(0 0.0 7000p 0.0 7060p 1.8 19000p 1.8 19060p 0.0 31000p 0.0 31060p 1.8 43000p 1.8 43060p 0.0)
+VD D 0 PWL(0 0.0 4000p 0.0 4060p 1.8 10000p 1.8 10060p 0.0 16000p 0.0 16060p 1.8 22000p 1.8 22060p 0.0 28000p 0.0 28060p 1.8 34000p 1.8 34060p 0.0 40000p 0.0 40060p 1.8 46000p 1.8 46060p 0.0)
+M1 out A j0 0 nn W=1u L=0.18u
+M2 j0 B 0 0 nn W=1u L=0.18u
+M3 out C j1 0 nn W=1u L=0.18u
+M4 j1 D 0 0 nn W=1u L=0.18u
+M5 out A j2 dd pp W=2u L=0.18u
+M6 out B j2 dd pp W=2u L=0.18u
+M7 j2 C dd dd pp W=2u L=0.18u
+M8 j2 D dd dd pp W=2u L=0.18u
+C0 j0 0 2f
+C1 j1 0 2f
+C2 j2 0 2f
+Cload out 0 32f
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=10
+tran 5p 49000p 0 5p
+wrdata wave.txt v(out) v(A) v(B) v(C) v(D)
+quit
+.endc
+.end
