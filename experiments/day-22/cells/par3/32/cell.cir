@@ -1,0 +1,61 @@
+PAR3 | 32 fF | educational models
+Vdd dd 0 1.8
+.model nn nmos(level=1 kp=180u vto=0.45 lambda=0.025 gamma=0.3 phi=0.7)
+.model pp pmos(level=1 kp=90u vto=-0.45 lambda=0.025 gamma=0.3 phi=0.7)
+VA A 0 PWL(0 1.8 1000p 1.8 1060p 0.0 13000p 0.0 13060p 1.8)
+VB B 0 PWL(0 0.0 7000p 0.0 7060p 1.8 19000p 1.8 19060p 0.0)
+VC C 0 PWL(0 0.0 4000p 0.0 4060p 1.8 10000p 1.8 10060p 0.0 16000p 0.0 16060p 1.8 22000p 1.8 22060p 0.0)
+M1 nA A 0 0 nn W=1u L=0.18u
+M2 nA A dd dd pp W=2u L=0.18u
+M3 nB B 0 0 nn W=1u L=0.18u
+M4 nB B dd dd pp W=2u L=0.18u
+M5 nC C 0 0 nn W=1u L=0.18u
+M6 nC C dd dd pp W=2u L=0.18u
+M7 out nA j3 0 nn W=1u L=0.18u
+M8 j3 nB j4 0 nn W=1u L=0.18u
+M9 j4 nC 0 0 nn W=1u L=0.18u
+M10 out nA j5 0 nn W=1u L=0.18u
+M11 j5 B j6 0 nn W=1u L=0.18u
+M12 j6 C 0 0 nn W=1u L=0.18u
+M13 out A j7 0 nn W=1u L=0.18u
+M14 j7 nB j8 0 nn W=1u L=0.18u
+M15 j8 C 0 0 nn W=1u L=0.18u
+M16 out A j9 0 nn W=1u L=0.18u
+M17 j9 B j10 0 nn W=1u L=0.18u
+M18 j10 nC 0 0 nn W=1u L=0.18u
+M19 out nA j11 dd pp W=2u L=0.18u
+M20 out nB j11 dd pp W=2u L=0.18u
+M21 out nC j11 dd pp W=2u L=0.18u
+M22 j11 nA j12 dd pp W=2u L=0.18u
+M23 j11 B j12 dd pp W=2u L=0.18u
+M24 j11 C j12 dd pp W=2u L=0.18u
+M25 j12 A j13 dd pp W=2u L=0.18u
+M26 j12 nB j13 dd pp W=2u L=0.18u
+M27 j12 C j13 dd pp W=2u L=0.18u
+M28 j13 A dd dd pp W=2u L=0.18u
+M29 j13 B dd dd pp W=2u L=0.18u
+M30 j13 nC dd dd pp W=2u L=0.18u
+C0 nA 0 2f
+C1 nB 0 2f
+C2 nC 0 2f
+C3 j3 0 2f
+C4 j4 0 2f
+C5 j5 0 2f
+C6 j6 0 2f
+C7 j7 0 2f
+C8 j8 0 2f
+C9 j9 0 2f
+C10 j10 0 2f
+C11 j11 0 2f
+C12 j12 0 2f
+C13 j13 0 2f
+Cload out 0 32f
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=10
+tran 5p 25000p 0 5p
+wrdata wave.txt v(out) v(A) v(B) v(C)
+quit
+.endc
+.end

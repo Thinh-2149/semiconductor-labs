@@ -192,3 +192,18 @@ for page in "$pixel"/labs/*/index.html; do
   mkdir -p "$dest/$slug"
   cp "$page" "$dest/$slug/index.html"
 done
+
+# Day 22: characterize CMOS cells separately from the approved snapshots.
+cells="$root/experiments/day-22"
+proof="$root/build/verification/day-22"
+dest="$root/_site/experiments/day-22"
+mkdir -p "$proof" "$dest"
+cp -a "$cells/." "$proof/"
+python3 "$proof/run.py" | tee "$proof/checks.log"
+python3 "$cells/build.py"
+cp "$cells/deliverables/Day-22-Logic-in-Motion.html" "$dest/index.html"
+for page in "$cells"/cells/*/index.html; do
+  slug=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$slug"
+  cp "$page" "$dest/$slug/index.html"
+done
