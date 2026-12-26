@@ -207,3 +207,19 @@ for page in "$cells"/cells/*/index.html; do
   mkdir -p "$dest/$slug"
   cp "$page" "$dest/$slug/index.html"
 done
+
+# Day 23: verify all wafer test kernels and reproduce the approved traces.
+wafer="$root/experiments/day-23"
+proof="$root/build/verification/day-23"
+dest="$root/_site/experiments/day-23"
+mkdir -p "$proof" "$dest"
+cp -a "$wafer/." "$proof/"
+python3 "$proof/run.py" | tee "$proof/checks.log"
+cmp "$wafer/data.json" "$proof/data.json"
+python3 "$wafer/build.py"
+cp "$wafer/deliverables/Day-23-Wafer-Sort.html" "$dest/index.html"
+for page in "$wafer"/labs/*/index.html; do
+  slug=$(basename "$(dirname "$page")")
+  mkdir -p "$dest/$slug"
+  cp "$page" "$dest/$slug/index.html"
+done

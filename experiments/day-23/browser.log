@@ -1,0 +1,31 @@
+PASS 1366 Rim
+PASS 390 Rim
+PASS 1366 Step & repeat
+PASS 390 Step & repeat
+PASS 1366 Switchback
+PASS 390 Switchback
+PASS 390 Contact
+PASS 1366 Contact
+PASS 390 Chutes
+PASS 1366 Chutes
+PASS 390 Safe zone
+PASS 1366 Safe zone
+PASS 390 Hotspot
+PASS 1366 Hotspot
+PASS 390 Fault ribbon
+PASS 1366 Fault ribbon
+PASS 390 Balance
+PASS 1366 Balance
+PASS 390 Stop line
+PASS 1366 Stop line
+PASS standalone + RTL download labs/edge_mask
+PASS standalone + RTL download labs/reticle_map
+PASS standalone + RTL download labs/probe_path
+PASS standalone + RTL download labs/site_enable
+PASS standalone + RTL download labs/speed_bin
+PASS standalone + RTL download labs/guard_band
+PASS standalone + RTL download labs/cluster_vote
+PASS standalone + RTL download labs/row_burst
+PASS standalone + RTL download labs/yield_monitor
+PASS standalone + RTL download labs/trip_latch
+PASS Chrome 20 viewport checks + 10 standalone downloads

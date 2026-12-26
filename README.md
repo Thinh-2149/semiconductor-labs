@@ -66,3 +66,7 @@ Run a reference experiment from its lab directory with Icarus Verilog and ngspic
 ## Day 22 · Logic in Motion
 
 [Explore ten transistor-level CMOS cells](https://thinh-2149.github.io/semiconductor-labs/experiments/day-22/) · [Netlists, timing and verification](experiments/day-22/)
+
+## Day 23 · Wafer Sort
+
+[Explore ten wafer test demos](https://thinh-2149.github.io/semiconductor-labs/experiments/day-23/) · [RTL, testbenches and verification](experiments/day-23/)
