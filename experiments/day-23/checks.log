@@ -1,0 +1,11 @@
+PASS probe_path 3855 clocks + synthesis
+PASS reticle_map 3855 clocks + synthesis
+PASS edge_mask 3855 clocks + synthesis
+PASS site_enable 3855 clocks + synthesis
+PASS speed_bin 3855 clocks + synthesis
+PASS guard_band 3855 clocks + synthesis
+PASS cluster_vote 3855 clocks + synthesis
+PASS row_burst 3855 clocks + synthesis
+PASS yield_monitor 3855 clocks + synthesis
+PASS trip_latch 3855 clocks + synthesis
+PASS 38550 clocks, 10 kernels
